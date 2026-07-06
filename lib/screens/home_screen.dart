@@ -111,8 +111,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () => displayQuitDialogue(context),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        displayQuitDialogue(context);
+      },
       child: RefreshIndicator(
         onRefresh: () async {
           setState(() {
@@ -137,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ? 'View\nJoined Projects'
                             : 'View\nAll Projects',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                             color: Colors.black,
                             fontWeight: FontWeight.bold,
                             fontSize: 15)))
@@ -247,7 +251,7 @@ class _HomeScreenState extends State<HomeScreen> {
       List<dynamic> participants,
       String projectOrganizer) {
     return Padding(
-        padding: EdgeInsets.all(10),
+        padding: const EdgeInsets.all(10),
         child: Container(
             width: double.infinity,
             decoration: projectDecoration(),
@@ -272,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.all(8.0),
           child: Text(formattedDateAnnounced,
               style: GoogleFonts.inter(
-                  textStyle: TextStyle(color: Colors.black, fontSize: 15))),
+                  textStyle: const TextStyle(color: Colors.black, fontSize: 15))),
         ),
       ],
     );
@@ -285,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.all(8.0),
           child: Text(organizer,
               style: GoogleFonts.inter(
-                  textStyle: TextStyle(color: Colors.black, fontSize: 15))),
+                  textStyle: const TextStyle(color: Colors.black, fontSize: 15))),
         ),
       ],
     );
@@ -293,11 +297,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _projectTitleWidget(String title) {
     return Padding(
-        padding: EdgeInsets.all(11),
+        padding: const EdgeInsets.all(11),
         child: Text(title,
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(
-                textStyle: TextStyle(
+                textStyle: const TextStyle(
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
                     fontSize: 23))));
@@ -305,10 +309,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _projectContentWidget(String content) {
     return Padding(
-        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
         child: Text(content,
             style: GoogleFonts.inter(
-                textStyle: TextStyle(
+                textStyle: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.w400,
                     fontSize: 13))));
@@ -317,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _projectImagesContainerWidget(List<dynamic> imageURLs) {
     return Padding(
       padding: const EdgeInsets.all(13),
-      child: Container(
+      child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.2,
         child: Center(
           child: ListView.builder(
@@ -342,7 +346,7 @@ class _HomeScreenState extends State<HomeScreen> {
     String myUID = FirebaseAuth.instance.currentUser!.uid;
     bool isParticipating = participants.contains(myUID);
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -351,10 +355,10 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text('Date Start: $formattedDateStart',
                   style: GoogleFonts.inter(
-                      textStyle: TextStyle(color: Colors.black, fontSize: 15))),
+                      textStyle: const TextStyle(color: Colors.black, fontSize: 15))),
               Text('Date End: $formattedDateEnd',
                   style: GoogleFonts.inter(
-                      textStyle: TextStyle(color: Colors.black, fontSize: 15)))
+                      textStyle: const TextStyle(color: Colors.black, fontSize: 15)))
             ],
           ),
           ElevatedButton(
@@ -366,13 +370,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 }
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 156, 183, 209),
+                  backgroundColor: const Color.fromARGB(255, 156, 183, 209),
                   shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Colors.white),
+                      side: const BorderSide(color: Colors.white),
                       borderRadius: BorderRadius.circular(10))),
               child: Text(isParticipating ? 'LEAVE' : 'JOIN',
                   style: GoogleFonts.poppins(
-                      textStyle: TextStyle(
+                      textStyle: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
                           fontSize: 18)))),

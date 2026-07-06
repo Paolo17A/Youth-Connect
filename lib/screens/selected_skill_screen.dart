@@ -58,14 +58,14 @@ class _SelectedSkillScreenState extends State<SelectedSkillScreen> {
                   ? Transform.scale(
                       scale: 0.8,
                       child: Image.asset(widget.selectedSkill.assetPath))
-                  : Icon(Icons.star, color: Colors.black),
+                  : const Icon(Icons.star, color: Colors.black),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 5),
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width * .55,
                   child: Text(widget.selectedSkill.skillName,
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(
+                          textStyle: const TextStyle(
                               fontSize: 17, fontWeight: FontWeight.bold))),
                 ),
               ),
@@ -82,9 +82,9 @@ class _SelectedSkillScreenState extends State<SelectedSkillScreen> {
           automaticallyImplyLeading: false),
       body: SafeArea(
           child: _isLoading
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 25),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 25),
                   child: Center(
                     child: SingleChildScrollView(
                       child: Column(
@@ -111,7 +111,7 @@ class _SelectedSkillScreenState extends State<SelectedSkillScreen> {
                                               0.55,
                                           child: Text(subskill.subSkillName,
                                               style: GoogleFonts.poppins(
-                                                  textStyle: TextStyle(
+                                                  textStyle: const TextStyle(
                                                       color: Colors.black,
                                                       fontWeight:
                                                           FontWeight.bold,

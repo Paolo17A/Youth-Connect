@@ -47,7 +47,7 @@ Widget genderDevelopmentButton(String label, Function onPress) {
         child: Text(
           label,
           style: GoogleFonts.poppins(
-              textStyle: TextStyle(
+              textStyle: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 25)),
@@ -113,15 +113,15 @@ Widget submitSelfAssessmentEntry({required label, required Function onPress}) {
           child: ElevatedButton(
               onPressed: () => onPress(),
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Color.fromARGB(255, 175, 210, 244),
+                  backgroundColor: const Color.fromARGB(255, 175, 210, 244),
                   foregroundColor: Colors.black,
-                  disabledBackgroundColor: Color.fromARGB(255, 153, 165, 177),
-                  disabledForegroundColor: Color.fromARGB(255, 132, 126, 126),
+                  disabledBackgroundColor: const Color.fromARGB(255, 153, 165, 177),
+                  disabledForegroundColor: const Color.fromARGB(255, 132, 126, 126),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(40))),
               child: Text(label,
                   style: GoogleFonts.poppins(
-                      textStyle: TextStyle(
+                      textStyle: const TextStyle(
                           fontWeight: FontWeight.bold, fontSize: 18)))),
         )
       ],

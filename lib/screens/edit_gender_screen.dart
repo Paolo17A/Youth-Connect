@@ -106,7 +106,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
         }
       });
 
-      scaffoldMessenger.showSnackBar(SnackBar(
+      scaffoldMessenger.showSnackBar(const SnackBar(
         content: Text('Successfully updated gender development'),
         duration: Duration(seconds: 2),
       ));
@@ -277,7 +277,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
   }
 
   Widget _genderIdentityContainer() {
-    Color thisColor = Color.fromARGB(255, 21, 129, 143);
+    Color thisColor = const Color.fromARGB(255, 21, 129, 143);
     return Stack(
       children: [
         _dashedContainer(
@@ -290,7 +290,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: genderIdentityF.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         genderIdentityF = newVal;
@@ -301,7 +301,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: genderIdentityM.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         genderIdentityM = newVal;
@@ -317,7 +317,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
   }
 
   Widget _genderExpressionContainer() {
-    Color thisColor = Color.fromARGB(255, 206, 194, 89);
+    Color thisColor = const Color.fromARGB(255, 206, 194, 89);
     return Stack(
       children: [
         _dashedContainer(
@@ -325,12 +325,12 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
               label: 'Gender Expression',
               explanation:
                   'The ways you present gender, through your actions, dress, and demeanor, and how those presentations are interpreted based on gender norms.',
-              color: Color.fromARGB(255, 206, 194, 89),
+              color: const Color.fromARGB(255, 206, 194, 89),
               femaleSlider: Slider(
                   value: genderExpressionF.toDouble(),
                   thumbColor: Colors.white,
                   activeColor: thisColor,
-                  inactiveColor: thisColor.withOpacity(0.3),
+                  inactiveColor: thisColor.withValues(alpha: 0.3),
                   onChanged: (newVal) {
                     setState(() {
                       genderExpressionF = newVal;
@@ -341,7 +341,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                   value: genderExpressionM.toDouble(),
                   thumbColor: Colors.white,
                   activeColor: thisColor,
-                  inactiveColor: thisColor.withOpacity(0.3),
+                  inactiveColor: thisColor.withValues(alpha: 0.3),
                   onChanged: (newVal) {
                     setState(() {
                       genderExpressionM = newVal;
@@ -371,7 +371,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: biologicalSexF.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         biologicalSexF = newVal;
@@ -382,7 +382,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: biologicalSexM.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         biologicalSexM = newVal;
@@ -398,7 +398,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
   }
 
   Widget _sexualAttractionContainer() {
-    Color thisColor = Color.fromARGB(255, 148, 32, 24);
+    Color thisColor = const Color.fromARGB(255, 148, 32, 24);
     return Stack(
       children: [
         _dashedContainer(
@@ -411,7 +411,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: sexAttractF.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         sexAttractF = newVal;
@@ -422,7 +422,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: sexAttractM.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         sexAttractM = newVal;
@@ -438,7 +438,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
   }
 
   Widget _romanticAttractionContainer() {
-    Color thisColor = Color.fromARGB(255, 148, 32, 24);
+    Color thisColor = const Color.fromARGB(255, 148, 32, 24);
 
     return Stack(
       children: [
@@ -452,7 +452,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: romanceAttractF.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         romanceAttractF = newVal;
@@ -463,7 +463,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     value: romanceAttractM.toDouble(),
                     thumbColor: Colors.white,
                     activeColor: thisColor,
-                    inactiveColor: thisColor.withOpacity(0.3),
+                    inactiveColor: thisColor.withValues(alpha: 0.3),
                     onChanged: (newVal) {
                       setState(() {
                         romanceAttractM = newVal;
@@ -484,11 +484,11 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
       child: DottedBorder(
         color: color,
         strokeWidth: 5,
-        dashPattern: [10, 8],
+        dashPattern: const [10, 8],
         borderType: BorderType.RRect,
-        radius: Radius.circular(20),
-        padding: EdgeInsets.all(10),
-        child: Container(height: 200, child: child),
+        radius: const Radius.circular(20),
+        padding: const EdgeInsets.all(10),
+        child: SizedBox(height: 200, child: child),
       ),
     );
   }
@@ -534,7 +534,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                   child: IconButton(
                       onPressed: () =>
                           displayExplanationDialog(label, explanation),
-                      icon: Icon(Icons.help_outline)))
+                      icon: const Icon(Icons.help_outline)))
           ],
         ),
         Row(
@@ -552,7 +552,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     femaleSlider,
                     Text(femaleLabel,
                         style: GoogleFonts.inter(
-                            textStyle: TextStyle(fontSize: 12)))
+                            textStyle: const TextStyle(fontSize: 12)))
                   ],
                 ),
                 Row(
@@ -560,7 +560,7 @@ class _EditGenderScreenState extends State<EditGenderScreen> {
                     maleSlider,
                     Text(maleLabel,
                         style: GoogleFonts.inter(
-                            textStyle: TextStyle(fontSize: 12)))
+                            textStyle: const TextStyle(fontSize: 12)))
                   ],
                 ),
               ],

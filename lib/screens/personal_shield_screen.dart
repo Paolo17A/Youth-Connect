@@ -62,7 +62,7 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
     }
   }
 
-  Future _uploadEntry(String _personalShieldParameter) async {
+  Future _uploadEntry(String personalShieldParameter) async {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     try {
       setState(() {
@@ -72,14 +72,14 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
           .ref()
           .child('shieldEntries')
           .child(FirebaseAuth.instance.currentUser!.uid)
-          .child(_personalShieldParameter);
+          .child(personalShieldParameter);
 
       final uploadTask = storageRef.putFile(_imageFile!);
       final taskSnapshot = await uploadTask.whenComplete(() {});
       final downloadURL = await taskSnapshot.ref.getDownloadURL();
 
       // Update the user's data in Firestore with the image URL
-      personalShieldEntries[_personalShieldParameter] = {
+      personalShieldEntries[personalShieldParameter] = {
         'imageURL': downloadURL
       };
       await FirebaseFirestore.instance
@@ -110,7 +110,7 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                 height: MediaQuery.of(context).size.height,
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
-                    image: DecorationImage(
+                    image: const DecorationImage(
                         image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                         fit: BoxFit.cover)),
                 child: SingleChildScrollView(
@@ -121,11 +121,11 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                       children: [
                         IconButton(
                             onPressed: () => Navigator.of(context).pop(),
-                            icon: Icon(Icons.arrow_back)),
+                            icon: const Icon(Icons.arrow_back)),
                         Text('My Personal Shield',
                             textAlign: TextAlign.center,
                             style: GoogleFonts.satisfy(
-                                textStyle: TextStyle(
+                                textStyle: const TextStyle(
                                     fontSize: 30,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.black))),
@@ -138,17 +138,17 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                                   height:
                                       MediaQuery.of(context).size.height * 0.4);
                             },
-                            icon: Icon(Icons.help_outline_rounded))
+                            icon: const Icon(Icons.help_outline_rounded))
                       ],
                     ),
-                    Gap(10),
+                    const Gap(10),
                     Container(
                       width: MediaQuery.of(context).size.width * 0.85,
                       height: MediaQuery.of(context).size.height * 0.7,
                       decoration: BoxDecoration(
                           border: Border.all(color: Colors.black, width: 0.2),
                           borderRadius: BorderRadius.circular(25),
-                          color: Color.fromARGB(255, 219, 219, 219)),
+                          color: const Color.fromARGB(255, 219, 219, 219)),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -169,12 +169,12 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                               onPressed: () => showsectionSelectionModal(),
                               style: ElevatedButton.styleFrom(
                                   backgroundColor:
-                                      Color.fromARGB(255, 175, 210, 244),
+                                      const Color.fromARGB(255, 175, 210, 244),
                                   foregroundColor: Colors.black,
                                   disabledBackgroundColor:
-                                      Color.fromARGB(255, 153, 165, 177),
+                                      const Color.fromARGB(255, 153, 165, 177),
                                   disabledForegroundColor:
-                                      Color.fromARGB(255, 132, 126, 126),
+                                      const Color.fromARGB(255, 132, 126, 126),
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(40))),
                               child: Text('VIEW ENTRIES',
@@ -318,22 +318,6 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
     }*/
   }
 
-  Widget _viewEntriesCenterShield() {
-    return Positioned(
-        left: 110,
-        bottom: 122,
-        child: GestureDetector(
-          onTap: () => showsectionSelectionModal(),
-          child: CircleAvatar(
-            backgroundColor: Colors.white,
-            maxRadius: 58,
-            child: Text('View Entries',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(color: Colors.black)),
-          ),
-        ));
-  }
-
   void showsectionSelectionModal() {
     showModalBottomSheet(
         context: context,
@@ -344,11 +328,11 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
               children: [
                 ListTile(
                     tileColor: Colors.white,
-                    shape: RoundedRectangleBorder(
+                    shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(30),
                             topRight: Radius.circular(30))),
-                    title: Center(child: Text('Something I Do Well')),
+                    title: const Center(child: Text('Something I Do Well')),
                     onTap: () {
                       Navigator.of(context).pop();
                       if (personalShieldEntries
@@ -361,8 +345,8 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                     }),
                 ListTile(
                     tileColor: Colors.white,
-                    shape: RoundedRectangleBorder(),
-                    title: Center(
+                    shape: const RoundedRectangleBorder(),
+                    title: const Center(
                       child: Text('Greatest Character Strength'),
                     ),
                     onTap: () {
@@ -377,8 +361,8 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                     }),
                 ListTile(
                     tileColor: Colors.white,
-                    shape: RoundedRectangleBorder(),
-                    title: Center(
+                    shape: const RoundedRectangleBorder(),
+                    title: const Center(
                       child: Text('Best Compliment'),
                     ),
                     onTap: () {
@@ -392,8 +376,8 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                     }),
                 ListTile(
                     tileColor: Colors.white,
-                    shape: RoundedRectangleBorder(),
-                    title: Center(
+                    shape: const RoundedRectangleBorder(),
+                    title: const Center(
                       child: Text('Worst Character Flaw'),
                     ),
                     onTap: () {
@@ -408,8 +392,8 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                     }),
                 ListTile(
                     tileColor: Colors.white,
-                    shape: RoundedRectangleBorder(),
-                    title: Center(
+                    shape: const RoundedRectangleBorder(),
+                    title: const Center(
                       child: Text('What Makes Me Unique'),
                     ),
                     onTap: () {
@@ -424,8 +408,8 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                     }),
                 ListTile(
                     tileColor: Colors.white,
-                    shape: RoundedRectangleBorder(),
-                    title: Center(
+                    shape: const RoundedRectangleBorder(),
+                    title: const Center(
                       child: Text('Favorite People'),
                     ),
                     onTap: () {
@@ -441,20 +425,20 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
             ));
   }
 
-  void showUploadedImage(String _shieldParameter) {
+  void showUploadedImage(String shieldParameter) {
     showDialog(
         context: context,
         builder: (context) => GestureDetector(
               onTap: () => Navigator.of(context).pop(),
-              child: Container(
+              child: SizedBox(
                   width: MediaQuery.of(context).size.width * 0.5,
                   height: MediaQuery.of(context).size.height * 0.5,
                   child: Image.network(
-                      personalShieldEntries[_shieldParameter]['imageURL'])),
+                      personalShieldEntries[shieldParameter]['imageURL'])),
             ));
   }
 
-  void showUploadEntryDialog(String _shieldEntry, String _parameterName) {
+  void showUploadEntryDialog(String shieldEntry, String parameterName) {
     setState(() {
       _imageFile = null;
     });
@@ -462,13 +446,13 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
         context: context,
         builder: (context) => StatefulBuilder(
               builder: (context, setState) => AlertDialog(
-                content: Container(
+                content: SizedBox(
                     width: MediaQuery.of(context).size.width * 0.8,
                     height: MediaQuery.of(context).size.height * 0.5,
                     child: allPadding4pix(Column(
                       children: [
                         Text(
-                          'Upload an Entry for:\n $_shieldEntry',
+                          'Upload an Entry for:\n $shieldEntry',
                           style:
                               GoogleFonts.poppins(fontWeight: FontWeight.bold),
                         ),
@@ -478,7 +462,7 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                           decoration: BoxDecoration(border: Border.all()),
                           child: Center(
                             child: _imageFile == null
-                                ? Text('No Image Selected')
+                                ? const Text('No Image Selected')
                                 : Image.file(_imageFile!),
                           ),
                         ),
@@ -487,15 +471,15 @@ class _PersonalShieldScreenState extends State<PersonalShieldScreen> {
                               await _pickImage();
                               setState(() {});
                             },
-                            child: Text('Select an Image')),
-                        Gap(40),
+                            child: const Text('Select an Image')),
+                        const Gap(40),
                         if (_imageFile != null)
                           ElevatedButton(
                               onPressed: () {
                                 Navigator.of(context).pop();
-                                _uploadEntry(_parameterName);
+                                _uploadEntry(parameterName);
                               },
-                              child: Text('Upload Image'))
+                              child: const Text('Upload Image'))
                       ],
                     ))),
               ),

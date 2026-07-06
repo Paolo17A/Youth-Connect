@@ -11,9 +11,9 @@ class ViewAnnouncementScreen extends StatelessWidget {
         appBar: AppBar(
             title: Text(announcement['title'],
                 style: GoogleFonts.poppins(
-                    textStyle: TextStyle(fontWeight: FontWeight.bold)))),
+                    textStyle: const TextStyle(fontWeight: FontWeight.bold)))),
         body: Padding(
-          padding: EdgeInsets.all(10),
+          padding: const EdgeInsets.all(10),
           child: SingleChildScrollView(
               child: Column(
             children: [
@@ -21,7 +21,7 @@ class ViewAnnouncementScreen extends StatelessWidget {
                 height: MediaQuery.of(context).size.height * 0.15,
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    color: Color.fromARGB(255, 21, 57, 119)),
+                    color: const Color.fromARGB(255, 21, 57, 119)),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Center(
@@ -29,7 +29,7 @@ class ViewAnnouncementScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         maxLines: 3,
                         style: GoogleFonts.poppins(
-                            textStyle: TextStyle(
+                            textStyle: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                                 fontSize: 25))),
@@ -55,7 +55,7 @@ class ViewAnnouncementScreen extends StatelessWidget {
                   child: Container(
                     width: MediaQuery.of(context).size.width * 0.9,
                     height: MediaQuery.of(context).size.width * 0.4,
-                    color: Colors.blueAccent.withOpacity(0.25),
+                    color: Colors.blueAccent.withValues(alpha: 0.25),
                     child: ListView.builder(
                         shrinkWrap: true,
                         scrollDirection: Axis.horizontal,

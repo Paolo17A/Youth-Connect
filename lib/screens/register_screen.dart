@@ -139,7 +139,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     _civilStatusDropdown(),
                     _birthdayAndAge(),
                     _municipality(),
-                    Gap(30),
+                    const Gap(30),
                     authenticationSubmitButton('NEXT', () {
                       _submitInput();
                     }, true)
@@ -279,7 +279,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   border: Border.all(color: Colors.black),
                   borderRadius: BorderRadius.circular(10)),
               child: TextButton(
@@ -310,18 +310,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }, [
       'Alaminos',
       'Bay',
-      'Biñan',
+      'BiÃ±an',
       'Botocan',
       'Cabuyao',
       'Calamba',
       'Camp Vicente Lim',
       'Canlubang',
       'Cavinti',
-      'College Los Baños',
+      'College Los BaÃ±os',
       'Famy',
       'Kalayaan',
       'Liliw',
-      'Los Baños',
+      'Los BaÃ±os',
       'Luisiana',
       'Lumban',
       'Mabitac',

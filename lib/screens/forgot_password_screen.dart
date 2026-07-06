@@ -14,7 +14,7 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   bool _isLoading = false;
-  TextEditingController _emailAddressController = TextEditingController();
+  final TextEditingController _emailAddressController = TextEditingController();
 
   @override
   void dispose() {
@@ -51,8 +51,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       }
       FirebaseAuth.instance
           .sendPasswordResetEmail(email: _emailAddressController.text.trim());
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Sucessfully sent reset password email.')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Sucessfully sent reset password email.')));
       Navigator.pop(context);
     } catch (error) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -78,7 +78,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       scale: 2.75),
                 ),
                 Padding(
-                    padding: EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(10),
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height * 0.9,
                       child: Column(
@@ -126,7 +126,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   Container(
                     width: MediaQuery.of(context).size.width,
                     height: MediaQuery.of(context).size.height,
-                    color: Colors.black.withOpacity(0.5),
+                    color: Colors.black.withValues(alpha: 0.5),
                     child: const Center(
                       child: CircularProgressIndicator(),
                     ),

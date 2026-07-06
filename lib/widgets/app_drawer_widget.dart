@@ -46,11 +46,11 @@ Drawer appDrawer(BuildContext context) {
           padding: const EdgeInsets.all(20),
           child: Container(
             decoration: BoxDecoration(
-                color: Color.fromARGB(255, 21, 57, 119),
+                color: const Color.fromARGB(255, 21, 57, 119),
                 borderRadius: BorderRadius.circular(50)),
             child: ListTile(
               leading: const Icon(Icons.logout),
-              title: Text('Log Out',
+              title: const Text('Log Out',
                   style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,

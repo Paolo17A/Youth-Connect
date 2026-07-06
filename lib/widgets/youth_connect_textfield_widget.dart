@@ -34,16 +34,16 @@ class _YouthConnectTextFieldState extends State<YouthConnectTextField> {
         controller: widget.controller,
         obscureText: isObscured,
         cursorColor: Colors.black,
-        style: TextStyle(color: Colors.black.withOpacity(0.9)),
+        style: TextStyle(color: Colors.black.withValues(alpha: 0.9)),
         decoration: InputDecoration(
             alignLabelWithHint: true,
             labelText: widget.text,
             labelStyle: TextStyle(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 fontStyle: FontStyle.italic),
             filled: true,
             floatingLabelBehavior: FloatingLabelBehavior.never,
-            fillColor: Colors.white.withOpacity(0.4),
+            fillColor: Colors.white.withValues(alpha: 0.4),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: Colors.black, width: 3.0)),
@@ -59,7 +59,7 @@ class _YouthConnectTextFieldState extends State<YouthConnectTextField> {
                     },
                     icon: Icon(
                       isObscured ? Icons.visibility : Icons.visibility_off,
-                      color: Colors.black.withOpacity(0.6),
+                      color: Colors.black.withValues(alpha: 0.6),
                     ))
                 : null),
         keyboardType: widget.textInputType,

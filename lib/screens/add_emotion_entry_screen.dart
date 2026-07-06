@@ -53,12 +53,12 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     if (_selectedEmotion.isEmpty) {
-      scaffoldMessenger
-          .showSnackBar(SnackBar(content: Text('Please select an emotion')));
+      scaffoldMessenger.showSnackBar(
+          const SnackBar(content: Text('Please select an emotion')));
       return;
     }
     if (_descriptionController.text.isEmpty) {
-      scaffoldMessenger.showSnackBar(SnackBar(
+      scaffoldMessenger.showSnackBar(const SnackBar(
           content:
               Text('Please input a descripion for your current emotion.')));
       return;
@@ -84,7 +84,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
           .collection('users')
           .doc(FirebaseAuth.instance.currentUser!.uid)
           .update({'emotionTracker': emotionTracker});
-      scaffoldMessenger.showSnackBar(SnackBar(
+      scaffoldMessenger.showSnackBar(const SnackBar(
           content: Text('Successfully added new emotional tracker entry.')));
       navigator.pop();
       navigator.popAndPushNamed('/mentalHealth');
@@ -112,7 +112,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                     height: MediaQuery.of(context).size.height,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(25),
-                        image: DecorationImage(
+                        image: const DecorationImage(
                             image:
                                 AssetImage('lib/assets/images/icons/si_bg.jpg'),
                             fit: BoxFit.cover)),
@@ -123,12 +123,12 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                     child:
                         Image.asset('lib/assets/images/icons/mh.png', scale: 1),
                   ),
-                  Container(
+                  SizedBox(
                       width: MediaQuery.of(context).size.width,
                       height: MediaQuery.of(context).size.height,
                       child: Column(
                         children: [
-                          Gap(30),
+                          const Gap(30),
                           _topRowIcons(),
                           _emotionalTrackerHeader(),
                           _emotionalCloud(),
@@ -151,7 +151,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
       children: [
         IconButton(
             onPressed: () => Navigator.of(context).pop(),
-            icon: Icon(Icons.arrow_back)),
+            icon: const Icon(Icons.arrow_back)),
         Row(
           children: [
             IconButton(
@@ -166,7 +166,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                       'Press the cloud to select an emotion',
                       height: MediaQuery.of(context).size.height * 0.4);
                 },
-                icon: Icon(Icons.help_outline_rounded)),
+                icon: const Icon(Icons.help_outline_rounded)),
           ],
         )
       ],
@@ -176,7 +176,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
   Widget _emotionalTrackerHeader() {
     return Text('Emotional Tracker',
         style: GoogleFonts.satisfy(
-            textStyle: TextStyle(
+            textStyle: const TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
                 color: Colors.black)));
@@ -195,7 +195,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
       decoration: BoxDecoration(
           border: Border.all(color: Colors.black, width: 0.2),
           borderRadius: BorderRadius.circular(10),
-          color: Color.fromARGB(255, 219, 219, 219)),
+          color: const Color.fromARGB(255, 219, 219, 219)),
       child: customTextField(
           'Type Here...', _descriptionController, TextInputType.multiline),
     );
@@ -214,7 +214,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                   children: [
                     ListTile(
                         tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(
+                        shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(30),
                                 topRight: Radius.circular(30))),
@@ -225,7 +225,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                                 scale: 10),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.45,
-                                child: Center(child: Text('ANGRY'))),
+                                child: const Center(child: Text('ANGRY'))),
                           ],
                         ),
                         onTap: () {
@@ -236,7 +236,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                         }),
                     ListTile(
                         tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(),
+                        shape: const RoundedRectangleBorder(),
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -244,7 +244,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                                 scale: 10),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.45,
-                                child: Center(child: Text('BORED'))),
+                                child: const Center(child: Text('BORED'))),
                           ],
                         ),
                         onTap: () {
@@ -255,7 +255,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                         }),
                     ListTile(
                         tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(),
+                        shape: const RoundedRectangleBorder(),
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -264,7 +264,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                                 scale: 10),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.45,
-                                child: Center(child: Text('HAPPY'))),
+                                child: const Center(child: Text('HAPPY'))),
                           ],
                         ),
                         onTap: () {
@@ -275,7 +275,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                         }),
                     ListTile(
                         tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(),
+                        shape: const RoundedRectangleBorder(),
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -284,7 +284,8 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                                 scale: 10),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.45,
-                                child: Center(child: Text('IDK WHAT TO FEEL'))),
+                                child: const Center(
+                                    child: Text('IDK WHAT TO FEEL'))),
                           ],
                         ),
                         onTap: () {
@@ -295,7 +296,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                         }),
                     ListTile(
                         tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(),
+                        shape: const RoundedRectangleBorder(),
                         title: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -304,7 +305,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                                 scale: 10),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.45,
-                                child: Center(child: Text('SAD'))),
+                                child: const Center(child: Text('SAD'))),
                           ],
                         ),
                         onTap: () {
@@ -315,7 +316,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                         }),
                     ListTile(
                         tileColor: Colors.white,
-                        shape: RoundedRectangleBorder(
+                        shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
                                 bottomLeft: Radius.circular(30),
                                 bottomRight: Radius.circular(30))),
@@ -326,7 +327,7 @@ class _AddEmotionEntryState extends State<AddEmotionEntry> {
                                 scale: 10),
                             SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.45,
-                                child: Center(child: Text('STRESS'))),
+                                child: const Center(child: Text('STRESS'))),
                           ],
                         ),
                         onTap: () {

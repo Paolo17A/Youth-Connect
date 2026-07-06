@@ -83,7 +83,7 @@ class _SelfIdentificationCategoryScreenState
     return Scaffold(
         body: SafeArea(
       child: _isLoading
-          ? Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator())
           : Stack(
               children: [
                 Container(
@@ -91,7 +91,7 @@ class _SelfIdentificationCategoryScreenState
                   height: MediaQuery.of(context).size.height,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(25),
-                      image: DecorationImage(
+                      image: const DecorationImage(
                           image:
                               AssetImage('lib/assets/images/icons/si_bg.jpg'),
                           fit: BoxFit.cover)),
@@ -113,7 +113,7 @@ class _SelfIdentificationCategoryScreenState
                             allSelfIdentification[currentCategoryIndex]
                                 .category,
                             style: GoogleFonts.satisfy(
-                                textStyle: TextStyle(
+                                textStyle: const TextStyle(
                                     fontSize: 30,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.black))),
@@ -123,7 +123,7 @@ class _SelfIdentificationCategoryScreenState
                         decoration: BoxDecoration(
                             border: Border.all(color: Colors.black, width: 0.2),
                             borderRadius: BorderRadius.circular(25),
-                            color: Color.fromARGB(255, 219, 219, 219)),
+                            color: const Color.fromARGB(255, 219, 219, 219)),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 35),
                           child: ListView.builder(
@@ -139,30 +139,30 @@ class _SelfIdentificationCategoryScreenState
                                         allSelfIdentification[
                                                 currentCategoryIndex]
                                             .questions[index])) {
-                                      String _selectedCategory =
+                                      String selectedCategory =
                                           allSelfIdentification[
                                                   currentCategoryIndex]
                                               .category;
-                                      String _selectedQuestion =
+                                      String selectedQuestion =
                                           allSelfIdentification[
                                                   currentCategoryIndex]
                                               .questions[index];
 
                                       String thisAnswer = (selfIdentity[
-                                                  _selectedCategory]
-                                              [_selectedQuestion]
+                                                  selectedCategory]
+                                              [selectedQuestion]
                                           as Map<dynamic, dynamic>)['answer'];
                                       DateTime dateAdded =
-                                          ((selfIdentity[_selectedCategory]
-                                                          [_selectedQuestion]
+                                          ((selfIdentity[selectedCategory]
+                                                          [selectedQuestion]
                                                       as Map<dynamic, dynamic>)[
                                                   'dateAdded'] as Timestamp)
                                               .toDate();
                                       Navigator.of(context).push(MaterialPageRoute(
                                           builder: (context) =>
                                               ViewSelfIdentificationAnswerScreen(
-                                                  category: _selectedCategory,
-                                                  question: _selectedQuestion,
+                                                  category: selectedCategory,
+                                                  question: selectedQuestion,
                                                   answer: thisAnswer,
                                                   dateAnswered: dateAdded)));
                                     } else {
@@ -182,8 +182,7 @@ class _SelfIdentificationCategoryScreenState
                                   },
                                   child: Padding(
                                     padding: const EdgeInsets.all(7),
-                                    child: Container(
-                                        child: Row(
+                                    child: Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
@@ -227,7 +226,7 @@ class _SelfIdentificationCategoryScreenState
                                                               .none))),
                                         )
                                       ],
-                                    )),
+                                    ),
                                   ),
                                 );
                               }),
@@ -244,21 +243,21 @@ class _SelfIdentificationCategoryScreenState
                               child: ElevatedButton(
                                   onPressed: _categoryComplete ? () {} : null,
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor:
-                                          Color.fromARGB(255, 175, 210, 244),
+                                      backgroundColor: const Color.fromARGB(
+                                          255, 175, 210, 244),
                                       foregroundColor: Colors.black,
-                                      disabledBackgroundColor:
-                                          Color.fromARGB(255, 153, 165, 177),
+                                      disabledBackgroundColor: const Color.fromARGB(
+                                          255, 153, 165, 177),
                                       disabledForegroundColor:
-                                          Color.fromARGB(255, 132, 126, 126),
+                                          const Color.fromARGB(
+                                              255, 132, 126, 126),
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(40))),
                                   child: Text('NEXT',
                                       style: GoogleFonts.poppins(
-                                          textStyle: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 18)))),
+                                          textStyle:
+                                              const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)))),
                             )
                           ],
                         ),

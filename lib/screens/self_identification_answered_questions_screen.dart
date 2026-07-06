@@ -27,18 +27,18 @@ class SelfIdentificationAnsweredQuestionsScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 149, 184, 218),
+        backgroundColor: const Color.fromARGB(255, 149, 184, 218),
         body: SafeArea(
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
             child: Padding(
-                padding: EdgeInsets.all(11),
+                padding: const EdgeInsets.all(11),
                 child: Column(
                   children: [
                     Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                       Padding(
-                          padding: EdgeInsets.all(4),
+                          padding: const EdgeInsets.all(4),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
@@ -49,7 +49,7 @@ class SelfIdentificationAnsweredQuestionsScreenState
                                   child: Text(
                                     'X',
                                     style: GoogleFonts.pontanoSans(
-                                        textStyle: TextStyle(
+                                        textStyle: const TextStyle(
                                             color: Colors.black,
                                             fontSize: 30,
                                             fontWeight: FontWeight.bold)),
@@ -62,7 +62,7 @@ class SelfIdentificationAnsweredQuestionsScreenState
                       child: Text(
                         widget.answeredCategory,
                         style: GoogleFonts.notoSans(
-                            textStyle: TextStyle(
+                            textStyle: const TextStyle(
                                 fontSize: 30, fontWeight: FontWeight.bold)),
                       ),
                     ),
@@ -71,8 +71,8 @@ class SelfIdentificationAnsweredQuestionsScreenState
                         itemCount: answeredQuestions.length,
                         itemBuilder: (context, index) {
                           return Padding(
-                              padding: EdgeInsets.all(5),
-                              child: Container(
+                              padding: const EdgeInsets.all(5),
+                              child: SizedBox(
                                 height: 100,
                                 width: MediaQuery.of(context).size.width * 0.9,
                                 child: ElevatedButton(
@@ -101,7 +101,7 @@ class SelfIdentificationAnsweredQuestionsScreenState
                                           horizontal: 15),
                                       child: Text(answeredQuestions[index],
                                           style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
+                                              textStyle: const TextStyle(
                                                   color: Colors.black,
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 15))),

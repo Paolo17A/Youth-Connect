@@ -43,7 +43,7 @@ class _AllFAQsScreenState extends State<AllFAQsScreen> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-        title: Text('Frequently Asked Questions',
+        title: const Text('Frequently Asked Questions',
             style: TextStyle(color: Color.fromARGB(255, 21, 57, 119))),
       ),
       drawer: appDrawer(context),
@@ -61,7 +61,7 @@ class _AllFAQsScreenState extends State<AllFAQsScreen> {
                         String answer = faqData['answer'];
                         return _FAQEntry(question, answer);
                       })
-                  : Text('NO FAQS FOUND'))),
+                  : const Text('NO FAQS FOUND'))),
     );
   }
 
@@ -70,16 +70,16 @@ class _AllFAQsScreenState extends State<AllFAQsScreen> {
       collapsedShape:
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      collapsedBackgroundColor: Color.fromARGB(255, 98, 135, 170),
-      backgroundColor: Color.fromARGB(255, 98, 135, 170),
+      collapsedBackgroundColor: const Color.fromARGB(255, 98, 135, 170),
+      backgroundColor: const Color.fromARGB(255, 98, 135, 170),
       textColor: Colors.white,
       collapsedTextColor: Colors.white,
-      title: Text(question, style: TextStyle(fontWeight: FontWeight.bold)),
+      title: Text(question, style: const TextStyle(fontWeight: FontWeight.bold)),
       children: <Widget>[
         ListTile(
             title: Text(
           answer,
-          style: TextStyle(color: Colors.white),
+          style: const TextStyle(color: Colors.white),
         )),
       ],
     ));

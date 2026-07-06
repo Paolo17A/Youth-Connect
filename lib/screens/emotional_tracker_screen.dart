@@ -68,7 +68,6 @@ class _EmotionalTrackerScreenState extends State<EmotionalTrackerScreen> {
           currentEntries.add(newEntry);
           groupedEmotionEntries[formattedCategory]['entries'] = currentEntries;
         }
-        print(groupedEmotionEntries);
       }
       setState(() {
         _isLoading = false;
@@ -121,10 +120,10 @@ class _EmotionalTrackerScreenState extends State<EmotionalTrackerScreen> {
                 height: MediaQuery.of(context).size.height,
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
-                    image: DecorationImage(
+                    image: const DecorationImage(
                         image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                         fit: BoxFit.cover)),
-                child: SingleChildScrollView(
+                child: const SingleChildScrollView(
                   child: Column(
                     children: [],
                   ),
@@ -135,21 +134,21 @@ class _EmotionalTrackerScreenState extends State<EmotionalTrackerScreen> {
                 right: 0,
                 child: Image.asset('lib/assets/images/icons/mh.png', scale: 1),
               ),
-              Container(
+              SizedBox(
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height,
                 child: allPadding8Pix(SingleChildScrollView(
                   child: Column(
                     children: [
-                      Gap(80),
+                      const Gap(80),
                       Container(
                         height: MediaQuery.of(context).size.height * 0.8,
                         width: MediaQuery.of(context).size.width,
                         decoration: BoxDecoration(
                             border: Border.all(color: Colors.black, width: 0.2),
                             borderRadius: BorderRadius.circular(25),
-                            color: Color.fromARGB(255, 219, 219, 219)
-                                .withOpacity(0.5)),
+                            color: const Color.fromARGB(255, 219, 219, 219)
+                                .withValues(alpha: 0.5)),
                         child: groupedEmotionEntries.isNotEmpty
                             ? CarouselSlider.builder(
                                 itemCount: groupedEmotionEntries.length,
@@ -166,7 +165,7 @@ class _EmotionalTrackerScreenState extends State<EmotionalTrackerScreen> {
                                           style: GoogleFonts.inter(
                                               fontWeight: FontWeight.bold,
                                               fontSize: 17)),
-                                      Container(
+                                      SizedBox(
                                         height:
                                             MediaQuery.of(context).size.height *
                                                 0.6,
@@ -184,15 +183,16 @@ class _EmotionalTrackerScreenState extends State<EmotionalTrackerScreen> {
                                       ElevatedButton(
                                           onPressed: () => Navigator.of(context)
                                               .push(MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      MonthlyEmotionalTrackerReportScreen(
-                                                          monthYear: groupedEmotionEntries.keys
+                                                  builder: (context) => MonthlyEmotionalTrackerReportScreen(
+                                                      monthYear:
+                                                          groupedEmotionEntries
+                                                              .keys
                                                               .toList()[index],
-                                                          monthlyEntry:
-                                                              entries))),
+                                                      monthlyEntry: entries))),
                                           style: ElevatedButton.styleFrom(
-                                              backgroundColor: Color.fromARGB(
-                                                  255, 175, 210, 244)),
+                                              backgroundColor:
+                                                  const Color.fromARGB(
+                                                      255, 175, 210, 244)),
                                           child: Text('Monthly Report',
                                               style: GoogleFonts.poppins(
                                                   color: Colors.black,

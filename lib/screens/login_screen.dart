@@ -95,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
         //  If the current user is an admin, display a mesaage.
       } else if (userData['userType'] == 'ADMIN') {
         scaffoldState.showSnackBar(
-            SnackBar(content: Text('Only clients may access this app')));
+            const SnackBar(content: Text('Only clients may access this app')));
         await FirebaseAuth.instance.signOut();
         setState(() {
           _isLoading = false;
@@ -110,7 +110,7 @@ class _LoginScreenState extends State<LoginScreen> {
               (userData['dateEmailVerificationSent'] as Timestamp).toDate();
           if (DateTime.now().difference(dateEmailVerificationSent).inMinutes <
               50) {
-            scaffoldState.showSnackBar(SnackBar(
+            scaffoldState.showSnackBar(const SnackBar(
                 content: Text(
                     'Please check your email for the email verification link.')));
             setState(() {
@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 .doc(FirebaseAuth.instance.currentUser!.uid)
                 .update({'dateEmailVerificationSent': DateTime.now()});
             await FirebaseAuth.instance.currentUser!.sendEmailVerification();
-            scaffoldState.showSnackBar(SnackBar(
+            scaffoldState.showSnackBar(const SnackBar(
                 content: Text(
                     'A new email verification link has been sent to your email.')));
             setState(() {
@@ -137,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
               .doc(FirebaseAuth.instance.currentUser!.uid)
               .update({'dateEmailVerificationSent': DateTime.now()});
           await FirebaseAuth.instance.currentUser!.sendEmailVerification();
-          scaffoldState.showSnackBar(SnackBar(
+          scaffoldState.showSnackBar(const SnackBar(
               content:
                   Text('A verification link has been sent to your email.')));
           setState(() {
@@ -189,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller: _emailAddressController,
                             textInputType: TextInputType.emailAddress,
                             displayPrefixIcon: null)),
-                        Gap(10),
+                        const Gap(10),
                         allPadding8Pix(YouthConnectTextField(
                             text: 'Password',
                             controller: _passwordController,
@@ -199,7 +199,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         //Gap(25),
                         authenticationSubmitButton(
                             'SIGN IN', _loginUser, false),
-                        Gap(30),
+                        const Gap(30),
                         _dontHaveAccount(),
                       ],
                     ),

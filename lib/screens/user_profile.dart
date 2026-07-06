@@ -76,10 +76,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-        onWillPop: () async {
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
           Navigator.popUntil(context, ModalRoute.withName('/home'));
-          return false;
         },
         child: Scaffold(
           appBar: AppBar(elevation: 0, actions: [
@@ -89,7 +90,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     onPressed: () {
                       Navigator.of(context).pushNamed('/edit');
                     },
-                    icon: Icon(Icons.settings_outlined)))
+                    icon: const Icon(Icons.settings_outlined)))
           ]),
           bottomNavigationBar: bottomNavigationBar(context, 3),
           drawer: appDrawer(context),
@@ -109,7 +110,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                             SizedBox(
                               width: MediaQuery.of(context).size.width * 0.9,
                               child: Text(
-                                '$fullName',
+                                fullName,
                                 overflow: TextOverflow.visible,
                                 maxLines: 3,
                                 style: GoogleFonts.poppins(
@@ -144,7 +145,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                       Text('Gender Identity',
                                           textAlign: TextAlign.left,
                                           style: GoogleFonts.poppins(
-                                              textStyle: TextStyle(
+                                              textStyle: const TextStyle(
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 25))),
                                     ],

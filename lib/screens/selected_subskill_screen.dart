@@ -20,8 +20,8 @@ class SelectedSubskillScreen extends StatefulWidget {
 class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
   bool isLoading = false;
 
-  TextEditingController _titleController = TextEditingController();
-  TextEditingController _urlController = TextEditingController();
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _urlController = TextEditingController();
 
   @override
   void dispose() {
@@ -171,10 +171,13 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
         if (_titleController.text.isEmpty || _urlController.text.isEmpty) {
-          return true;
+          Navigator.of(context).pop();
+          return;
         }
         final shouldQuit = await showDialog(
           context: context,
@@ -198,14 +201,13 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
           Navigator.of(context).pop();
         }
         FocusScope.of(context).unfocus();
-        return shouldQuit;
       },
       child: Scaffold(
         appBar: AppBar(
           title: Center(
               child: Text(widget.selectedSubskill.subSkillName,
                   style: GoogleFonts.poppins(
-                      textStyle: TextStyle(
+                      textStyle: const TextStyle(
                           fontWeight: FontWeight.bold, color: Colors.black)))),
           actions: [
             IconButton(
@@ -215,7 +217,7 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
                       widget.selectedSubskill.taskName,
                       widget.selectedSubskill.taskDescription);
                 },
-                icon: Icon(Icons.help_outline_rounded))
+                icon: const Icon(Icons.help_outline_rounded))
           ],
         ),
         body: GestureDetector(
@@ -233,8 +235,8 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
                 Container(
                     width: MediaQuery.of(context).size.width,
                     height: MediaQuery.of(context).size.height,
-                    color: Colors.black.withOpacity(0.5),
-                    child: Center(child: CircularProgressIndicator()))
+                    color: Colors.black.withValues(alpha: 0.5),
+                    child: const Center(child: CircularProgressIndicator()))
             ]),
           ),
         ),
@@ -244,11 +246,11 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
 
   Widget videoUploadScreen(BuildContext context) {
     return Padding(
-        padding: EdgeInsets.all(10),
+        padding: const EdgeInsets.all(10),
         child: Column(
           children: [
             const SizedBox(height: 30),
-            Row(children: [
+            const Row(children: [
               Text('Video Title'),
             ]),
             Padding(
@@ -257,7 +259,7 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
                   'Video Title', _titleController, TextInputType.text),
             ),
             const SizedBox(height: 30),
-            Row(children: [
+            const Row(children: [
               Text('Video URL'),
             ]),
             Padding(
@@ -278,7 +280,7 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
                           style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30))),
-                          child: Text('SUBMIT'))),
+                          child: const Text('SUBMIT'))),
                 ],
               ),
             )
@@ -288,17 +290,17 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
 
   Widget essayUploadScreen(BuildContext context) {
     return Padding(
-        padding: EdgeInsets.all(10),
+        padding: const EdgeInsets.all(10),
         child: Column(
           children: [
             const SizedBox(height: 30),
-            Row(children: [
+            const Row(children: [
               Text('Essay Title'),
             ]),
             customTextField(
                 'Essay Title', _titleController, TextInputType.text),
             const SizedBox(height: 50),
-            Row(children: [
+            const Row(children: [
               Text('Essay Content'),
             ]),
             customTextField('Write Your Essay Here', _urlController,
@@ -316,7 +318,7 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
                           style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30))),
-                          child: Text('SUBMIT'))),
+                          child: const Text('SUBMIT'))),
                 ],
               ),
             )
@@ -325,7 +327,7 @@ class _SelectedSubskillScreenState extends State<SelectedSubskillScreen> {
   }
 
   Widget quizScreen(BuildContext context) {
-    return SingleChildScrollView(
+    return const SingleChildScrollView(
       child: Padding(
           padding: EdgeInsets.all(10),
           child: SingleChildScrollView(child: Column())),

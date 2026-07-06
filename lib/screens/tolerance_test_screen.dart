@@ -57,8 +57,9 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
       final userData = user.data() as Map<dynamic, dynamic>;
       final toleranceTestList =
           userData['toleranceTest']['entries'] as List<dynamic>;
-      if (toleranceTestList.isNotEmpty)
+      if (toleranceTestList.isNotEmpty) {
         tolerances = List.from(toleranceTestList);
+      }
       setState(() {
         _isLoading = false;
       });
@@ -114,7 +115,7 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                           style: GoogleFonts.inter(
                               fontWeight: FontWeight.bold, fontSize: 25),
                         ),
-                        Gap(40),
+                        const Gap(40),
                         Text(
                           'The higher your score, the lower your level of tolerance.',
                           style: GoogleFonts.inter(fontSize: 20),
@@ -166,7 +167,7 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
           height: MediaQuery.of(context).size.height,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(25),
-              image: DecorationImage(
+              image: const DecorationImage(
                   image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                   fit: BoxFit.cover)),
           child: SingleChildScrollView(
@@ -177,10 +178,10 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                   children: [
                     IconButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: Icon(Icons.arrow_back)),
+                        icon: const Icon(Icons.arrow_back)),
                     Text('Tolerance Test',
                         style: GoogleFonts.satisfy(
-                            textStyle: TextStyle(
+                            textStyle: const TextStyle(
                                 fontSize: 30,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black))),
@@ -191,7 +192,7 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                               'Assume that you are faced which the following situations. How are you inclined to react? (write your most probable reaction given your mood and temper, not one which you think should be an ideal reaction)',
                               'HA - Highly Affected which is means you are most inclined to be irritated, scandalized or to keep a grudge or to lose your temper\n\nSA - Slightly affected may be hurt or slightly irritated but not a point of being scandalized or keeping grudges or losing temper\n\nNA - Not Affected at all or you don’t give a damn. \n\n Long press a statement to answer it.');
                         },
-                        icon: Icon(Icons.help_outline_rounded))
+                        icon: const Icon(Icons.help_outline_rounded))
                   ],
                 ),
                 Container(
@@ -199,10 +200,10 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                   decoration: BoxDecoration(
                       border: Border.all(color: Colors.black, width: 0.2),
                       borderRadius: BorderRadius.circular(25),
-                      color: Color.fromARGB(255, 219, 219, 219)),
+                      color: const Color.fromARGB(255, 219, 219, 219)),
                   child: allPadding8Pix(ListView.builder(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: toleranceTests.length,
                       itemBuilder: (context, index) {
                         return GestureDetector(
@@ -230,7 +231,7 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                                             child: Text(tolerances[index],
                                                 style: GoogleFonts.inter()),
                                           ),
-                                        Divider(
+                                        const Divider(
                                             thickness: 2,
                                             color: Colors.black,
                                             height: 10)
@@ -260,26 +261,27 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                         child: ElevatedButton(
                             onPressed: () {
                               if (tolerances.contains('')) {
-                                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                                    content: Text(
-                                        'Please answer all tolerance tests.')));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                        content: Text(
+                                            'Please answer all tolerance tests.')));
                                 return;
                               }
                               saveToleranceTest();
                             },
                             style: ElevatedButton.styleFrom(
                                 backgroundColor:
-                                    Color.fromARGB(255, 175, 210, 244),
+                                    const Color.fromARGB(255, 175, 210, 244),
                                 foregroundColor: Colors.black,
                                 disabledBackgroundColor:
-                                    Color.fromARGB(255, 153, 165, 177),
+                                    const Color.fromARGB(255, 153, 165, 177),
                                 disabledForegroundColor:
-                                    Color.fromARGB(255, 132, 126, 126),
+                                    const Color.fromARGB(255, 132, 126, 126),
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(40))),
                             child: Text('RESULT',
                                 style: GoogleFonts.poppins(
-                                    textStyle: TextStyle(
+                                    textStyle: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 18)))),
                       )
@@ -300,7 +302,7 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
         builder: (context) => AlertDialog(
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20)),
-              content: Container(
+              content: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.75,
                 height: MediaQuery.of(context).size.height * 0.5,
                 child: Column(
@@ -308,7 +310,7 @@ class _ToleranceTestScreenState extends State<ToleranceTestScreen> {
                   children: [
                     Text(toleranceTests[index],
                         style: GoogleFonts.inter(
-                            textStyle: TextStyle(fontSize: 20))),
+                            textStyle: const TextStyle(fontSize: 20))),
                     Column(
                       children: [
                         toleranceButton(context, label: 'HA (Highly Affected)',

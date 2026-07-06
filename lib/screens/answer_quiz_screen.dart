@@ -41,14 +41,13 @@ class _AnswerQuizScreenState extends State<AnswerQuizScreen> {
       quizContent = allQuestions[widget.selectedSubskill.subSkillName];
       currentChoices = quizContent[currentQuestionIndex]['options'];
       selectedAnswers = List.generate(quizContent.length, (index) => null);
-      print(quizContent);
 
       setState(() {
         _isLoading = false;
       });
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('This subskill has no assigned quiz yet.')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('This subskill has no assigned quiz yet.')));
       Navigator.of(context).pop();
     }
   }
@@ -168,8 +167,8 @@ class _AnswerQuizScreenState extends State<AnswerQuizScreen> {
           .doc(FirebaseAuth.instance.currentUser!.uid)
           .update({'skillsDeveloped': skillsDeveloped});
 
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Successfully processed quiz results!')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Successfully processed quiz results!')));
       Navigator.of(context).push(MaterialPageRoute(
           builder: (context) => SubmittedQuizResultScreen(
               selectedSkill: widget.selectedSkill,
@@ -190,12 +189,12 @@ class _AnswerQuizScreenState extends State<AnswerQuizScreen> {
           title: Center(
         child: Text(widget.selectedSubskill.subSkillName,
             style: GoogleFonts.poppins(
-                textStyle: TextStyle(fontWeight: FontWeight.bold))),
+                textStyle: const TextStyle(fontWeight: FontWeight.bold))),
       )),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator())
           : Padding(
-              padding: EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
               child: Column(
                 children: [
                   _questionContainer(
@@ -209,7 +208,7 @@ class _AnswerQuizScreenState extends State<AnswerQuizScreen> {
                       onTap: () => _answerQuestion(option.key),
                       isSelected: _checkIfSelected(option.key),
                     );
-                  }).toList(),
+                  }),
                   const SizedBox(height: 60),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,

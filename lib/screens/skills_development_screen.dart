@@ -51,14 +51,14 @@ class _SkillsDevelopmentScreenState extends State<SkillsDevelopmentScreen> {
             title: Center(
               child: Text('Skill Development Journey',
                   style: GoogleFonts.poppins(
-                      textStyle: TextStyle(fontWeight: FontWeight.bold))),
+                      textStyle: const TextStyle(fontWeight: FontWeight.bold))),
             ),
             automaticallyImplyLeading: false),
         bottomNavigationBar: bottomNavigationBar(context, 0),
         body: _isLoading
-            ? Center(child: CircularProgressIndicator())
+            ? const Center(child: CircularProgressIndicator())
             : Padding(
-                padding: EdgeInsets.all(11),
+                padding: const EdgeInsets.all(11),
                 child: ListView.builder(
                     shrinkWrap: true,
                     itemCount: allSkillDevelopment.length,
@@ -69,8 +69,8 @@ class _SkillsDevelopmentScreenState extends State<SkillsDevelopmentScreen> {
 
   Widget _skillToDevelopButton(int index) {
     return Padding(
-        padding: EdgeInsets.all(5),
-        child: Container(
+        padding: const EdgeInsets.all(5),
+        child: SizedBox(
           height: 100,
           width: MediaQuery.of(context).size.width * 0.9,
           child: ElevatedButton(
@@ -83,7 +83,7 @@ class _SkillsDevelopmentScreenState extends State<SkillsDevelopmentScreen> {
                   : null,
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
-                  disabledBackgroundColor: Colors.white.withOpacity(0.5)),
+                  disabledBackgroundColor: Colors.white.withValues(alpha: 0.5)),
               child: Opacity(
                 opacity: badgeCount >= allSkillDevelopment[index].badgeQuota
                     ? 1
@@ -96,7 +96,7 @@ class _SkillsDevelopmentScreenState extends State<SkillsDevelopmentScreen> {
                             allSkillDevelopment[index].assetPath,
                             scale: .25,
                           )
-                        : Icon(Icons.star, color: Colors.black),
+                        : const Icon(Icons.star, color: Colors.black),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -104,7 +104,7 @@ class _SkillsDevelopmentScreenState extends State<SkillsDevelopmentScreen> {
                       width: MediaQuery.of(context).size.width * 0.6,
                       child: Text(allSkillDevelopment[index].skillName,
                           style: GoogleFonts.poppins(
-                              textStyle: TextStyle(
+                              textStyle: const TextStyle(
                                   color: Colors.black,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 17))),

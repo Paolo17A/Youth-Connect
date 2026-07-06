@@ -28,7 +28,6 @@ class _MonthlyEmotionalTrackerReportScreenState
         emotionMap[element['emotion']] = 1;
       }
     }
-    print(emotionMap);
   }
 
   String _getEmotionCloudPath(String emotion) {
@@ -90,7 +89,7 @@ class _MonthlyEmotionalTrackerReportScreenState
               height: MediaQuery.of(context).size.height,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(25),
-                image: DecorationImage(
+                image: const DecorationImage(
                     image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                     fit: BoxFit.cover),
               ),
@@ -100,21 +99,21 @@ class _MonthlyEmotionalTrackerReportScreenState
               right: 0,
               child: Image.asset('lib/assets/images/icons/mh.png', scale: 1),
             ),
-            Container(
+            SizedBox(
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height,
               child: SingleChildScrollView(
                   child: allPadding8Pix(Column(
                 children: [
-                  Gap(80),
+                  const Gap(80),
                   Text(widget.monthYear,
                       style: GoogleFonts.inter(
                           fontWeight: FontWeight.bold, fontSize: 25)),
-                  Gap(40),
+                  const Gap(40),
                   Column(
                       children: emotionMap.entries.map((emotion) {
                     Color thisColor = _getEmotionColor(emotion.key);
-                    return Container(
+                    return SizedBox(
                       width: MediaQuery.of(context).size.width * 0.9,
                       child: Row(children: [
                         Image.asset(
@@ -128,7 +127,7 @@ class _MonthlyEmotionalTrackerReportScreenState
                               borderRadius: BorderRadius.circular(20),
                               color: thisColor),
                         ),
-                        Gap(30),
+                        const Gap(30),
                         Text(emotion.value.toString(),
                             selectionColor: thisColor,
                             style: GoogleFonts.inter(

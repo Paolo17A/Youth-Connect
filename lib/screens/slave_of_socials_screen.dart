@@ -116,7 +116,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                           style: GoogleFonts.inter(
                               fontWeight: FontWeight.bold, fontSize: 25),
                         ),
-                        Gap(40),
+                        const Gap(40),
                         Text(
                           'The higher your score, the lower your level of tolerance.',
                           style: GoogleFonts.inter(fontSize: 20),
@@ -162,7 +162,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
           height: MediaQuery.of(context).size.height,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(25),
-              image: DecorationImage(
+              image: const DecorationImage(
                   image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                   fit: BoxFit.cover)),
           child: SingleChildScrollView(
@@ -173,11 +173,11 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                   children: [
                     IconButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        icon: Icon(Icons.arrow_back)),
+                        icon: const Icon(Icons.arrow_back)),
                     Text('Are you a slave \n of Social Approval?',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.satisfy(
-                            textStyle: TextStyle(
+                            textStyle: const TextStyle(
                                 fontSize: 30,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.black))),
@@ -188,7 +188,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                               'Long press a statement to answer the following as truthfully as possible.',
                               'Score 2 if the Statement is always true, \n\n1 if the statement is sometimes true, \n\n and 0 if the statement never true.');
                         },
-                        icon: Icon(Icons.help_outline_rounded))
+                        icon: const Icon(Icons.help_outline_rounded))
                   ],
                 ),
                 Container(
@@ -196,10 +196,10 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                   decoration: BoxDecoration(
                       border: Border.all(color: Colors.black, width: 0.2),
                       borderRadius: BorderRadius.circular(25),
-                      color: Color.fromARGB(255, 219, 219, 219)),
+                      color: const Color.fromARGB(255, 219, 219, 219)),
                   child: allPadding8Pix(ListView.builder(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: slaveOfSocialsTests.length,
                       itemBuilder: (context, index) {
                         return GestureDetector(
@@ -228,7 +228,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                                                 slaves[index].toString(),
                                                 style: GoogleFonts.inter()),
                                           ),
-                                        Divider(
+                                        const Divider(
                                             thickness: 2,
                                             color: Colors.black,
                                             height: 10)
@@ -251,7 +251,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                     label: 'RESULT',
                     onPress: () {
                       if (slaves.contains(null)) {
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                             content: Text(
                                 'Please answer all slave of social approval tests.')));
                         return;
@@ -272,7 +272,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
         builder: (context) => AlertDialog(
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20)),
-              content: Container(
+              content: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.75,
                 height: MediaQuery.of(context).size.height * 0.5,
                 child: Column(
@@ -280,7 +280,7 @@ class _SlaveOfSocialsScreenState extends State<SlaveOfSocialsScreen> {
                   children: [
                     Text(slaveOfSocialsTests[index],
                         style: GoogleFonts.inter(
-                            textStyle: TextStyle(fontSize: 20))),
+                            textStyle: const TextStyle(fontSize: 20))),
                     Column(
                       children: [
                         toleranceButton(context, label: '2 (Always True)',

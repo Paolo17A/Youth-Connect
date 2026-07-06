@@ -91,20 +91,20 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 132, 171, 207),
+        backgroundColor: const Color.fromARGB(255, 132, 171, 207),
         body: _isLoading
-            ? Center(child: CircularProgressIndicator())
+            ? const Center(child: CircularProgressIndicator())
             : Padding(
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 child: Center(
-                  child: Container(
+                  child: SizedBox(
                     width: MediaQuery.of(context).size.width * 0.9,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Text('Self-Identification',
                             style: GoogleFonts.notoSansBengali(
-                                textStyle: TextStyle(
+                                textStyle: const TextStyle(
                                     fontSize: 30,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.black))),
@@ -112,12 +112,12 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                           width: MediaQuery.of(context).size.width * 0.85,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(25),
-                              image: DecorationImage(
+                              image: const DecorationImage(
                                   image: AssetImage(
                                       'lib/assets/images/icons/si_bg-portrait.jpg'),
                                   fit: BoxFit.cover)),
                           child: Padding(
-                            padding: EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(10),
                             child: Column(
                               children: [
                                 Padding(
@@ -126,12 +126,12 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                   child: Text(
                                       'Answer the questions before we start.',
                                       style: GoogleFonts.notoSansBengali(
-                                          textStyle: TextStyle(
+                                          textStyle: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold))),
                                 ),
                                 Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 10),
+                                  padding: const EdgeInsets.symmetric(vertical: 10),
                                   child: ListView.builder(
                                       shrinkWrap: true,
                                       itemCount: allSelfIdentification[0]
@@ -143,30 +143,30 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                             if (containsThisPrerequisite(
                                                 allSelfIdentification[0]
                                                     .questions[index])) {
-                                              String _selectedCategory =
+                                              String selectedCategory =
                                                   allSelfIdentification[0]
                                                       .category;
-                                              String _selectedQuestion =
+                                              String selectedQuestion =
                                                   allSelfIdentification[0]
                                                       .questions[index];
 
                                               String thisAnswer = (selfIdentity[
-                                                              _selectedCategory]
-                                                          [_selectedQuestion]
+                                                              selectedCategory]
+                                                          [selectedQuestion]
                                                       as Map<dynamic, dynamic>)[
                                                   'answer'];
                                               Timestamp dateAdded = (selfIdentity[
-                                                              _selectedCategory]
-                                                          [_selectedQuestion]
+                                                              selectedCategory]
+                                                          [selectedQuestion]
                                                       as Map<dynamic, dynamic>)[
                                                   'dateAdded'] as Timestamp;
                                               Navigator.of(context).push(MaterialPageRoute(
                                                   builder: (context) =>
                                                       ViewSelfIdentificationAnswerScreen(
                                                           category:
-                                                              _selectedCategory,
+                                                              selectedCategory,
                                                           question:
-                                                              _selectedQuestion,
+                                                              selectedQuestion,
                                                           answer: thisAnswer,
                                                           dateAnswered:
                                                               dateAdded
@@ -193,7 +193,7 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                           child: Padding(
                                             padding: const EdgeInsets.symmetric(
                                                 vertical: 4),
-                                            child: Container(
+                                            child: SizedBox(
                                                 width: MediaQuery.of(context)
                                                         .size
                                                         .width *
@@ -212,7 +212,7 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                                                 color: containsThisPrerequisite(allSelfIdentification[0]
                                                                             .questions[
                                                                         index])
-                                                                    ? Color
+                                                                    ? const Color
                                                                         .fromARGB(
                                                                             255,
                                                                             34,
@@ -268,7 +268,7 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                       : null,
                                   style: ElevatedButton.styleFrom(
                                       backgroundColor:
-                                          Color.fromARGB(255, 34, 52, 189),
+                                          const Color.fromARGB(255, 34, 52, 189),
                                       disabledBackgroundColor: Colors.grey,
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -278,7 +278,7 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                         vertical: 10, horizontal: 20),
                                     child: Text('START',
                                         style: GoogleFonts.poppins(
-                                            textStyle: TextStyle(
+                                            textStyle: const TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 30))),
                                   ))),
@@ -296,14 +296,14 @@ class _SelfIdentificationScreenState extends State<SelfIdentificationScreen> {
                                 },
                                 style: ElevatedButton.styleFrom(
                                     backgroundColor:
-                                        Color.fromARGB(255, 34, 52, 189),
+                                        const Color.fromARGB(255, 34, 52, 189),
                                     disabledBackgroundColor: Colors.grey,
                                     shape: RoundedRectangleBorder(
                                         borderRadius:
                                             BorderRadius.circular(40))),
                                 child: Text('VIEW PREVIOUS ANSWERS',
                                     style: GoogleFonts.poppins(
-                                        textStyle: TextStyle(
+                                        textStyle: const TextStyle(
                                             fontWeight: FontWeight.bold,
                                             fontSize: 14)))),
                           )

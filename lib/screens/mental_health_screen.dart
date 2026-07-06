@@ -53,16 +53,16 @@ class _MentalHealthScreenState extends State<MentalHealthScreen> {
     }
   }
 
-  bool _isDateEqual(DateTime _selectedDate, DateTime _workoutDate) {
-    return _selectedDate.year == _workoutDate.year &&
-        _selectedDate.month == _workoutDate.month &&
-        _selectedDate.day == _workoutDate.day;
+  bool _isDateEqual(DateTime selectedDate, DateTime workoutDate) {
+    return selectedDate.year == workoutDate.year &&
+        selectedDate.month == workoutDate.month &&
+        selectedDate.day == workoutDate.day;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 149, 184, 218),
+      backgroundColor: const Color.fromARGB(255, 149, 184, 218),
       body: SafeArea(
           child: switchedLoadingContainer(
         _isLoading,
@@ -72,7 +72,7 @@ class _MentalHealthScreenState extends State<MentalHealthScreen> {
               padding: const EdgeInsets.symmetric(vertical: 35),
               child: Text('Mental Health',
                   style: GoogleFonts.poppins(
-                      textStyle: TextStyle(
+                      textStyle: const TextStyle(
                           color: Colors.black,
                           fontSize: 27,
                           fontWeight: FontWeight.bold))),

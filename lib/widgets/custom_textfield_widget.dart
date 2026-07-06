@@ -12,11 +12,11 @@ TextField customTextField(String text, TextEditingController controller,
           alignLabelWithHint: true,
           labelText: text,
           labelStyle: TextStyle(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
           ),
           filled: true,
           floatingLabelBehavior: FloatingLabelBehavior.never,
-          //fillColor: Colors.white.withOpacity(0.4),
+          //fillColor: Colors.white.withValues(alpha: 0.4),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(color: Colors.black, width: 1)),
@@ -45,7 +45,7 @@ TextField selfIdentificationTextField(
           labelText: text,
           labelStyle: GoogleFonts.poppins(
               textStyle: TextStyle(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
           )),
           filled: true,
           floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -53,11 +53,11 @@ TextField selfIdentificationTextField(
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide:
-                  BorderSide(color: Colors.black.withOpacity(0.3), width: 1)),
+                  BorderSide(color: Colors.black.withValues(alpha: 0.3), width: 1)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide:
-                  BorderSide(color: Colors.black.withOpacity(0.3), width: 1)),
+                  BorderSide(color: Colors.black.withValues(alpha: 0.3), width: 1)),
           contentPadding:
               const EdgeInsets.symmetric(vertical: 10, horizontal: 10)),
       keyboardType: textInputType,

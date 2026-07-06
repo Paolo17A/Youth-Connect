@@ -21,7 +21,7 @@ Widget dropdownWidget(
                       alignLabelWithHint: true,
                       hintText: 'Select your ${label.toLowerCase()}',
                       labelStyle: TextStyle(
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                       ),
                       filled: true,
                       floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -44,11 +44,11 @@ Widget dropdownWidget(
             height: 50,
             width: double.infinity,
             decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 border: Border.all(color: Colors.black, width: 0.5),
                 borderRadius: BorderRadius.circular(10)),
             child: Padding(
-                padding: EdgeInsets.all(5),
+                padding: const EdgeInsets.all(5),
                 child: Row(children: [
                   Text(selectedOption,
                       style: GoogleFonts.poppins(

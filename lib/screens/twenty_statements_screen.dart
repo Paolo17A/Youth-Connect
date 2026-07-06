@@ -43,8 +43,9 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
       final userData = user.data() as Map<dynamic, dynamic>;
       final toleranceTestList =
           userData['twentyStatements']['entries'] as List<dynamic>;
-      if (toleranceTestList.isNotEmpty)
+      if (toleranceTestList.isNotEmpty) {
         statements = List.from(toleranceTestList);
+      }
       setState(() {
         _isLoading = false;
       });
@@ -93,7 +94,7 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
                   height: MediaQuery.of(context).size.height,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(25),
-                      image: DecorationImage(
+                      image: const DecorationImage(
                           image:
                               AssetImage('lib/assets/images/icons/si_bg.jpg'),
                           fit: BoxFit.cover)),
@@ -105,10 +106,10 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
                           children: [
                             IconButton(
                                 onPressed: () => Navigator.of(context).pop(),
-                                icon: Icon(Icons.arrow_back)),
+                                icon: const Icon(Icons.arrow_back)),
                             Text('Twenty Statements',
                                 style: GoogleFonts.satisfy(
-                                    textStyle: TextStyle(
+                                    textStyle: const TextStyle(
                                         fontSize: 30,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black))),
@@ -119,11 +120,11 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
                                       'Complete the Twenty-Statement Survey below.',
                                       'Long press an entry to write down the first statements that came to your mind upon hearing the phrase "I am."');
                                 },
-                                icon: Icon(Icons.help_outline_rounded))
+                                icon: const Icon(Icons.help_outline_rounded))
                           ],
                         ),
                         _twentyStatementsContainer(),
-                        Gap(30)
+                        const Gap(30)
                       ],
                     ),
                   ),
@@ -138,10 +139,10 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
       decoration: BoxDecoration(
           border: Border.all(color: Colors.black, width: 0.2),
           borderRadius: BorderRadius.circular(25),
-          color: Color.fromARGB(255, 219, 219, 219)),
+          color: const Color.fromARGB(255, 219, 219, 219)),
       child: allPadding8Pix(ListView.builder(
           shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           itemCount: 20,
           itemBuilder: (context, index) {
             return GestureDetector(
@@ -153,10 +154,10 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
                     Text('I am ', style: GoogleFonts.inter()),
                     if (statements[index].isNotEmpty)
                       Text(statements[index],
-                          style:
-                              TextStyle(decoration: TextDecoration.underline))
+                          style: const TextStyle(
+                              decoration: TextDecoration.underline))
                     else
-                      Text('__________________________________________')
+                      const Text('__________________________________________')
                   ],
                 ),
               ),
@@ -175,20 +176,20 @@ class _TwentyStatementsScreenState extends State<TwentyStatementsScreen> {
                 child: AlertDialog(
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20)),
-                  content: Container(
+                  content: SizedBox(
                     width: MediaQuery.of(context).size.width * 0.75,
                     height: MediaQuery.of(context).size.height * 0.5,
                     child: Column(
                       children: [
                         Text('Add a Statement',
                             style: GoogleFonts.inter(
-                                textStyle: TextStyle(fontSize: 20))),
+                                textStyle: const TextStyle(fontSize: 20))),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 20),
                           child: customTextField('Statement',
                               statementController, TextInputType.multiline),
                         ),
-                        Gap(30),
+                        const Gap(30),
                         ElevatedButton(
                             onPressed: () {
                               statements[index] = statementController.text;

@@ -73,7 +73,7 @@ class _RegisterSecondPageScreenState extends State<RegisterSecondPageScreen> {
     try {
       final orgs = await FirebaseFirestore.instance.collection('orgs').get();
 
-      orgs.docs.forEach((DocumentSnapshot doc) {
+      for (final doc in orgs.docs) {
         String docId = doc.id;
         String name = doc['name'];
         String nature = doc['nature'];
@@ -89,7 +89,7 @@ class _RegisterSecondPageScreenState extends State<RegisterSecondPageScreen> {
         setState(() {
           _isLoading = false;
         });
-      });
+      }
     } catch (error) {
       scaffoldMessenger.showSnackBar(
           SnackBar(content: Text('Error getting all orgs: $error')));
@@ -202,7 +202,6 @@ class _RegisterSecondPageScreenState extends State<RegisterSecondPageScreen> {
           .collection('orgs')
           .doc(_selectedOrgID)
           .get();
-      print(org.data());
       List<dynamic> orgMembers =
           (org.data() as Map<dynamic, dynamic>)['members'];
       orgMembers.add(FirebaseAuth.instance.currentUser!.uid);
@@ -279,7 +278,7 @@ class _RegisterSecondPageScreenState extends State<RegisterSecondPageScreen> {
         if (_selectedCategory == 'IN SCHOOL')
           Column(
             children: [
-              horizontalPadding8Pix(Row(
+              horizontalPadding8Pix(const Row(
                 children: [
                   Text('In School Status'),
                 ],
@@ -305,7 +304,7 @@ class _RegisterSecondPageScreenState extends State<RegisterSecondPageScreen> {
         if (_selectedCategory == 'OUT OF SCHOOL')
           Column(
             children: [
-              horizontalPadding8Pix(Row(children: [
+              horizontalPadding8Pix(const Row(children: [
                 Text('Out of School Status'),
               ])),
               dropdownWidget(
@@ -325,7 +324,7 @@ class _RegisterSecondPageScreenState extends State<RegisterSecondPageScreen> {
           Column(
             children: [
               horizontalPadding8Pix(
-                  Row(children: [Text('Labor Force Status')])),
+                  const Row(children: [Text('Labor Force Status')])),
               dropdownWidget(
                   _selectedLaborForceStatus != null
                       ? _selectedLaborForceStatus!

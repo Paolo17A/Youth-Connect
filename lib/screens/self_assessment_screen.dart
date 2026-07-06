@@ -50,10 +50,11 @@ class _SelfAssessmentScreenState extends State<SelfAssessmentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
         Navigator.popUntil(context, ModalRoute.withName('/home'));
-        return false;
       },
       child: Scaffold(
           appBar: AppBar(
@@ -120,7 +121,7 @@ class _SelfAssessmentScreenState extends State<SelfAssessmentScreen> {
                     Text('EARNED BADGES',
                         style:
                             GoogleFonts.poppins(fontWeight: FontWeight.bold)),
-                    Gap(40),
+                    const Gap(40),
                     if (!hasPersonalShieldBadge && !hasTwentyStatementsBadge)
                       Text('You have not yet earned any badges.',
                           style: GoogleFonts.poppins(

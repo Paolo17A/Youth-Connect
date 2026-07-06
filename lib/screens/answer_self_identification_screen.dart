@@ -31,7 +31,6 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
   }
 
   void _submitAnswer() async {
-    print('SUBMITTING');
     FocusScope.of(context).unfocus();
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
@@ -77,7 +76,7 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
       setState(() {
         _isLoading = false;
       });
-      scaffoldMessenger.showSnackBar(SnackBar(
+      scaffoldMessenger.showSnackBar(const SnackBar(
           content: Text('Successfully added self identification entry.')));
       navigator.pop();
       navigator.pushReplacementNamed(
@@ -105,7 +104,7 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
                 height: MediaQuery.of(context).size.height,
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
-                    image: DecorationImage(
+                    image: const DecorationImage(
                         image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                         fit: BoxFit.cover)),
               ),
@@ -117,11 +116,11 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
                   Image.asset('lib/assets/images/icons/self.png', scale: 0.9),
             ),
             Padding(
-              padding: EdgeInsets.all(22),
+              padding: const EdgeInsets.all(22),
               child: Column(
                 children: [
                   Padding(
-                      padding: EdgeInsets.all(4),
+                      padding: const EdgeInsets.all(4),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -136,7 +135,7 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
                               child: Text(
                                 'X',
                                 style: GoogleFonts.pontanoSans(
-                                    textStyle: TextStyle(
+                                    textStyle: const TextStyle(
                                         color: Colors.black,
                                         fontSize: 30,
                                         fontWeight: FontWeight.bold)),
@@ -144,27 +143,27 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
                         ],
                       )),
                   Padding(
-                    padding: EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(10),
                     child: Text(
                         widget.category == allSelfIdentification[0].category
                             ? 'Self-Identification'
                             : widget.category,
                         textAlign: TextAlign.center,
                         style: GoogleFonts.satisfy(
-                            textStyle: TextStyle(fontSize: 32))),
+                            textStyle: const TextStyle(fontSize: 32))),
                   ),
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.88,
                     child: Text(widget.question,
                         style: GoogleFonts.poppins(
-                            textStyle: TextStyle(fontSize: 21))),
+                            textStyle: const TextStyle(fontSize: 21))),
                   ),
                   Row(
                     children: [
                       Text('Question #${widget.questionIndex.toString()}',
                           style: GoogleFonts.sarala(
-                              textStyle:
-                                  TextStyle(fontSize: 16, color: Colors.grey))),
+                              textStyle: const TextStyle(
+                                  fontSize: 16, color: Colors.grey))),
                     ],
                   ),
                   Padding(
@@ -187,13 +186,13 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
                             },
                             style: ElevatedButton.styleFrom(
                                 backgroundColor:
-                                    Color.fromARGB(255, 175, 210, 244),
+                                    const Color.fromARGB(255, 175, 210, 244),
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(40))),
                             child: Text('SUBMIT',
                                 style: GoogleFonts.poppins(
                                     color: Colors.black,
-                                    textStyle: TextStyle(
+                                    textStyle: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 18))))
                       ],
@@ -206,7 +205,7 @@ class _AnswerPrereqScreenState extends State<AnswerSelfIdentificationScreen> {
               Container(
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height,
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 child: const Center(
                   child: CircularProgressIndicator(),
                 ),

@@ -10,7 +10,7 @@ class NewSelfIdentificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 149, 184, 218),
+      backgroundColor: const Color.fromARGB(255, 149, 184, 218),
       body: SafeArea(
           child: allPadding8Pix(Column(
         children: [
@@ -18,7 +18,7 @@ class NewSelfIdentificationScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 35),
             child: Text('Self Identification',
                 style: GoogleFonts.poppins(
-                    textStyle: TextStyle(
+                    textStyle: const TextStyle(
                         color: Colors.black,
                         fontSize: 27,
                         fontWeight: FontWeight.bold))),

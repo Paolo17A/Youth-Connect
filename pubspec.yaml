@@ -38,34 +38,35 @@ dependencies:
   firebase_core: ^2.15.1
   firebase_auth: ^4.9.0
   cloud_firestore: ^4.9.1
-  store_redirect: ^2.0.1
-  google_fonts: ^6.0.0
+  store_redirect: ^2.0.4
+  google_fonts: ^6.2.1
   intl: ^0.18.1
   dropdown_search: ^5.0.6
-  url_launcher: ^6.1.14
-  flutter_launcher_icons: ^0.13.1
-  video_thumbnail: ^0.5.3
-  image_picker: ^1.0.4
+  url_launcher: ^6.3.2
+  video_thumbnail: ^0.5.6
+  image_picker: ^1.2.3
   firebase_storage: ^11.2.8
   dotted_border: ^2.1.0
   gap: ^3.0.1
   widget_mask: ^1.0.0+0
-  carousel_slider: ^4.2.1
+  carousel_slider: ^5.0.0
+
+dependency_overrides:
+  win32: ^5.5.4
+  flutter_plugin_android_lifecycle: ^2.0.35
+  path_provider: ^2.1.6
+  path_provider_android: ^2.3.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^4.0.0
 
 flutter_launcher_icons:
   android: true
   image_path_android: "lib/assets/images/ywda_logo.png"
   min_sdk_android: 21
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^2.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

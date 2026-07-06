@@ -58,22 +58,23 @@ class _SubmittedQuizResultScreenState extends State<SubmittedQuizResultScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
         Navigator.popUntil(context, ModalRoute.withName('/skills'));
         Navigator.pushReplacementNamed(context, '/skills');
-        return true;
       },
       child: Scaffold(
           appBar: AppBar(
               title: Center(
                   child: Text(widget.selectedSubskill.subSkillName,
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(fontWeight: FontWeight.bold))))),
+                          textStyle: const TextStyle(fontWeight: FontWeight.bold))))),
           body: _isLoading
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : Padding(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(children: [
                     Container(
                       decoration: BoxDecoration(
@@ -100,7 +101,7 @@ class _SubmittedQuizResultScreenState extends State<SubmittedQuizResultScreen> {
                             itemCount: quizContent.length,
                             itemBuilder: (context, index) {
                               return Padding(
-                                  padding: EdgeInsets.all(6),
+                                  padding: const EdgeInsets.all(6),
                                   child: Container(
                                     width: MediaQuery.of(context).size.width *
                                         0.85,
@@ -123,7 +124,7 @@ class _SubmittedQuizResultScreenState extends State<SubmittedQuizResultScreen> {
                                                   0.05,
                                               child: Text('${index + 1}. ',
                                                   style: GoogleFonts.poppins(
-                                                      textStyle: TextStyle(
+                                                      textStyle: const TextStyle(
                                                           color: Colors.white,
                                                           fontWeight:
                                                               FontWeight.bold,
@@ -137,7 +138,7 @@ class _SubmittedQuizResultScreenState extends State<SubmittedQuizResultScreen> {
                                               child: Text(
                                                   '${quizContent[index]['question']}',
                                                   style: GoogleFonts.poppins(
-                                                      textStyle: TextStyle(
+                                                      textStyle: const TextStyle(
                                                           color: Colors.white,
                                                           fontWeight:
                                                               FontWeight.bold,
@@ -175,7 +176,7 @@ class _SubmittedQuizResultScreenState extends State<SubmittedQuizResultScreen> {
       child: Text(
         answer,
         style: GoogleFonts.poppins(
-            textStyle: TextStyle(color: Colors.white, fontSize: 10)),
+            textStyle: const TextStyle(color: Colors.white, fontSize: 10)),
       ),
     );
   }

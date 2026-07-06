@@ -43,11 +43,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   String _civilStatus = '';
   final _specialGenderController = TextEditingController();
 
-  String? _selectedCategory = '';
   final TextEditingController _schoolController = TextEditingController();
-  String? _selectedInSchoolStatus = '';
-  String? _selectedOutSchoolStatus = '';
-  String? _selectedLaborForceStatus = '';
 
   @override
   void initState() {
@@ -129,11 +125,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         _middlenameController.text.isEmpty ||
         _lastNameController.text.isEmpty) {
       scaffoldMessenger
-          .showSnackBar(SnackBar(content: Text('Please fill up all fields')));
+          .showSnackBar(const SnackBar(content: Text('Please fill up all fields')));
       return;
     } else if (age < 15 || age > 30) {
       scaffoldMessenger.showSnackBar(
-          SnackBar(content: Text('Your age must be between 15-30 years old.')));
+          const SnackBar(content: Text('Your age must be between 15-30 years old.')));
       return;
     }
 
@@ -180,7 +176,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         _isLoading = false;
       });
       scaffoldMessenger.showSnackBar(
-          SnackBar(content: Text('Successfully edited profile!')));
+          const SnackBar(content: Text('Successfully edited profile!')));
       navigatorState.pop();
       navigatorState.pushReplacementNamed('/profile');
     } catch (error) {
@@ -289,7 +285,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               if (_imageFile == null && _profileImageURL != '')
                                 _removeCurrentPictureWidget(),
                               _uploadProfilePictureWidget(),
-                              Gap(20),
+                              const Gap(20),
                               _firstNameWidget(),
                               _middleNameWidget(),
                               _lastNameWidget(),
@@ -299,7 +295,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               _civilStatusWidgets(),
                               //_categoryWidgets(),
                               _schoolWidget(),
-                              Gap(40),
+                              const Gap(40),
                               if (_isEditing)
                                 ElevatedButton(
                                     onPressed: _updateUserProfile,
@@ -455,7 +451,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 border: Border.all(color: Colors.black, width: 0.5),
                 borderRadius: BorderRadius.circular(10)),
             child: TextButton(
@@ -495,18 +491,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           }, [
             'Alaminos',
             'Bay',
-            'Biñan',
+            'BiÃ±an',
             'Botocan',
             'Cabuyao',
             'Calamba',
             'Camp Vicente Lim',
             'Canlubang',
             'Cavinti',
-            'College Los Baños',
+            'College Los BaÃ±os',
             'Famy',
             'Kalayaan',
             'Liliw',
-            'Los Baños',
+            'Los BaÃ±os',
             'Luisiana',
             'Lumban',
             'Mabitac',
@@ -531,22 +527,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  /*Widget _cityWidget() {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(children: [
-        Row(children: [
-          Text('Current Residing City', style: GoogleFonts.poppins()),
-        ]),
-        customTextField(
-            'City/Municipality', _residingCity, TextInputType.name),
-      ]),
-    );
-  }*/
-
   Widget _genderWidgets() {
     return Padding(
-        padding: EdgeInsets.all(8),
+        padding: const EdgeInsets.all(8),
         child: Column(children: [
           Row(children: [
             Text('Gender', style: GoogleFonts.poppins()),
@@ -571,7 +554,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Widget _civilStatusWidgets() {
     return Padding(
-        padding: EdgeInsets.all(8),
+        padding: const EdgeInsets.all(8),
         child: Column(children: [
           Row(children: [
             Text('Civil Status', style: GoogleFonts.poppins()),
@@ -590,90 +573,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             'WIDOWED',
             'SEPARATE'
           ], _civilStatus, false, enabled: _isEditing),
-        ]));
-  }
-
-  Widget _categoryWidgets() {
-    return Padding(
-        padding: EdgeInsets.all(8),
-        child: Column(children: [
-          Row(children: [Text('Youth Category', style: GoogleFonts.poppins())]),
-          dropdownWidget(_selectedCategory != null ? _selectedCategory! : '',
-              (selected) {
-            setState(() {
-              if (selected != null) {
-                _selectedCategory = selected;
-              }
-            });
-          }, ['IN SCHOOL', 'OUT OF SCHOOL', 'LABOR FORCE'], 'Youth Category',
-              false),
-          if (_selectedCategory == 'IN SCHOOL')
-            Column(
-              children: [
-                Row(
-                  children: [
-                    Text('In School Status'),
-                  ],
-                ),
-                dropdownWidget(
-                    _selectedInSchoolStatus != null
-                        ? _selectedInSchoolStatus!
-                        : '', (selected) {
-                  setState(() {
-                    if (selected != null) {
-                      _selectedInSchoolStatus = selected;
-                    }
-                  });
-                }, [
-                  'HIGH SCHOOL',
-                  'SENIOR HIGH SCHOOL',
-                  'COLLEGE',
-                  'POST GRADUATE',
-                  'WORKING STUDENT'
-                ], 'Status', false),
-              ],
-            ),
-          if (_selectedCategory == 'OUT OF SCHOOL')
-            Column(
-              children: [
-                Row(
-                  children: [
-                    Text('Out of School Status'),
-                  ],
-                ),
-                dropdownWidget(
-                    _selectedOutSchoolStatus != null
-                        ? _selectedOutSchoolStatus!
-                        : '', (selected) {
-                  setState(() {
-                    if (selected != null) {
-                      _selectedOutSchoolStatus = selected;
-                    }
-                  });
-                }, ['HIGH SCHOOL', 'SENIOR HIGH SCHOOL', 'COLLEGE'], 'Status',
-                    false),
-              ],
-            ),
-          if (_selectedCategory == 'LABOR FORCE')
-            Column(
-              children: [
-                Row(children: [Text('Labor Force Status')]),
-                dropdownWidget(
-                    _selectedLaborForceStatus != null
-                        ? _selectedLaborForceStatus!
-                        : '', (selected) {
-                  setState(() {
-                    if (selected != null) {
-                      _selectedLaborForceStatus = selected;
-                    }
-                  });
-                }, [
-                  'TECHNICIANS & ASSOCIATE PROFESSIONS SERVICE & SALES WORKERS',
-                  'ELEMENTARY OCCUPATION',
-                  'PLANT MACHINE OPERATORS & ASSEMBLERS'
-                ], 'Status', false),
-              ],
-            ),
         ]));
   }
 

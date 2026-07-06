@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -78,7 +80,7 @@ class SelectedOrganizationScreen extends StatelessWidget {
                   thickness: 2,
                   indent: 20,
                   endIndent: 20,
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withValues(alpha: 0.2),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -152,7 +154,7 @@ class SelectedOrganizationScreen extends StatelessWidget {
                   thickness: 2,
                   indent: 20,
                   endIndent: 20,
-                  color: Colors.black.withOpacity(0.2),
+                  color: Colors.black.withValues(alpha: 0.2),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(12),
@@ -167,12 +169,12 @@ class SelectedOrganizationScreen extends StatelessWidget {
   }
 }
 
-_launchURL(String _url) async {
-  final url = Uri.parse(_url);
+_launchURL(String urlString) async {
+  final url = Uri.parse(urlString);
   if (await canLaunchUrl(url)) {
     await launchUrl(url);
   } else {
     // Handle the case where the URL cannot be launched
-    print('Could not launch $url');
+    developer.log('Could not launch $url');
   }
 }

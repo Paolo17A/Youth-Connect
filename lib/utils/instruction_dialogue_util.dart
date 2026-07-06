@@ -8,7 +8,7 @@ void displayInstructionDialogue(
       builder: ((context) => AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          content: Container(
+          content: SizedBox(
             width: MediaQuery.of(context).size.width * 0.7,
             height: MediaQuery.of(context).size.height * 0.6,
             child: Padding(
@@ -19,7 +19,7 @@ void displayInstructionDialogue(
                 children: [
                   Text('Task:',
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(fontWeight: FontWeight.bold))),
+                          textStyle: const TextStyle(fontWeight: FontWeight.bold))),
                   Text(task,
                       textAlign: TextAlign.left,
                       softWrap: true,
@@ -27,7 +27,7 @@ void displayInstructionDialogue(
                   const SizedBox(height: 30),
                   Text('Description:',
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(fontWeight: FontWeight.bold))),
+                          textStyle: const TextStyle(fontWeight: FontWeight.bold))),
                   Text(instruction,
                       textAlign: TextAlign.justify,
                       softWrap: true,
@@ -46,7 +46,7 @@ void selfAssessmentInstructionDialogue(
       builder: ((context) => AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          content: Container(
+          content: SizedBox(
             width: MediaQuery.of(context).size.width * 0.75,
             height: height ?? MediaQuery.of(context).size.height * 0.75,
             child: SingleChildScrollView(

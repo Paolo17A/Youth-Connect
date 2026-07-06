@@ -60,9 +60,9 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
     return Scaffold(
       body: SafeArea(
           child: _isLoading
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : Padding(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(
                     children: [
                       Image.asset('lib/assets/images/icons/icons-ranking.png'),
@@ -73,7 +73,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                             child: Text(widget.selectedSkill.skillName,
                                 textAlign: TextAlign.center,
                                 style: GoogleFonts.poppins(
-                                    textStyle: TextStyle(
+                                    textStyle: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 26)))),
                       ),
@@ -95,7 +95,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                             child: Text('RANKING',
                                                 textAlign: TextAlign.center,
                                                 style: GoogleFonts.notoSans(
-                                                    textStyle: TextStyle(
+                                                    textStyle: const TextStyle(
                                                         fontWeight:
                                                             FontWeight.bold,
                                                         fontSize: 15)))),
@@ -107,7 +107,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                           child: Text('NAME',
                                               textAlign: TextAlign.center,
                                               style: GoogleFonts.notoSans(
-                                                  textStyle: TextStyle(
+                                                  textStyle: const TextStyle(
                                                       fontWeight:
                                                           FontWeight.bold,
                                                       fontSize: 15))),
@@ -120,7 +120,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                           child: Text('MEDALS',
                                               textAlign: TextAlign.center,
                                               style: GoogleFonts.notoSans(
-                                                  textStyle: TextStyle(
+                                                  textStyle: const TextStyle(
                                                       fontWeight:
                                                           FontWeight.bold,
                                                       fontSize: 15))),
@@ -139,7 +139,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                                     .width *
                                                 0.9,
                                             height: 70,
-                                            decoration: BoxDecoration(
+                                            decoration: const BoxDecoration(
                                               color: Color.fromARGB(
                                                   255, 115, 146, 175),
                                             ),
@@ -155,7 +155,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                                         textAlign:
                                                             TextAlign.center,
                                                         style: GoogleFonts.poly(
-                                                            textStyle: TextStyle(
+                                                            textStyle: const TextStyle(
                                                                 color: Colors
                                                                     .white,
                                                                 fontSize:
@@ -171,7 +171,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                                             MainAxisAlignment
                                                                 .spaceEvenly,
                                                         children: [
-                                                          CircleAvatar(
+                                                          const CircleAvatar(
                                                             backgroundColor:
                                                                 Colors.white,
                                                             radius: 27,
@@ -182,7 +182,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                                             userData[
                                                                 'fullName'],
                                                             style: GoogleFonts.notoSans(
-                                                                textStyle: TextStyle(
+                                                                textStyle: const TextStyle(
                                                                     color: Colors
                                                                         .white,
                                                                     fontWeight:
@@ -205,7 +205,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                                       textAlign:
                                                           TextAlign.center,
                                                       style: GoogleFonts.poly(
-                                                          textStyle: TextStyle(
+                                                          textStyle: const TextStyle(
                                                               color:
                                                                   Colors.white,
                                                               fontWeight:
@@ -227,7 +227,7 @@ class _SkillLeaderboardScreenState extends State<SkillLeaderboardScreen> {
                                     'NO ELIGIBLE USERS AVAILABLE',
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.poppins(
-                                        textStyle: TextStyle(
+                                        textStyle: const TextStyle(
                                             fontSize: 36,
                                             fontWeight: FontWeight.bold)),
                                   ),

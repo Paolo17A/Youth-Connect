@@ -74,10 +74,11 @@ class _AllOrganizationsScreenState extends State<AllOrganizationsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
         Navigator.popUntil(context, ModalRoute.withName('/home'));
-        return false;
       },
       child: Scaffold(
           bottomNavigationBar: bottomNavigationBar(context, 2),
@@ -87,7 +88,7 @@ class _AllOrganizationsScreenState extends State<AllOrganizationsScreen> {
             onTap: () => FocusScope.of(context).unfocus(),
             child: SafeArea(
               child: _isLoading
-                  ? Center(child: CircularProgressIndicator())
+                  ? const Center(child: CircularProgressIndicator())
                   : Column(children: [
                       Padding(
                         padding: const EdgeInsets.all(8.0),

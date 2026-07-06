@@ -57,7 +57,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           const SnackBar(content: Text('Passwords do not match.')));
       return;
     } else if (_passwordController.text.length < 6) {
-      scaffoldMessenger.showSnackBar(SnackBar(
+      scaffoldMessenger.showSnackBar(const SnackBar(
           content: Text('Password must be awt least six characters long.')));
       return;
     }

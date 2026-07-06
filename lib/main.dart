@@ -51,7 +51,7 @@ class MyApp extends StatelessWidget {
     '/lusogIsip': (context) => const LusogIsip(),
     '/events': (context) => const AllProjectsScreen(),
     '/profile': (context) => const UserProfileScreen(),
-    '/edit': (context) => EditProfileScreen(),
+    '/edit': (context) => const EditProfileScreen(),
     '/skills': (context) => const SkillsDevelopmentScreen(),
     '/answerSurvey': (context) => const AnswerSurveyScreen(),
     '/selfIdentification': (context) => const SelfIdentificationScreen(),
@@ -89,12 +89,14 @@ class MyApp extends StatelessWidget {
               borderRadius: BorderRadius.all(Radius.circular(10)))),
       elevatedButtonTheme: ElevatedButtonThemeData(
           style: ButtonStyle(
-              shape: MaterialStateProperty.all<OutlinedBorder>(
+              shape: WidgetStateProperty.all<OutlinedBorder>(
                   const RoundedRectangleBorder(
                       borderRadius:
                           BorderRadiusDirectional.all(Radius.circular(10)))),
-              backgroundColor: MaterialStateProperty.all<Color>(
-                  const Color.fromARGB(255, 53, 113, 217)))));
+              backgroundColor: WidgetStateProperty.all<Color>(
+                  const Color.fromARGB(255, 53, 113, 217)),
+              foregroundColor:
+                  WidgetStateProperty.all<Color>(Colors.white))));
 
   // This widget is the root of your application.
   @override

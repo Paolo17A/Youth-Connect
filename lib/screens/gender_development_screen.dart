@@ -9,10 +9,10 @@ class GenderDevelopmentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 149, 184, 218),
+        backgroundColor: const Color.fromARGB(255, 149, 184, 218),
         body: SafeArea(
             child: Padding(
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -21,7 +21,7 @@ class GenderDevelopmentScreen extends StatelessWidget {
                 children: [
                   Text('The Gender Bread Person',
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(
+                          textStyle: const TextStyle(
                               color: Colors.black,
                               fontSize: 27,
                               fontWeight: FontWeight.bold))),
@@ -46,7 +46,7 @@ class GenderDevelopmentScreen extends StatelessWidget {
                               'https://www.itspronouncedmetrosexual.com/'),
                           style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.white),
-                          child: Text(
+                          child: const Text(
                             'Press here for a bigger bite',
                             textAlign: TextAlign.center,
                             style: TextStyle(

@@ -44,7 +44,6 @@ class _AnswerSurveyScreenState extends State<AnswerSurveyScreen> {
 
       surveyID = surveys.docs.first.id;
       surveyQuestions = surveys.docs.first.data()['questions'];
-      print('Survey Questions: ${surveyQuestions}');
       for (int i = 0; i < surveyQuestions.length; i++) {
         surveyControllers.add(TextEditingController());
       }
@@ -76,8 +75,8 @@ class _AnswerSurveyScreenState extends State<AnswerSurveyScreen> {
   void submitSurvey() async {
     for (int i = 0; i < surveyControllers.length; i++) {
       if (surveyControllers[i].text.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Please answer all survey questions.')));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Please answer all survey questions.')));
         return;
       }
     }
@@ -116,9 +115,8 @@ class _AnswerSurveyScreenState extends State<AnswerSurveyScreen> {
           .update({'surveyAnswers': surveyAnswers});
 
       //  Display success messages and return to self-assessment screen
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: const Text(
-              'Successfully submitted self-identification survey!')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Successfully submitted self-identification survey!')));
       Navigator.popAndPushNamed(context, '/assessment');
     } catch (error) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -137,11 +135,12 @@ class _AnswerSurveyScreenState extends State<AnswerSurveyScreen> {
           appBar: AppBar(
               title: Text('SELF IDENTIFICATION',
                   style: GoogleFonts.poppins(
-                      textStyle: TextStyle(fontWeight: FontWeight.bold)))),
+                      textStyle:
+                          const TextStyle(fontWeight: FontWeight.bold)))),
           body: _isLoading
-              ? Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator())
               : Padding(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(
                     children: [
                       ListView.builder(
@@ -155,7 +154,7 @@ class _AnswerSurveyScreenState extends State<AnswerSurveyScreen> {
                                 children: [
                                   Text(surveyQuestions[index]['question'],
                                       style: GoogleFonts.poppins(
-                                          textStyle: TextStyle(
+                                          textStyle: const TextStyle(
                                               fontWeight: FontWeight.bold))),
                                   TextField(
                                       controller: surveyControllers[index],
@@ -198,7 +197,7 @@ class _AnswerSurveyScreenState extends State<AnswerSurveyScreen> {
                                     shape: RoundedRectangleBorder(
                                         borderRadius:
                                             BorderRadius.circular(30))),
-                                child: Text('SUBMIT')),
+                                child: const Text('SUBMIT')),
                           ],
                         ),
                       )

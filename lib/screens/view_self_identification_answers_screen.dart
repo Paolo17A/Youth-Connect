@@ -50,7 +50,7 @@ class _ViewSelfIdentificationAnswerScreenState
               height: MediaQuery.of(context).size.height,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(25),
-                  image: DecorationImage(
+                  image: const DecorationImage(
                       image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                       fit: BoxFit.cover)),
             ),
@@ -61,11 +61,11 @@ class _ViewSelfIdentificationAnswerScreenState
             child: Image.asset('lib/assets/images/icons/self.png', scale: 0.9),
           ),
           Padding(
-            padding: EdgeInsets.all(22),
+            padding: const EdgeInsets.all(22),
             child: Column(
               children: [
                 Padding(
-                    padding: EdgeInsets.all(4),
+                    padding: const EdgeInsets.all(4),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -76,7 +76,7 @@ class _ViewSelfIdentificationAnswerScreenState
                             child: Text(
                               'X',
                               style: GoogleFonts.pontanoSans(
-                                  textStyle: TextStyle(
+                                  textStyle: const TextStyle(
                                       color: Colors.black,
                                       fontSize: 30,
                                       fontWeight: FontWeight.bold)),
@@ -84,20 +84,20 @@ class _ViewSelfIdentificationAnswerScreenState
                       ],
                     )),
                 Padding(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Text(
                       widget.category == allSelfIdentification[0].category
                           ? 'Self-Identification'
                           : widget.category,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.satisfy(
-                          textStyle: TextStyle(fontSize: 32))),
+                          textStyle: const TextStyle(fontSize: 32))),
                 ),
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.88,
                   child: Text(widget.question,
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(fontSize: 21))),
+                          textStyle: const TextStyle(fontSize: 21))),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),

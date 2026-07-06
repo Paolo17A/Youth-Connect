@@ -8,7 +8,7 @@ class LusogIsip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 240, 242, 245),
+      backgroundColor: const Color.fromARGB(255, 240, 242, 245),
       body: SafeArea(
         child: Stack(
           children: [
@@ -17,7 +17,7 @@ class LusogIsip extends StatelessWidget {
               height: MediaQuery.of(context).size.height,
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(25),
-                  image: DecorationImage(
+                  image: const DecorationImage(
                       image: AssetImage('lib/assets/images/icons/si_bg.jpg'),
                       fit: BoxFit.cover)),
             ),
@@ -27,7 +27,7 @@ class LusogIsip extends StatelessWidget {
               child: Image.asset('lib/assets/images/icons/mh.png', scale: 1),
             ),
             Padding(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
                     Row(children: [
@@ -45,7 +45,7 @@ class LusogIsip extends StatelessWidget {
                               'Lusog-Isip is the first mobile app for mental health and self-care culturally adopted for the Philippines. It uses evidence-based screening tools and interventions to help you on your journey towards better overall well-being and healthier coping strategies.',
                               textAlign: TextAlign.justify,
                               style: GoogleFonts.roboto(
-                                  textStyle: TextStyle(
+                                  textStyle: const TextStyle(
                                       fontSize: 25,
                                       color: Colors.black,
                                       fontWeight: FontWeight.bold)))),
@@ -68,7 +68,7 @@ class LusogIsip extends StatelessWidget {
                                       } else {
                                         // Handle the case where the URL cannot be launched
                                         ScaffoldMessenger.of(context)
-                                            .showSnackBar(SnackBar(
+                                            .showSnackBar(const SnackBar(
                                                 content: Text(
                                                     'Unable to open Play Store.')));
                                       }
@@ -86,7 +86,7 @@ class LusogIsip extends StatelessWidget {
                                             'lib/assets/images/icons/android.png'),
                                         Text('Download\nAPK',
                                             style: GoogleFonts.roboto(
-                                                textStyle: TextStyle(
+                                                textStyle: const TextStyle(
                                                     fontSize: 20,
                                                     fontWeight: FontWeight.bold,
                                                     color: Colors.black))),
@@ -106,7 +106,7 @@ class LusogIsip extends StatelessWidget {
                                       } else {
                                         // Handle the case where the URL cannot be launched
                                         ScaffoldMessenger.of(context)
-                                            .showSnackBar(SnackBar(
+                                            .showSnackBar(const SnackBar(
                                                 content: Text(
                                                     'Unable to open Link.')));
                                       }
@@ -118,7 +118,7 @@ class LusogIsip extends StatelessWidget {
                                                 BorderRadius.circular(15))),
                                     child: Text('Visit Website',
                                         style: GoogleFonts.roboto(
-                                            textStyle: TextStyle(
+                                            textStyle: const TextStyle(
                                                 fontSize: 23,
                                                 fontWeight: FontWeight.bold,
                                                 color: Colors.black)))),

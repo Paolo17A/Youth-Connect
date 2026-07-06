@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -39,19 +41,20 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
                   },
                   child: Text('RETAKE',
                       style: GoogleFonts.poppins(
-                          textStyle: TextStyle(
+                          textStyle: const TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 16))))
           ],
         ),
         body: SingleChildScrollView(
             child: Column(children: [
           Padding(
-            padding: EdgeInsets.all(15),
+            padding: const EdgeInsets.all(15),
             child: Center(
               child: Text(
                   'STATUS: ${(submittedSubskill['status']).toString().toUpperCase()}',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30)),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 30)),
             ),
           ),
           if (submittedSubskill['status'] == 'GRADED')
@@ -60,7 +63,7 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
               children: [
                 Text('Grade:',
                     style: GoogleFonts.poppins(
-                        textStyle: TextStyle(fontSize: 25))),
+                        textStyle: const TextStyle(fontSize: 25))),
                 if (submittedSubskill['grade'] == 1)
                   Padding(
                     padding: const EdgeInsets.all(8.0),
@@ -88,7 +91,7 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
               thisSubskill.requiredTaskType == TaskType.VIDEO
                   ? submittedSubskill['videoTitle']
                   : submittedSubskill['essayTitle'],
-              style: TextStyle(
+              style: const TextStyle(
                   color: Colors.black,
                   fontWeight: FontWeight.bold,
                   fontSize: 20)),
@@ -96,7 +99,8 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
             GestureDetector(
                 onTap: () => _launchURL(submittedSubskill['videoURL']),
                 child: Text(submittedSubskill['videoURL'],
-                    style: TextStyle(decoration: TextDecoration.underline)))
+                    style:
+                        const TextStyle(decoration: TextDecoration.underline)))
           else if (thisSubskill.requiredTaskType == TaskType.ESSAY)
             Container(
                 height: 500,
@@ -108,7 +112,7 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(11),
                   child: SingleChildScrollView(
                       child: Text(submittedSubskill['essayContent'],
-                          style: TextStyle(fontSize: 15))),
+                          style: const TextStyle(fontSize: 15))),
                 )),
           if (remarks.isNotEmpty) _remarksWidget(context)
         ])));
@@ -120,7 +124,7 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
         const SizedBox(height: 90),
         Text('Remarks',
             style: GoogleFonts.poppins(
-                textStyle: TextStyle(color: Colors.black, fontSize: 28))),
+                textStyle: const TextStyle(color: Colors.black, fontSize: 28))),
         Container(
             height: 250,
             width: MediaQuery.of(context).size.width * 0.8,
@@ -129,19 +133,19 @@ class SubmittesSubskillResultScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(11),
               child: SingleChildScrollView(
-                  child: Text(remarks, style: TextStyle(fontSize: 15))),
+                  child: Text(remarks, style: const TextStyle(fontSize: 15))),
             ))
       ],
     );
   }
 
-  _launchURL(String _url) async {
-    final url = Uri.parse(_url);
+  _launchURL(String urlString) async {
+    final url = Uri.parse(urlString);
     if (await canLaunchUrl(url)) {
       await launchUrl(url);
     } else {
       // Handle the case where the URL cannot be launched
-      print('Could not launch $url');
+      developer.log('Could not launch $url');
     }
   }
 }
