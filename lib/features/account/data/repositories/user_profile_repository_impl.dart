@@ -30,7 +30,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   Future<void> createProfile(UserProfile profile) async {
     await _userService.createProfile(
       _uid,
-      UserProfileModel.fromEntity(profile).toJson(),
+      UserProfileModel.fromEntity(profile).toFirestorePatch(),
     );
   }
 
@@ -38,13 +38,14 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   Future<void> updateProfile(UserProfile profile) async {
     await _userService.updateProfile(
       _uid,
-      UserProfileModel.fromEntity(profile).toJson(),
+      UserProfileModel.fromEntity(profile).toFirestorePatch(),
     );
   }
 
   @override
   Future<void> initializeSubcollections() async {
-    await _userService.createProfile(_uid, {
+    await _userService.ensureAssessmentSubcollections(_uid);
+    await _userService.updateProfile(_uid, {
       UserFields.accountInitialized: false,
       UserFields.userType: UserTypes.client,
     });

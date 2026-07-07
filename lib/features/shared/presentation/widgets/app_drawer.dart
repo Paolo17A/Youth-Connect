@@ -24,7 +24,8 @@ class AppDrawer extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: ListTile(
-                    leading: const Icon(Icons.home, color: AppColors.primaryDark),
+                    leading:
+                        const Icon(Icons.home, color: AppColors.primaryDark),
                     title: Text('Home', style: AppTextStyles.navySemiBold16),
                     onTap: () {
                       Navigator.pop(context);
@@ -40,7 +41,7 @@ class AppDrawer extends ConsumerWidget {
                     title: Text('FAQs', style: AppTextStyles.navySemiBold16),
                     onTap: () {
                       Navigator.pop(context);
-                      context.go(AppRoutes.faqs);
+                      context.push(AppRoutes.faqs);
                     },
                   ),
                 ),
@@ -58,7 +59,9 @@ class AppDrawer extends ConsumerWidget {
                 leading: const Icon(Icons.logout),
                 title: Text('Log Out', style: AppTextStyles.primaryWhiteBold20),
                 onTap: () async {
-                  await ref.read(sessionViewModelProvider.notifier).clearSession();
+                  await ref
+                      .read(sessionViewModelProvider.notifier)
+                      .clearSession();
                   if (context.mounted) {
                     context.go(AppRoutes.login);
                   }

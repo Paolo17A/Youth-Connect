@@ -80,7 +80,7 @@ class AnswerSurveyPage extends HookConsumerWidget {
         );
 
         showToast('Successfully submitted self-identification survey!');
-        context.go(AppRoutes.assessment);
+        context.pushReplacement(AppRoutes.assessment);
       } catch (error) {
         showToast('Error submitting survey: $error');
         isLoading.value = false;
@@ -115,16 +115,16 @@ class AnswerSurveyPage extends HookConsumerWidget {
                                           textStyle: const TextStyle(
                                               fontWeight: FontWeight.bold))),
                                   TextField(
-                                      controller: surveyControllers.value[index],
-                                      keyboardType: surveyQuestions.value[index]
-                                                  .questionType ==
+                                      controller:
+                                          surveyControllers.value[index],
+                                      keyboardType: surveyQuestions
+                                                  .value[index].questionType ==
                                               'ESSAY'
                                           ? TextInputType.multiline
                                           : TextInputType.number,
-                                      maxLines:
-                                          surveyQuestions.value[index].questionType == 'ESSAY'
-                                              ? 5
-                                              : 1,
+                                      maxLines: surveyQuestions.value[index].questionType == 'ESSAY'
+                                          ? 5
+                                          : 1,
                                       decoration: InputDecoration(
                                           enabledBorder: OutlineInputBorder(
                                               borderRadius:

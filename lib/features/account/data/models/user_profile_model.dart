@@ -89,4 +89,8 @@ class UserProfileModel with _$UserProfileModel {
         dateEmailVerificationSent: dateEmailVerificationSent,
         skillsDeveloped: skillsDeveloped,
       );
+
+  /// Only non-null fields — safe for Firestore merge updates.
+  Map<String, dynamic> toFirestorePatch() =>
+      stripNullFields(toJson());
 }

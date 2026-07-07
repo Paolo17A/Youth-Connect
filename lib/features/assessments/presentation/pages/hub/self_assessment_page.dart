@@ -115,19 +115,16 @@ class SelfAssessmentPage extends HookConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           selfAssessmentButton(
-                              AppImages.bread,
-                              'GENDER DEVELOPMENT', () {
-                            context.go(AppRoutes.genderDevelopment);
+                              AppImages.bread, 'GENDER DEVELOPMENT', () {
+                            context.push(AppRoutes.genderDevelopment);
                           }, size: 18),
                           selfAssessmentButton(
-                              AppImages.iconsBrain,
-                              'MENTAL HEALTH', () async {
-                            context.go(AppRoutes.mentalHealth);
+                              AppImages.iconsBrain, 'MENTAL HEALTH', () async {
+                            context.push(AppRoutes.mentalHealth);
                           }),
-                          selfAssessmentButton(
-                              AppImages.selfIdentification,
+                          selfAssessmentButton(AppImages.selfIdentification,
                               'SELF IDENTIFICATION', () {
-                            context.go(AppRoutes.psychometric);
+                            context.push(AppRoutes.psychometric);
                           })
                         ],
                       )),

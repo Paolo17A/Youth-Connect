@@ -70,15 +70,13 @@ class MentalHealthPage extends HookConsumerWidget {
             ),
             selfAssessmentButton('', 'Emotional Tracker: My Feelings', () {
               if (hasEmotionEntryToday.value) {
-                context.go(AppRoutes.emotionTracker);
+                context.push(AppRoutes.emotionTracker);
               } else {
-                context.go(AppRoutes.addEmotion);
+                context.push(AppRoutes.addEmotion);
               }
             }, size: 18),
-            selfAssessmentButton(
-                AppImages.lusogIsip,
-                'Lusog Isip',
-                () => context.go(AppRoutes.lusogIsip)),
+            selfAssessmentButton(AppImages.lusogIsip, 'Lusog Isip',
+                () => context.push(AppRoutes.lusogIsip)),
           ],
         )),
       )),

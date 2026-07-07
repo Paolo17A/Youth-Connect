@@ -50,4 +50,12 @@ class GenderDevelopmentModel with _$GenderDevelopmentModel {
         sexAttract: sexAttract.toEntity(),
         romanceAttract: romanceAttract.toEntity(),
       );
+
+  Map<String, dynamic> toFirestoreJson() => {
+        GenderDevelopmentFields.genderIdentity: genderIdentity.toJson(),
+        GenderDevelopmentFields.genderExpression: genderExpression.toJson(),
+        GenderDevelopmentFields.biologicalSex: biologicalSex.toJson(),
+        GenderDevelopmentFields.sexAttract: sexAttract.toJson(),
+        GenderDevelopmentFields.romanceAttract: romanceAttract.toJson(),
+      };
 }

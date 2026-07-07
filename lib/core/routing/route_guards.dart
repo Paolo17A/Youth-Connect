@@ -27,7 +27,17 @@ String? routeGuard(SessionState session, GoRouterState state) {
 
   if (session is SessionAuthenticated) {
     if (isAuthPath) {
-      return session.accountInitialized ? AppRoutes.home : AppRoutes.register;
+      if (session.accountInitialized) {
+        return AppRoutes.home;
+      }
+      // Keep auth entry screens reachable before registration completes.
+      if (path == AppRoutes.welcome ||
+          path == AppRoutes.login ||
+          path == AppRoutes.signup ||
+          path == AppRoutes.forgotPassword) {
+        return null;
+      }
+      return AppRoutes.register;
     }
     if (!session.accountInitialized && !isRegisterPath) {
       return AppRoutes.register;

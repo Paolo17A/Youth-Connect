@@ -16,7 +16,7 @@ class DontHaveAccount extends StatelessWidget {
           Text('Don\'t have an account?', style: AppTextStyles.poppins()),
           TextButton(
               onPressed: () {
-                context.go(AppRoutes.signup);
+                context.push(AppRoutes.signup);
               },
               child: Text(
                 'Sign Up',

@@ -191,8 +191,7 @@ class ToleranceTestPage extends HookConsumerWidget {
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(25),
               image: const DecorationImage(
-                  image: AssetImage(AppImages.siBg),
-                  fit: BoxFit.cover)),
+                  image: AssetImage(AppImages.siBg), fit: BoxFit.cover)),
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -279,7 +278,7 @@ class ToleranceTestPage extends HookConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       SizedBox(
-                        width: 110,
+                        width: 180,
                         child: ElevatedButton(
                             onPressed: () {
                               if (tolerances.value.contains('')) {

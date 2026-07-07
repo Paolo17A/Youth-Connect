@@ -44,7 +44,7 @@ class WelcomePage extends HookConsumerWidget {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20))),
                   onPressed: () {
-                    context.go(AppRoutes.signup);
+                    context.push(AppRoutes.signup);
                   },
                   child: const Text('GET STARTED',
                       style: TextStyle(
@@ -65,7 +65,7 @@ class WelcomePage extends HookConsumerWidget {
                   ),
                   TextButton(
                       onPressed: () {
-                        context.go(AppRoutes.login);
+                        context.push(AppRoutes.login);
                       },
                       child: const Text(
                         'Sign in',

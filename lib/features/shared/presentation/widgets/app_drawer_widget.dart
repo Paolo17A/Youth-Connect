@@ -41,11 +41,10 @@ Drawer appDrawer(BuildContext context, WidgetRef ref) {
                   ),
                   onTap: () {
                     Navigator.pop(context);
-                    context.go(AppRoutes.faqs);
+                    context.push(AppRoutes.faqs);
                   },
                 ),
               ),
-             
             ],
           ),
         ),
@@ -63,7 +62,9 @@ Drawer appDrawer(BuildContext context, WidgetRef ref) {
                       fontWeight: FontWeight.w800,
                       color: Colors.white)),
               onTap: () async {
-                await ref.read(sessionViewModelProvider.notifier).clearSession();
+                await ref
+                    .read(sessionViewModelProvider.notifier)
+                    .clearSession();
                 if (context.mounted) {
                   context.go(AppRoutes.login);
                 }

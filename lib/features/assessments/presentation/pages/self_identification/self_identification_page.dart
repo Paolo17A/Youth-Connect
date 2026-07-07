@@ -42,8 +42,7 @@ class SelfIdentificationPage extends HookConsumerWidget {
         final prereqCategory = allSelfIdentification[0].category;
         final prereqAnswers = identity.categories[prereqCategory];
         if (prereqAnswers != null &&
-            prereqAnswers.length ==
-                allSelfIdentification[0].questions.length) {
+            prereqAnswers.length == allSelfIdentification[0].questions.length) {
           preRequisitesDone.value = true;
         } else {
           preRequisitesDone.value = false;
@@ -95,8 +94,7 @@ class SelfIdentificationPage extends HookConsumerWidget {
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(25),
                               image: const DecorationImage(
-                                  image: AssetImage(
-                                      AppImages.siBgPortrait),
+                                  image: AssetImage(AppImages.siBgPortrait),
                                   fit: BoxFit.cover)),
                           child: Padding(
                             padding: const EdgeInsets.all(10),
@@ -113,7 +111,8 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                               fontWeight: FontWeight.bold))),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 10),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 10),
                                   child: ListView.builder(
                                       shrinkWrap: true,
                                       itemCount: allSelfIdentification[0]
@@ -132,18 +131,22 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                                   allSelfIdentification[0]
                                                       .questions[index];
 
-                                              final answerEntry = selfIdentity
-                                                  .value
-                                                  .categories[selectedCategory]![
+                                              final answerEntry =
+                                                  selfIdentity.value.categories[
+                                                          selectedCategory]![
                                                       selectedQuestion]!;
-                                              final thisAnswer = answerEntry.answer;
-                                              final dateAdded = answerEntry.dateAdded;
+                                              final thisAnswer =
+                                                  answerEntry.answer;
+                                              final dateAdded =
+                                                  answerEntry.dateAdded;
                                               context.push(
                                                   AppRoutes
                                                       .selfIdentificationViewAnswer,
                                                   extra: {
-                                                    'category': selectedCategory,
-                                                    'question': selectedQuestion,
+                                                    'category':
+                                                        selectedCategory,
+                                                    'question':
+                                                        selectedQuestion,
                                                     'answer': thisAnswer,
                                                     'dateAnswered':
                                                         toDateTime(dateAdded),
@@ -183,23 +186,23 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                                     Text('#${index + 1}',
                                                         style: AppTextStyles.novaScript(
                                                             textStyle: TextStyle(
-                                                                color: containsThisPrerequisite(allSelfIdentification[0]
-                                                                            .questions[
-                                                                        index])
+                                                                color: containsThisPrerequisite(
+                                                                        allSelfIdentification[0]
+                                                                                .questions[
+                                                                            index])
                                                                     ? const Color
                                                                         .fromARGB(
-                                                                            255,
-                                                                            34,
-                                                                            52,
-                                                                            189)
+                                                                        255,
+                                                                        34,
+                                                                        52,
+                                                                        189)
                                                                     : Colors
                                                                         .grey,
                                                                 fontStyle:
                                                                     FontStyle
                                                                         .italic,
                                                                 fontWeight:
-                                                                    FontWeight
-                                                                        .bold,
+                                                                    FontWeight.bold,
                                                                 fontSize: 23))),
                                                     Padding(
                                                       padding: const EdgeInsets
@@ -235,12 +238,13 @@ class SelfIdentificationPage extends HookConsumerWidget {
                               child: ElevatedButton(
                                   onPressed: preRequisitesDone.value
                                       ? () {
-                                          context.go(AppRoutes.selfIdentificationCategory);
+                                          context.push(AppRoutes
+                                              .selfIdentificationCategory);
                                         }
                                       : null,
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor:
-                                          const Color.fromARGB(255, 34, 52, 189),
+                                      backgroundColor: const Color.fromARGB(
+                                          255, 34, 52, 189),
                                       disabledBackgroundColor: Colors.grey,
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -255,8 +259,8 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                                 fontSize: 30))),
                                   ))),
                         if (preRequisitesDone.value &&
-                            selfIdentity.value.categories.containsKey(
-                                allSelfIdentification[1].category))
+                            selfIdentity.value.categories
+                                .containsKey(allSelfIdentification[1].category))
                           SizedBox(
                             width: 230,
                             child: ElevatedButton(

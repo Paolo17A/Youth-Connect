@@ -34,7 +34,7 @@ class GenderDevelopmentPage extends HookConsumerWidget {
                         Image.asset(AppImages.genderBread),
                   ),
                   genderDevelopmentButton('START', () {
-                    context.go(AppRoutes.editGender);
+                    context.push(AppRoutes.editGender);
                   }),
                 ],
               ),

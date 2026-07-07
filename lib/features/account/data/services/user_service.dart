@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:ywda/core/data/firestore_schema.dart';
+import 'package:ywda/core/data/json_converters.dart';
 
 /// Reads/writes user data using split subcollections (schema v2) with legacy
 /// monolith fallback during transition.
@@ -37,36 +38,92 @@ class UserService {
   Future<void> createProfile(String uid, Map<String, dynamic> profileData) async {
     final batch = _firestore.batch();
     final userRef = _user(uid);
+    final data = stripNullFields(profileData);
 
-    batch.set(userRef, {
-      ...profileData,
-      UserFields.schemaVersion: UserSchemaVersions.current,
-    });
+    batch.set(
+      userRef,
+      {
+        ...data,
+        UserFields.schemaVersion: UserSchemaVersions.current,
+      },
+      SetOptions(merge: true),
+    );
 
     batch.set(
       _assessments(uid).doc(UserAssessmentDocs.genderDevelopment),
       emptyGenderDevelopment(),
+      SetOptions(merge: true),
     );
     batch.set(
       _assessments(uid).doc(UserAssessmentDocs.emotionTracker),
       <String, dynamic>{},
+      SetOptions(merge: true),
     );
     batch.set(
       _assessments(uid).doc(UserAssessmentDocs.psychometric),
       emptyPsychometric(),
+      SetOptions(merge: true),
     );
     batch.set(
       _assessments(uid).doc(UserAssessmentDocs.selfIdentification),
       <String, dynamic>{},
+      SetOptions(merge: true),
     );
-    batch.set(_skillsProgress(uid), <String, dynamic>{});
-    batch.set(_surveyAnswers(uid), <String, dynamic>{});
+    batch.set(
+      _skillsProgress(uid),
+      <String, dynamic>{},
+      SetOptions(merge: true),
+    );
+    batch.set(
+      _surveyAnswers(uid),
+      <String, dynamic>{},
+      SetOptions(merge: true),
+    );
+
+    await batch.commit();
+  }
+
+  Future<void> ensureAssessmentSubcollections(String uid) async {
+    final batch = _firestore.batch();
+
+    batch.set(
+      _assessments(uid).doc(UserAssessmentDocs.genderDevelopment),
+      emptyGenderDevelopment(),
+      SetOptions(merge: true),
+    );
+    batch.set(
+      _assessments(uid).doc(UserAssessmentDocs.emotionTracker),
+      <String, dynamic>{},
+      SetOptions(merge: true),
+    );
+    batch.set(
+      _assessments(uid).doc(UserAssessmentDocs.psychometric),
+      emptyPsychometric(),
+      SetOptions(merge: true),
+    );
+    batch.set(
+      _assessments(uid).doc(UserAssessmentDocs.selfIdentification),
+      <String, dynamic>{},
+      SetOptions(merge: true),
+    );
+    batch.set(
+      _skillsProgress(uid),
+      <String, dynamic>{},
+      SetOptions(merge: true),
+    );
+    batch.set(
+      _surveyAnswers(uid),
+      <String, dynamic>{},
+      SetOptions(merge: true),
+    );
 
     await batch.commit();
   }
 
   Future<void> updateProfile(String uid, Map<String, dynamic> data) async {
-    await _user(uid).set(data, SetOptions(merge: true));
+    final patch = stripNullFields(data);
+    if (patch.isEmpty) return;
+    await _user(uid).set(patch, SetOptions(merge: true));
   }
 
   Future<Map<String, dynamic>> getGenderDevelopment(String uid) =>

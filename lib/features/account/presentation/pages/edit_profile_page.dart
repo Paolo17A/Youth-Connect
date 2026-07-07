@@ -145,7 +145,7 @@ class EditProfilePage extends HookConsumerWidget {
         }
         isLoading.value = false;
         showToast('Successfully edited profile!');
-        context.go(AppRoutes.profile);
+        context.pushReplacement(AppRoutes.profile);
       } catch (error) {
         showToast('Error updating user profile: $error');
         isLoading.value = false;
@@ -190,8 +190,8 @@ class EditProfilePage extends HookConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-          title: Text('Edit Profile', style: AppTextStyles.poppins())),
+      appBar:
+          AppBar(title: Text('Edit Profile', style: AppTextStyles.poppins())),
       body: isLoading.value
           ? const Center(child: CircularProgressIndicator())
           : Padding(
@@ -226,13 +226,10 @@ class EditProfilePage extends HookConsumerWidget {
                                   lastNameController, isEditing.value),
                               _birthdayWidget(context, birthday.value,
                                   isEditing.value, selectDate),
-                              _municipality(
-                                  residingCity, isEditing.value),
+                              _municipality(residingCity, isEditing.value),
                               _genderWidgets(gender, isEditing.value),
-                              _civilStatusWidgets(
-                                  civilStatus, isEditing.value),
-                              _schoolWidget(
-                                  schoolController, isEditing.value),
+                              _civilStatusWidgets(civilStatus, isEditing.value),
+                              _schoolWidget(schoolController, isEditing.value),
                               const Gap(40),
                               if (isEditing.value)
                                 ElevatedButton(
@@ -309,8 +306,7 @@ class EditProfilePage extends HookConsumerWidget {
     );
   }
 
-  Widget _firstNameWidget(
-      TextEditingController controller, bool isEditing) {
+  Widget _firstNameWidget(TextEditingController controller, bool isEditing) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -329,8 +325,7 @@ class EditProfilePage extends HookConsumerWidget {
     );
   }
 
-  Widget _middleNameWidget(
-      TextEditingController controller, bool isEditing) {
+  Widget _middleNameWidget(TextEditingController controller, bool isEditing) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -474,16 +469,19 @@ class EditProfilePage extends HookConsumerWidget {
             if (selected != null) {
               gender.value = selected;
             }
-          }, [
-            'WOMAN',
-            'MAN',
-            'NON-BINARY',
-            'TRANSGENDER',
-            'INTERSEX',
-            'PREFER NOT TO SAY'
-          ], _fixedGenders.contains(gender.value)
-              ? gender.value
-              : 'LET ME TYPE...', false,
+          },
+              [
+                'WOMAN',
+                'MAN',
+                'NON-BINARY',
+                'TRANSGENDER',
+                'INTERSEX',
+                'PREFER NOT TO SAY'
+              ],
+              _fixedGenders.contains(gender.value)
+                  ? gender.value
+                  : 'LET ME TYPE...',
+              false,
               enabled: isEditing),
         ]));
   }

@@ -36,7 +36,7 @@ class UserAssessmentRepositoryImpl implements UserAssessmentRepository {
   Future<void> setGenderDevelopment(GenderDevelopment data) async {
     await _userService.setGenderDevelopment(
       _uid,
-      GenderDevelopmentModel.fromEntity(data).toJson(),
+      GenderDevelopmentModel.fromEntity(data).toFirestoreJson(),
     );
   }
 

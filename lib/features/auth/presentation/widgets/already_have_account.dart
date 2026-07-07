@@ -16,7 +16,7 @@ class AlreadyHaveAccount extends StatelessWidget {
           Text('Already have an account?', style: AppTextStyles.poppins()),
           TextButton(
               onPressed: () {
-                context.go(AppRoutes.login);
+                context.push(AppRoutes.login);
               },
               child: Text(
                 'Log In',

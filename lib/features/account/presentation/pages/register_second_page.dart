@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -155,6 +157,7 @@ class RegisterSecondPagePage extends HookConsumerWidget {
         }
       } catch (error) {
         isLoading.value = false;
+        developer.log(error.toString());
         showToast('Error registering user: $error');
       }
     }

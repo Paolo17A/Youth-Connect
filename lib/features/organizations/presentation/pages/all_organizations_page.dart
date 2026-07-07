@@ -128,7 +128,7 @@ class _OrganizationListItem extends StatelessWidget {
                     child: Text(
                       organization.name,
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.primaryBlueBold16,
+                      style: AppTextStyles.primaryWhiteBold16,
                     ),
                   ),
                 ),

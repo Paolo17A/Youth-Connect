@@ -6,7 +6,6 @@ import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/utils/image_util.dart';
-import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/account/presentation/viewmodels/account_viewmodel.dart';
 import 'package:ywda/core/session/session_state.dart';
 import 'package:ywda/core/session/session_viewmodel.dart';
@@ -39,14 +38,7 @@ class ProfilePage extends HookConsumerWidget {
           fullName.value =
               '${userData.firstName ?? ''} ${userData.lastName ?? ''}'.trim();
           username.value = userData.username ?? '';
-
-          if (userData.profileImageURL != null) {
-            profileImageURL.value = userData.profileImageURL!;
-          } else {
-            await accountViewModel.updateProfile(
-              const UserProfile(profileImageURL: ''),
-            );
-          }
+          profileImageURL.value = userData.profileImageURL ?? '';
 
           isLoading.value = false;
         } catch (error) {

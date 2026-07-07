@@ -37,8 +37,7 @@ class SubmittedQuizResultPage extends HookConsumerWidget {
           final skillsDeveloped = await skillsViewModel.getProgress();
           final subskillProgress = skillsDeveloped
               ?.skills[selectedSkill.skillName]?[selectedSubskill.subSkillName];
-          answers.value =
-              readIndexedAnswers(subskillProgress?.answers);
+          answers.value = readIndexedAnswers(subskillProgress?.answers);
           score.value = (subskillProgress?.score ?? 0).toInt();
           isLoading.value = false;
         } catch (error) {
@@ -56,15 +55,15 @@ class SubmittedQuizResultPage extends HookConsumerWidget {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        context.go(AppRoutes.skills);
-        context.go(AppRoutes.skills);
+        context.pushReplacement(AppRoutes.skills);
       },
       child: Scaffold(
           appBar: AppBar(
               title: Center(
                   child: Text(selectedSubskill.subSkillName,
                       style: AppTextStyles.poppins(
-                          textStyle: const TextStyle(fontWeight: FontWeight.bold))))),
+                          textStyle:
+                              const TextStyle(fontWeight: FontWeight.bold))))),
           body: isLoading.value
               ? const Center(child: CircularProgressIndicator())
               : Padding(
@@ -118,11 +117,14 @@ class SubmittedQuizResultPage extends HookConsumerWidget {
                                                   0.05,
                                               child: Text('${index + 1}. ',
                                                   style: AppTextStyles.poppins(
-                                                      textStyle: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 13))),
+                                                      textStyle:
+                                                          const TextStyle(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              fontSize: 13))),
                                             ),
                                             SizedBox(
                                               width: MediaQuery.of(context)
@@ -132,11 +134,14 @@ class SubmittedQuizResultPage extends HookConsumerWidget {
                                               child: Text(
                                                   '${quizContent.value[index]['question']}',
                                                   style: AppTextStyles.poppins(
-                                                      textStyle: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontSize: 13))),
+                                                      textStyle:
+                                                          const TextStyle(
+                                                              color:
+                                                                  Colors.white,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              fontSize: 13))),
                                             ),
                                           ],
                                         ),

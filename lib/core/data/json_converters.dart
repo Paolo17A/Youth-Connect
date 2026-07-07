@@ -1,6 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+/// Removes null map entries so Firestore merge writes do not clear fields.
+Map<String, dynamic> stripNullFields(Map<String, dynamic> data) {
+  return Map<String, dynamic>.fromEntries(
+    data.entries.where((entry) => entry.value != null),
+  );
+}
+
 /// Reads Firestore [Timestamp], [DateTime], or ISO strings into [DateTime].
 class FirestoreDateTimeConverter implements JsonConverter<DateTime?, dynamic> {
   const FirestoreDateTimeConverter();

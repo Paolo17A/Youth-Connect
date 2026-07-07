@@ -14,7 +14,7 @@ class ForgotPassword extends StatelessWidget {
           children: [
             TextButton(
                 onPressed: () {
-                  context.go(AppRoutes.forgotPassword);
+                  context.push(AppRoutes.forgotPassword);
                 },
                 child: Text(
                   'Forgot Password?',

@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -58,10 +60,12 @@ class EditGenderPage extends HookConsumerWidget {
           (genderExpressionF.value == 0 && genderExpressionM.value <= 0.2)) {
         return 'GENDER NEUTRAL';
       }
-      if (genderExpressionF.value > genderExpressionM.value && difference > 0.1) {
+      if (genderExpressionF.value > genderExpressionM.value &&
+          difference > 0.1) {
         return 'FEMME';
       }
-      if (genderExpressionM.value > genderExpressionF.value && difference > 0.1) {
+      if (genderExpressionM.value > genderExpressionF.value &&
+          difference > 0.1) {
         return 'BUTCH';
       }
       return 'ANDROGYNOUS';
@@ -177,8 +181,7 @@ class EditGenderPage extends HookConsumerWidget {
                         textAlign: TextAlign.center,
                         style: AppTextStyles.inter(
                             fontWeight: FontWeight.bold, fontSize: 25)),
-                    Text(explanation,
-                        style: AppTextStyles.inter(fontSize: 20))
+                    Text(explanation, style: AppTextStyles.inter(fontSize: 20))
                   ],
                 ),
               )));
@@ -238,6 +241,7 @@ class EditGenderPage extends HookConsumerWidget {
         showToast('Successfully updated gender development');
         context.pop();
       } catch (error) {
+        developer.log(error.toString());
         showToast('Error saving gender development: $error');
         isLoading.value = false;
       }
@@ -391,8 +395,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Man-ness',
                   calculatedResult: genderIdentityCalculator()),
               color: Colors.cyan),
-          stackedImageAsset(AppImages.iconsBrain,
-              scale: 5.5, top: 0, left: 2)
+          stackedImageAsset(AppImages.iconsBrain, scale: 5.5, top: 0, left: 2)
         ],
       );
     }
@@ -463,8 +466,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Male-ness',
                   calculatedResult: biologicalSexCalculator()),
               color: Colors.purple),
-          stackedImageAsset(AppImages.iconsGender,
-              scale: 9, top: 14, left: 8)
+          stackedImageAsset(AppImages.iconsGender, scale: 9, top: 14, left: 8)
         ],
       );
     }
@@ -499,8 +501,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Masculinity',
                   calculatedResult: sexAttractionCalculator()),
               color: Colors.red),
-          stackedImageAsset(AppImages.iconsHeart,
-              scale: 1, top: 6, left: 3)
+          stackedImageAsset(AppImages.iconsHeart, scale: 1, top: 6, left: 3)
         ],
       );
     }
@@ -536,8 +537,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Masculinity',
                   calculatedResult: romanceAttractionCalculator()),
               color: Colors.red),
-          stackedImageAsset(AppImages.iconsHeart,
-              scale: 1, top: 6, left: 3)
+          stackedImageAsset(AppImages.iconsHeart, scale: 1, top: 6, left: 3)
         ],
       );
     }
@@ -558,8 +558,7 @@ class EditGenderPage extends HookConsumerWidget {
                         biologicalSexContainer(),
                         sexualAttractionContainer(),
                         romanticAttractionContainer(),
-                        genderDevelopmentButton(
-                            'SAVE', saveGenderDevelopment),
+                        genderDevelopmentButton('SAVE', saveGenderDevelopment),
                         const Gap(15)
                       ]),
                     ),
