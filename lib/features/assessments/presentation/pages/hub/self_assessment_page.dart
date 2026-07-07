@@ -4,6 +4,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/app_drawer.dart';
@@ -21,7 +23,6 @@ class SelfAssessmentPage extends HookConsumerWidget {
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
     Future<void> getBadges() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final psych = await assessmentViewModel.getPsychometric();
         hasPersonalShieldBadge.value =
@@ -30,8 +31,7 @@ class SelfAssessmentPage extends HookConsumerWidget {
             psych['hasTwentyStatementsBadge'] as bool? ?? false;
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting badges: $error')));
+        showToast('Error getting badges: $error');
         isLoading.value = false;
       }
     }
@@ -62,7 +62,7 @@ class SelfAssessmentPage extends HookConsumerWidget {
                       if (hasPersonalShieldBadge.value)
                         Row(
                           children: [
-                            Image.asset('assets/images/icons/blackBadge.png'),
+                            Image.asset(AppImages.blackBadge),
                             Text('Personal Shield Badge',
                                 style: AppTextStyles.poppins(
                                     fontWeight: FontWeight.bold, fontSize: 15)),
@@ -71,7 +71,7 @@ class SelfAssessmentPage extends HookConsumerWidget {
                       if (hasTwentyStatementsBadge.value)
                         Row(
                           children: [
-                            Image.asset('assets/images/icons/blackBadge.png'),
+                            Image.asset(AppImages.blackBadge),
                             Text('Twenty Statements Badge',
                                 style: AppTextStyles.poppins(
                                     fontWeight: FontWeight.bold, fontSize: 15)),
@@ -98,7 +98,7 @@ class SelfAssessmentPage extends HookConsumerWidget {
                 scale: 1.5,
                 child: IconButton(
                     onPressed: displayBadgesDialog,
-                    icon: Image.asset('assets/images/icons/blackBadge.png')),
+                    icon: Image.asset(AppImages.blackBadge)),
               )
             ],
           ),
@@ -117,17 +117,17 @@ class SelfAssessmentPage extends HookConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           selfAssessmentButton(
-                              'assets/images/icons/Bread.png',
+                              AppImages.bread,
                               'GENDER DEVELOPMENT', () {
                             context.go(AppRoutes.genderDevelopment);
                           }, size: 18),
                           selfAssessmentButton(
-                              'assets/images/icons/icons-brain.png',
+                              AppImages.iconsBrain,
                               'MENTAL HEALTH', () async {
                             context.go(AppRoutes.mentalHealth);
                           }),
                           selfAssessmentButton(
-                              'assets/images/icons/Self Identification.png',
+                              AppImages.selfIdentification,
                               'SELF IDENTIFICATION', () {
                             context.go(AppRoutes.psychometric);
                           })

@@ -26,7 +26,7 @@ class AuthViewModel {
       if (isUsername) {
         final email = await _authUseCase.findEmailByUsername(identifier);
         if (email == null) {
-          return LoginUsernameNotFound(identifier);
+          return LoginResult.usernameNotFound(identifier);
         }
         await _authUseCase.signInWithEmailAndPassword(
           email: email,
@@ -47,7 +47,7 @@ class AuthViewModel {
         await _profileUseCase.ensureUserType('CLIENT');
       } else if (userData['userType'] == 'ADMIN') {
         await _authUseCase.signOut();
-        return const LoginAdminRejected();
+        return const LoginResult.adminRejected();
       }
 
       if (!_authUseCase.isEmailVerified) {
@@ -58,7 +58,7 @@ class AuthViewModel {
               : (sentAt as dynamic).toDate() as DateTime;
           if (DateTime.now().difference(sentDate).inMinutes < 50) {
             await _authUseCase.signOut();
-            return const LoginEmailVerificationPending(
+            return const LoginResult.emailVerificationPending(
               message:
                   'Please check your email for the email verification link.',
             );
@@ -66,7 +66,7 @@ class AuthViewModel {
           await _profileUseCase.updateDateEmailVerificationSent();
           await _authUseCase.sendEmailVerification();
           await _authUseCase.signOut();
-          return const LoginEmailVerificationPending(
+          return const LoginResult.emailVerificationPending(
             message:
                 'A new email verification link has been sent to your email.',
           );
@@ -75,12 +75,12 @@ class AuthViewModel {
         await _profileUseCase.updateDateEmailVerificationSent();
         await _authUseCase.sendEmailVerification();
         await _authUseCase.signOut();
-        return const LoginEmailVerificationPending(
+        return const LoginResult.emailVerificationPending(
           message: 'A verification link has been sent to your email.',
         );
       }
 
-      return LoginSuccess(
+      return LoginResult.success(
         uid: uid,
         email: _authUseCase.currentUser?.email ??
             userData['email'] as String? ??
@@ -88,7 +88,7 @@ class AuthViewModel {
         accountInitialized: userData['accountInitialized'] == true,
       );
     } catch (e) {
-      return LoginFailure(e.toString());
+      return LoginResult.failure(e.toString());
     }
   }
 

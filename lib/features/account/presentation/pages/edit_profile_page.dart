@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/account/presentation/viewmodels/account_viewmodel.dart';
 import 'package:ywda/core/session/session_state.dart';
@@ -114,8 +115,7 @@ class EditProfilePage extends HookConsumerWidget {
           schoolController.text = currentUserData['school'];
           isLoading.value = false;
         } catch (error) {
-          ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Error getting user data: $error')));
+          showToast('Error getting user data: $error');
         }
       }
 
@@ -126,17 +126,13 @@ class EditProfilePage extends HookConsumerWidget {
     }, const []);
 
     Future<void> updateUserProfile() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
-      final navigatorState = Navigator.of(context);
       if (firstNameController.text.isEmpty ||
           middlenameController.text.isEmpty ||
           lastNameController.text.isEmpty) {
-        scaffoldMessenger.showSnackBar(
-            const SnackBar(content: Text('Please fill up all fields')));
+        showToast('Please fill up all fields');
         return;
       } else if (age.value < 15 || age.value > 30) {
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content: Text('Your age must be between 15-30 years old.')));
+        showToast('Your age must be between 15-30 years old.');
         return;
       }
 
@@ -165,13 +161,10 @@ class EditProfilePage extends HookConsumerWidget {
           });
         }
         isLoading.value = false;
-        scaffoldMessenger.showSnackBar(
-            const SnackBar(content: Text('Successfully edited profile!')));
-        navigatorState.pop();
+        showToast('Successfully edited profile!');
         context.go(AppRoutes.profile);
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error updating user profile: $error')));
+        showToast('Error updating user profile: $error');
         isLoading.value = false;
       }
     }
@@ -185,7 +178,6 @@ class EditProfilePage extends HookConsumerWidget {
     }
 
     Future<void> removeProfilePic() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         await accountViewModel.deleteProfileImage();
@@ -194,8 +186,7 @@ class EditProfilePage extends HookConsumerWidget {
         profileImageURL.value = '';
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error removing profile pic: $error')));
+        showToast('Error removing profile pic: $error');
         imageFile.value = null;
         profileImageURL.value = '';
         isLoading.value = false;
@@ -235,7 +226,7 @@ class EditProfilePage extends HookConsumerWidget {
                             children: [
                               _buildProfileImageWidget(
                                   imageFile.value, profileImageURL.value),
-                              const SizedBox(height: 15),
+                              const Gap(15),
                               if (imageFile.value != null)
                                 _removeSelectedPictureWidget(
                                     () => imageFile.value = null),

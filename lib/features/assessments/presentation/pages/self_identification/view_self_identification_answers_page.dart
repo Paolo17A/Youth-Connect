@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:ywda/core/models/self_identification_model.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_textfield_widget.dart';
 
 class ViewSelfIdentificationAnswersPage extends HookConsumerWidget {
@@ -34,14 +36,14 @@ class ViewSelfIdentificationAnswersPage extends HookConsumerWidget {
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(25),
                   image: const DecorationImage(
-                      image: AssetImage('assets/images/icons/si_bg.jpg'),
+                      image: AssetImage(AppImages.siBg),
                       fit: BoxFit.cover)),
             ),
           ),
           Positioned(
             bottom: -135,
             left: -150,
-            child: Image.asset('assets/images/icons/self.png', scale: 0.9),
+            child: Image.asset(AppImages.self, scale: 0.9),
           ),
           Padding(
             padding: const EdgeInsets.all(22),
@@ -54,7 +56,7 @@ class ViewSelfIdentificationAnswersPage extends HookConsumerWidget {
                       children: [
                         TextButton(
                             onPressed: () {
-                              Navigator.of(context).pop();
+                              context.pop();
                             },
                             child: Text(
                               'X',

@@ -4,10 +4,13 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
-import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:ywda/features/auth/presentation/viewmodels/login_result.dart';
 import 'package:ywda/core/session/session_viewmodel.dart';
+import 'package:ywda/features/auth/presentation/widgets/dont_have_account.dart';
+import 'package:ywda/features/auth/presentation/widgets/forgot_password.dart';
+import 'package:ywda/features/auth/presentation/widgets/welcome_back.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_miscellaneous_widgets.dart';
@@ -25,12 +28,10 @@ class LoginPage extends HookConsumerWidget {
     final authViewModel = ref.read(authViewModelProvider);
 
     Future<void> loginUser() async {
-      final scaffoldState = ScaffoldMessenger.of(context);
       FocusScope.of(context).unfocus();
       if (emailAddressController.text.isEmpty ||
           passwordController.text.isEmpty) {
-        scaffoldState.showSnackBar(
-            const SnackBar(content: Text('Please fill up all the fields')));
+        showToast('Please fill up all the fields');
         return;
       }
 
@@ -43,19 +44,17 @@ class LoginPage extends HookConsumerWidget {
 
         switch (result) {
           case LoginUsernameNotFound(:final username):
-            scaffoldState.showSnackBar(SnackBar(
-                content: Text('No account with username \'$username\' found.')));
+            showToast('No account with username \'$username\' found.');
             emailAddressController.clear();
             passwordController.clear();
           case LoginAdminRejected():
-            scaffoldState.showSnackBar(const SnackBar(
-                content: Text('Only clients may access this app')));
+            showToast('Only clients may access this app');
           case LoginEmailVerificationPending(:final message):
-            scaffoldState.showSnackBar(SnackBar(content: Text(message)));
+            showToast(message);
           case LoginFailure(:final message):
             emailAddressController.clear();
             passwordController.clear();
-            scaffoldState.showSnackBar(SnackBar(content: Text(message)));
+            showToast(message);
           case LoginSuccess(
               :final uid,
               :final email,
@@ -96,7 +95,7 @@ class LoginPage extends HookConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        _welcomeBack(),
+                        const WelcomeBack(),
                         allPadding8Pix(YouthConnectTextField(
                             text: 'Username or Email',
                             controller: emailAddressController,
@@ -108,11 +107,10 @@ class LoginPage extends HookConsumerWidget {
                             controller: passwordController,
                             textInputType: TextInputType.visiblePassword,
                             displayPrefixIcon: null)),
-                        _forgotPassword(context),
-                        authenticationSubmitButton(
-                            'SIGN IN', loginUser, false),
+                        const ForgotPassword(),
+                        authenticationSubmitButton('SIGN IN', loginUser, false),
                         const Gap(30),
-                        _dontHaveAccount(context),
+                        const DontHaveAccount(),
                       ],
                     ),
                   ),
@@ -121,64 +119,6 @@ class LoginPage extends HookConsumerWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _welcomeBack() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 40),
-      child: Text('Welcome Back!',
-          style: AppTextStyles.poppins(
-              textStyle: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w600))),
-    );
-  }
-
-  Widget _forgotPassword(BuildContext context) {
-    return Padding(
-        padding: const EdgeInsets.all(13),
-        child: Row(
-          children: [
-            TextButton(
-                onPressed: () {
-                  context.go(AppRoutes.forgotPassword);
-                },
-                child: Text(
-                  'Forgot Password?',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.poppins(
-                      textStyle: const TextStyle(
-                          fontSize: 13,
-                          decoration: TextDecoration.underline,
-                          fontWeight: FontWeight.bold)),
-                ))
-          ],
-        ));
-  }
-
-  Widget _dontHaveAccount(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text('Don\'t have an account?', style: AppTextStyles.poppins()),
-          TextButton(
-              onPressed: () {
-                context.go(AppRoutes.signup);
-              },
-              child: Text(
-                'Sign Up',
-                style: AppTextStyles.poppins(
-                    textStyle: const TextStyle(
-                        decoration: TextDecoration.underline,
-                        fontWeight: FontWeight.bold,
-                        color: Color.fromARGB(255, 53, 113, 217))),
-              ))
-        ],
       ),
     );
   }

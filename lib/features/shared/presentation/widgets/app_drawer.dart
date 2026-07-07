@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ywda/core/routing/app_routes.dart';
@@ -19,7 +20,7 @@ class AppDrawer extends ConsumerWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                const SizedBox(height: 20),
+                const Gap(20),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: ListTile(

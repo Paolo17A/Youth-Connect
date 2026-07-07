@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:ywda/core/theme/styles.dart';
 
 void displayInstructionDialogue(
@@ -25,7 +26,7 @@ void displayInstructionDialogue(
                       textAlign: TextAlign.left,
                       softWrap: true,
                       style: AppTextStyles.poppins()),
-                  const SizedBox(height: 30),
+                  const Gap(30),
                   Text('Description:',
                       style: AppTextStyles.poppins(
                           textStyle:
@@ -62,7 +63,7 @@ void selfAssessmentInstructionDialogue(
                         textAlign: TextAlign.justify,
                         softWrap: true,
                         style: AppTextStyles.poppins()),
-                    const SizedBox(height: 30),
+                    const Gap(30),
                     Text(instruction,
                         textAlign: TextAlign.justify,
                         softWrap: true,

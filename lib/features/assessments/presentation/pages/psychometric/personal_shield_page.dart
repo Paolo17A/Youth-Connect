@@ -3,10 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
@@ -22,15 +25,13 @@ class PersonalShieldPage extends HookConsumerWidget {
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
     Future<void> getPersonalShield() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final psych = await assessmentViewModel.getPsychometric();
         personalShieldEntries.value =
             Map<dynamic, dynamic>.from(psych['personalShield'] as Map? ?? {});
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting personal shield: $error')));
+        showToast('Error getting personal shield: $error');
         isLoading.value = false;
       }
     }
@@ -44,7 +45,6 @@ class PersonalShieldPage extends HookConsumerWidget {
     }
 
     Future<void> uploadEntry(String personalShieldParameter) async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         final downloadURL = await assessmentViewModel.uploadPersonalShieldImage(
@@ -61,8 +61,7 @@ class PersonalShieldPage extends HookConsumerWidget {
         });
         await getPersonalShield();
       } catch (error) {
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text('Error uploading personal shield entry: $error')));
+        showToast('Error uploading personal shield entry: $error');
         isLoading.value = false;
       }
     }
@@ -253,7 +252,7 @@ class PersonalShieldPage extends HookConsumerWidget {
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
                     image: const DecorationImage(
-                        image: AssetImage('assets/images/icons/si_bg.jpg'),
+                        image: AssetImage(AppImages.siBg),
                         fit: BoxFit.cover)),
                 child: SingleChildScrollView(
                     child: Column(
@@ -262,7 +261,7 @@ class PersonalShieldPage extends HookConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
+                            onPressed: () => context.pop(),
                             icon: const Icon(Icons.arrow_back)),
                         Text('My Personal Shield',
                             textAlign: TextAlign.center,
@@ -297,19 +296,19 @@ class PersonalShieldPage extends HookConsumerWidget {
                           Stack(
                             children: [
                               Image.asset(
-                                  'assets/images/shield/PersonalShield.png'),
+                                  AppImages.shieldPersonal),
                               Image.asset(
-                                  'assets/images/shield/somethingIDoWell.png'),
+                                  AppImages.shieldSomethingIDoWell),
                               Image.asset(
-                                  'assets/images/shield/myGreatestCharacterStrength.png'),
+                                  AppImages.shieldGreatestStrength),
                               Image.asset(
-                                  'assets/images/shield/bestCompliment.png'),
+                                  AppImages.shieldBestCompliment),
                               Image.asset(
-                                  'assets/images/shield/worstCharacterFlaw.png'),
+                                  AppImages.shieldWorstFlaw),
                               Image.asset(
-                                  'assets/images/shield/whatMakesMeUnique.png'),
+                                  AppImages.shieldWhatMakesMeUnique),
                               Image.asset(
-                                  'assets/images/shield/favoritePeople.png'),
+                                  AppImages.shieldFavoritePeople),
                             ],
                           ),
                           ElevatedButton(

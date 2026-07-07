@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_textfield_widget.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
-import 'package:ywda/features/skills/presentation/pages/selected_skill_page.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 
 class SelectedSubskillPage extends HookConsumerWidget {
   final SkillDevelopmentModel selectedSkill;
@@ -23,18 +26,15 @@ class SelectedSubskillPage extends HookConsumerWidget {
 
     Future<void> submitVideoContent() async {
       if (titleController.text.isEmpty || urlController.text.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please fill up all fields')));
+        showToast('Please fill up all fields');
         return;
       } else if (titleController.text.length < 5 ||
           titleController.text.length > 50) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Title should be 5 - 50 characters long.')));
+        showToast('Title should be 5 - 50 characters long.');
         return;
       }
       if (!Uri.tryParse(urlController.text.trim())!.hasAbsolutePath) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('enter a valid URL')));
+        showToast('enter a valid URL');
         return;
       }
 
@@ -66,32 +66,27 @@ class SelectedSubskillPage extends HookConsumerWidget {
 
         await skillsViewModel.saveProgress(skillsDeveloped);
 
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Successfully sent entry!')));
-        Navigator.of(context).pop();
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (context) =>
-                SelectedSkillPage(selectedSkill: selectedSkill)));
+        showToast('Successfully sent entry!');
+        context.go(
+          AppRoutes.skillDetail(selectedSkill.skillName),
+          extra: selectedSkill,
+        );
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error submitting video content: $error')));
+        showToast('Error submitting video content: $error');
       }
     }
 
     Future<void> submitEssayContent() async {
       if (titleController.text.isEmpty || urlController.text.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please fill up all fields')));
+        showToast('Please fill up all fields');
         return;
       } else if (titleController.text.length < 5 ||
           titleController.text.length > 50) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Title should be 5 - 50 characters long.')));
+        showToast('Title should be 5 - 50 characters long.');
         return;
       }
       if (urlController.text.length < 50) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Essay should be at least 50 characters long.')));
+        showToast('Essay should be at least 50 characters long.');
         return;
       }
 
@@ -124,15 +119,13 @@ class SelectedSubskillPage extends HookConsumerWidget {
 
         await skillsViewModel.saveProgress(skillsDeveloped);
 
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Successfully sent entry!')));
-        Navigator.of(context).pop();
-        Navigator.of(context).pushReplacement(MaterialPageRoute(
-            builder: (context) =>
-                SelectedSkillPage(selectedSkill: selectedSkill)));
+        showToast('Successfully sent entry!');
+        context.go(
+          AppRoutes.skillDetail(selectedSkill.skillName),
+          extra: selectedSkill,
+        );
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error submitting essay content: $error')));
+        showToast('Error submitting essay content: $error');
       }
     }
 
@@ -141,7 +134,7 @@ class SelectedSubskillPage extends HookConsumerWidget {
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
         if (titleController.text.isEmpty || urlController.text.isEmpty) {
-          Navigator.of(context).pop();
+          context.pop();
           return;
         }
         final shouldQuit = await showDialog(
@@ -163,7 +156,7 @@ class SelectedSubskillPage extends HookConsumerWidget {
         );
 
         if (shouldQuit == true) {
-          Navigator.of(context).pop();
+          context.pop();
         }
         FocusScope.of(context).unfocus();
       },
@@ -219,7 +212,7 @@ class SelectedSubskillPage extends HookConsumerWidget {
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
-            const SizedBox(height: 30),
+            const Gap(30),
             const Row(children: [
               Text('Video Title'),
             ]),
@@ -228,7 +221,7 @@ class SelectedSubskillPage extends HookConsumerWidget {
               child: customTextField(
                   'Video Title', titleController, TextInputType.text),
             ),
-            const SizedBox(height: 30),
+            const Gap(30),
             const Row(children: [
               Text('Video URL'),
             ]),
@@ -237,7 +230,7 @@ class SelectedSubskillPage extends HookConsumerWidget {
               child: customTextField(
                   'Video URL', urlController, TextInputType.url),
             ),
-            const SizedBox(height: 30),
+            const Gap(30),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
@@ -267,19 +260,19 @@ class SelectedSubskillPage extends HookConsumerWidget {
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
-            const SizedBox(height: 30),
+            const Gap(30),
             const Row(children: [
               Text('Essay Title'),
             ]),
             customTextField(
                 'Essay Title', titleController, TextInputType.text),
-            const SizedBox(height: 50),
+            const Gap(50),
             const Row(children: [
               Text('Essay Content'),
             ]),
             customTextField('Write Your Essay Here', urlController,
                 TextInputType.multiline),
-            const SizedBox(height: 50),
+            const Gap(50),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(

@@ -3,6 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
 
 class MonthlyEmotionalTrackerReportPage extends HookConsumerWidget {
@@ -25,27 +26,8 @@ class MonthlyEmotionalTrackerReportPage extends HookConsumerWidget {
       return map;
     }, [monthlyEntry]);
 
-    String getEmotionCloudPath(String emotion) {
-      if (emotion == 'HAPPY') {
-        return 'assets/images/emotions/happiness.png';
-      }
-      if (emotion == 'ANGRY') {
-        return 'assets/images/emotions/anger.png';
-      }
-      if (emotion == 'BORED') {
-        return 'assets/images/emotions/bored.png';
-      }
-      if (emotion == 'IDK') {
-        return 'assets/images/emotions/Idk what to feel.png';
-      }
-      if (emotion == 'SAD') {
-        return 'assets/images/emotions/sadness.png';
-      }
-      if (emotion == 'STRESS') {
-        return 'assets/images/emotions/stress.png';
-      }
-      return 'assets/images/emotions/null.png';
-    }
+    String getEmotionCloudPath(String emotion) =>
+        AppImages.emotionForCode(emotion);
 
     Color getEmotionColor(String emotion) {
       if (emotion == 'HAPPY') {
@@ -83,14 +65,14 @@ class MonthlyEmotionalTrackerReportPage extends HookConsumerWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(25),
                 image: const DecorationImage(
-                    image: AssetImage('assets/images/icons/si_bg.jpg'),
+                    image: AssetImage(AppImages.siBg),
                     fit: BoxFit.cover),
               ),
             ),
             Positioned(
               bottom: 0,
               right: 0,
-              child: Image.asset('assets/images/icons/mh.png', scale: 1),
+              child: Image.asset(AppImages.mentalHealth, scale: 1),
             ),
             SizedBox(
               width: MediaQuery.of(context).size.width,

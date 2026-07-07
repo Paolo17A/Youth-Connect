@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 
 class WelcomePage extends HookConsumerWidget {
@@ -15,8 +17,8 @@ class WelcomePage extends HookConsumerWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/ywda_logo.png'),
-            const SizedBox(height: 60),
+            Image.asset(AppImages.ywdaLogo),
+            const Gap(60),
             Text('Welcome to Youth Connect',
                 textAlign: TextAlign.center,
                 style: AppTextStyles.poppins(
@@ -30,7 +32,7 @@ class WelcomePage extends HookConsumerWidget {
                     style: AppTextStyles.poppins(
                         textStyle:
                             const TextStyle(fontSize: 13, height: 1.5)))),
-            const SizedBox(height: 20),
+            const Gap(20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15),
               child: SizedBox(

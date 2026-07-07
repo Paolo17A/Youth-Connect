@@ -3,12 +3,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/models/self_identification_model.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
-import 'package:ywda/features/assessments/presentation/pages/self_identification/answer_self_identification_page.dart';
-import 'package:ywda/features/assessments/presentation/pages/self_identification/self_identification_answered_categories_page.dart';
-import 'package:ywda/features/assessments/presentation/pages/self_identification/view_self_identification_answers_page.dart';
 
 class SelfIdentificationPage extends HookConsumerWidget {
   const SelfIdentificationPage({super.key});
@@ -69,8 +68,7 @@ class SelfIdentificationPage extends HookConsumerWidget {
         }
         isLoading.value = false;
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('Error getting self identification data: $error')));
+        showToast('Error getting self identification data: $error');
       }
     }
 
@@ -105,7 +103,7 @@ class SelfIdentificationPage extends HookConsumerWidget {
                               borderRadius: BorderRadius.circular(25),
                               image: const DecorationImage(
                                   image: AssetImage(
-                                      'assets/images/icons/si_bg-portrait.jpg'),
+                                      AppImages.siBgPortrait),
                                   fit: BoxFit.cover)),
                           child: Padding(
                             padding: const EdgeInsets.all(10),
@@ -151,34 +149,30 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                                           selectedCategory]
                                                       [selectedQuestion]
                                                   as Map<dynamic, dynamic>)['dateAdded'];
-                                              Navigator.of(context).push(MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ViewSelfIdentificationAnswersPage(
-                                                          category:
-                                                              selectedCategory,
-                                                          question:
-                                                              selectedQuestion,
-                                                          answer: thisAnswer,
-                                                          dateAnswered:
-                                                              toDateTime(
-                                                                  dateAdded))));
+                                              context.push(
+                                                  AppRoutes
+                                                      .selfIdentificationViewAnswer,
+                                                  extra: {
+                                                    'category': selectedCategory,
+                                                    'question': selectedQuestion,
+                                                    'answer': thisAnswer,
+                                                    'dateAnswered':
+                                                        toDateTime(dateAdded),
+                                                  });
                                             } else {
-                                              Navigator.of(context).push(
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          AnswerSelfIdentificationPage(
-                                                            category:
-                                                                allSelfIdentification[
-                                                                        0]
-                                                                    .category,
-                                                            question:
-                                                                allSelfIdentification[
-                                                                            0]
-                                                                        .questions[
-                                                                    index],
-                                                            questionIndex:
-                                                                index + 1,
-                                                          )));
+                                              context.push(
+                                                AppRoutes
+                                                    .selfIdentificationAnswer,
+                                                extra: {
+                                                  'category':
+                                                      allSelfIdentification[0]
+                                                          .category,
+                                                  'question':
+                                                      allSelfIdentification[0]
+                                                          .questions[index],
+                                                  'questionIndex': index + 1,
+                                                },
+                                              );
                                             }
                                           },
                                           child: Padding(
@@ -278,10 +272,11 @@ class SelfIdentificationPage extends HookConsumerWidget {
                             width: 230,
                             child: ElevatedButton(
                                 onPressed: () {
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (context) =>
-                                          SelfIdentificationAnsweredCategoriesPage(
-                                              userAnswers: selfIdentity.value)));
+                                  context.push(
+                                    AppRoutes
+                                        .selfIdentificationAnsweredCategories,
+                                    extra: selfIdentity.value,
+                                  );
                                 },
                                 style: ElevatedButton.styleFrom(
                                     backgroundColor:

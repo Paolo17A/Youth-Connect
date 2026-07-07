@@ -1,8 +1,12 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -183,8 +187,6 @@ class EditGenderPage extends HookConsumerWidget {
       if (isInitialized.value) {
         return;
       }
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
-
       try {
         final genderDevelopment =
             await assessmentViewModel.getGenderDevelopment();
@@ -201,15 +203,12 @@ class EditGenderPage extends HookConsumerWidget {
         isLoading.value = false;
         isInitialized.value = true;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting gender Identity: $error')));
+        showToast('Error getting gender Identity: $error');
         isLoading.value = false;
       }
     }
 
     Future<void> saveGenderDevelopment() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
-      final navigator = Navigator.of(context);
       try {
         isLoading.value = true;
         await assessmentViewModel.setGenderDevelopment({
@@ -232,14 +231,10 @@ class EditGenderPage extends HookConsumerWidget {
           },
         });
 
-        scaffoldMessenger.showSnackBar(const SnackBar(
-          content: Text('Successfully updated gender development'),
-          duration: Duration(seconds: 2),
-        ));
-        navigator.pop();
+        showToast('Successfully updated gender development');
+        context.pop();
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error saving gender development: $error')));
+        showToast('Error saving gender development: $error');
         isLoading.value = false;
       }
     }
@@ -392,7 +387,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Man-ness',
                   calculatedResult: genderIdentityCalculator()),
               color: Colors.cyan),
-          stackedImageAsset('assets/images/icons/icons-brain.png',
+          stackedImageAsset(AppImages.iconsBrain,
               scale: 5.5, top: 0, left: 2)
         ],
       );
@@ -429,7 +424,7 @@ class EditGenderPage extends HookConsumerWidget {
                 calculatedResult: genderExpressionCalculator()),
             color: Colors.yellow,
           ),
-          stackedImageAsset('assets/images/icons/Bread.png', scale: 7, top: -2)
+          stackedImageAsset(AppImages.bread, scale: 7, top: -2)
         ],
       );
     }
@@ -464,7 +459,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Male-ness',
                   calculatedResult: biologicalSexCalculator()),
               color: Colors.purple),
-          stackedImageAsset('assets/images/icons/icons-gender.png',
+          stackedImageAsset(AppImages.iconsGender,
               scale: 9, top: 14, left: 8)
         ],
       );
@@ -500,7 +495,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Masculinity',
                   calculatedResult: sexAttractionCalculator()),
               color: Colors.red),
-          stackedImageAsset('assets/images/icons/icons-heart.png',
+          stackedImageAsset(AppImages.iconsHeart,
               scale: 1, top: 6, left: 3)
         ],
       );
@@ -537,7 +532,7 @@ class EditGenderPage extends HookConsumerWidget {
                   maleLabel: 'Masculinity',
                   calculatedResult: romanceAttractionCalculator()),
               color: Colors.red),
-          stackedImageAsset('assets/images/icons/icons-heart.png',
+          stackedImageAsset(AppImages.iconsHeart,
               scale: 1, top: 6, left: 3)
         ],
       );
@@ -561,7 +556,7 @@ class EditGenderPage extends HookConsumerWidget {
                         romanticAttractionContainer(),
                         genderDevelopmentButton(
                             'SAVE', saveGenderDevelopment),
-                        const SizedBox(height: 15)
+                        const Gap(15)
                       ]),
                     ),
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
 
@@ -38,7 +39,7 @@ class ViewAnnouncementPage extends HookConsumerWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const Gap(10),
               Container(
                 width: double.infinity,
                 height: MediaQuery.of(context).size.height * 0.65,

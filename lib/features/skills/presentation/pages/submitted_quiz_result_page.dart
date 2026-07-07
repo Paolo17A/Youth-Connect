@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:flutter/services.dart';
@@ -39,8 +40,7 @@ class SubmittedQuizResultPage extends HookConsumerWidget {
               [selectedSubskill.subSkillName]['score'];
           isLoading.value = false;
         } catch (error) {
-          ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Error getting quiz results: $error')));
+          showToast('Error getting quiz results: $error');
         }
       }
 

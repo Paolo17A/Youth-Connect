@@ -1,34 +1,23 @@
-sealed class LoginResult {
-  const LoginResult();
-}
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class LoginSuccess extends LoginResult {
-  const LoginSuccess({
-    required this.uid,
-    required this.email,
-    required this.accountInitialized,
-  });
+part 'login_result.freezed.dart';
 
-  final String uid;
-  final String email;
-  final bool accountInitialized;
-}
+@freezed
+class LoginResult with _$LoginResult {
+  const factory LoginResult.success({
+    required String uid,
+    required String email,
+    required bool accountInitialized,
+  }) = LoginSuccess;
 
-class LoginUsernameNotFound extends LoginResult {
-  const LoginUsernameNotFound(this.username);
-  final String username;
-}
+  const factory LoginResult.usernameNotFound(String username) =
+      LoginUsernameNotFound;
 
-class LoginAdminRejected extends LoginResult {
-  const LoginAdminRejected();
-}
+  const factory LoginResult.adminRejected() = LoginAdminRejected;
 
-class LoginEmailVerificationPending extends LoginResult {
-  const LoginEmailVerificationPending({required this.message});
-  final String message;
-}
+  const factory LoginResult.emailVerificationPending({
+    required String message,
+  }) = LoginEmailVerificationPending;
 
-class LoginFailure extends LoginResult {
-  const LoginFailure(this.message);
-  final String message;
+  const factory LoginResult.failure(String message) = LoginFailure;
 }

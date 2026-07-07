@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
@@ -21,7 +24,6 @@ class TwentyStatementsPage extends HookConsumerWidget {
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
     Future<void> getTwentyStatements() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final psych = await assessmentViewModel.getPsychometric();
         final twentyStatements =
@@ -32,13 +34,11 @@ class TwentyStatementsPage extends HookConsumerWidget {
         }
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting twenty Statements: $error')));
+        showToast('Error getting twenty Statements: $error');
       }
     }
 
     Future<void> saveTwentyStatements() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         final psych = await assessmentViewModel.getPsychometric();
@@ -52,8 +52,7 @@ class TwentyStatementsPage extends HookConsumerWidget {
         });
         await getTwentyStatements();
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error saving twenty statements: $error')));
+        showToast('Error saving twenty statements: $error');
       }
     }
 
@@ -123,7 +122,7 @@ class TwentyStatementsPage extends HookConsumerWidget {
                       borderRadius: BorderRadius.circular(25),
                       image: const DecorationImage(
                           image:
-                              AssetImage('assets/images/icons/si_bg.jpg'),
+                              AssetImage(AppImages.siBg),
                           fit: BoxFit.cover)),
                   child: SingleChildScrollView(
                     child: Column(
@@ -132,7 +131,7 @@ class TwentyStatementsPage extends HookConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             IconButton(
-                                onPressed: () => Navigator.of(context).pop(),
+                                onPressed: () => context.pop(),
                                 icon: const Icon(Icons.arrow_back)),
                             Text('Twenty Statements',
                                 style: AppTextStyles.satisfy(

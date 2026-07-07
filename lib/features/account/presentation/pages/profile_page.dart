@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/features/account/presentation/viewmodels/account_viewmodel.dart';
 import 'package:ywda/core/session/session_state.dart';
 import 'package:ywda/core/session/session_viewmodel.dart';
@@ -22,7 +24,6 @@ class ProfilePage extends HookConsumerWidget {
 
     useEffect(() {
       Future<void> getUserData() async {
-        final scaffoldMessenger = ScaffoldMessenger.of(context);
         final sessionState = ref.read(sessionViewModelProvider);
         if (sessionState is! SessionAuthenticated) {
           isLoading.value = false;
@@ -47,8 +48,7 @@ class ProfilePage extends HookConsumerWidget {
 
           isLoading.value = false;
         } catch (error) {
-          scaffoldMessenger.showSnackBar(
-              SnackBar(content: Text('Error getting user profile: $error')));
+          showToast('Error getting user profile: $error');
         }
       }
 
@@ -150,8 +150,7 @@ class ProfilePage extends HookConsumerWidget {
                                                   fontSize: 25))),
                                     ],
                                   ),
-                                  Image.asset(
-                                      'assets/images/icons/Gender Bread.png')
+                                  Image.asset(AppImages.genderBread)
                                 ],
                               ),
                             ),

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ywda/core/theme/colors.dart';
 import 'package:ywda/core/theme/styles.dart';
-import 'package:ywda/core/utils/offline_toast_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/organizations/domain/entities/organization.dart';
 import 'package:ywda/features/organizations/presentation/viewmodels/selected_organization_state.dart';
 import 'package:ywda/features/organizations/presentation/viewmodels/selected_organization_viewmodel.dart';
@@ -204,7 +205,7 @@ class _OrganizationDetail extends StatelessWidget {
       child: Row(
         children: [
           Text('\u2022', style: AppTextStyles.bodyBlackBold16),
-          const SizedBox(width: 10),
+          const Gap(10),
           Expanded(child: child),
         ],
       ),

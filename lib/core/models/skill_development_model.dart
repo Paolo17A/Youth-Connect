@@ -1,3 +1,5 @@
+import 'package:ywda/core/utils/image_util.dart';
+
 class SkillDevelopmentModel {
   String skillName;
   String assetPath;
@@ -27,7 +29,7 @@ enum TaskType { QUIZ, ESSAY, VIDEO }
 List<SkillDevelopmentModel> allSkillDevelopment = [
   SkillDevelopmentModel(
       skillName: 'Leadership and Communication',
-      assetPath: 'assets/images/icons/icons-leadership.png',
+      assetPath: AppImages.iconsLeadership,
       badgeQuota: 0,
       subSkills: [
         SubSkillModel(
@@ -72,7 +74,7 @@ List<SkillDevelopmentModel> allSkillDevelopment = [
       ]),
   SkillDevelopmentModel(
       skillName: 'Creativity and Innovation',
-      assetPath: 'assets/images/icons/icons-creativity.png',
+      assetPath: AppImages.iconsCreativity,
       badgeQuota: 0,
       subSkills: [
         SubSkillModel(
@@ -93,7 +95,7 @@ List<SkillDevelopmentModel> allSkillDevelopment = [
       ]),
   SkillDevelopmentModel(
       skillName: 'Career Readiness',
-      assetPath: 'assets/images/icons/icons-career.png',
+      assetPath: AppImages.iconsCareer,
       badgeQuota: 20,
       subSkills: [
         SubSkillModel(
@@ -114,7 +116,7 @@ List<SkillDevelopmentModel> allSkillDevelopment = [
       ]),
   SkillDevelopmentModel(
       skillName: 'Digital Literacy',
-      assetPath: 'assets/images/icons/icons-digital.png',
+      assetPath: AppImages.iconsDigital,
       badgeQuota: 24,
       subSkills: [
         SubSkillModel(
@@ -135,7 +137,7 @@ List<SkillDevelopmentModel> allSkillDevelopment = [
       ]),
   SkillDevelopmentModel(
       skillName: 'Health and Well-being',
-      assetPath: 'assets/images/icons/icons-health.png',
+      assetPath: AppImages.iconsHealth,
       badgeQuota: 28,
       subSkills: [
         SubSkillModel(
@@ -156,7 +158,7 @@ List<SkillDevelopmentModel> allSkillDevelopment = [
       ]),
   SkillDevelopmentModel(
       skillName: 'Environmental Awareness',
-      assetPath: 'assets/images/icons/icons-environmental.png',
+      assetPath: AppImages.iconsEnvironmental,
       badgeQuota: 32,
       subSkills: [
         SubSkillModel(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:intl/intl.dart';
 import 'package:ywda/features/projects/presentation/viewmodels/projects_viewmodel.dart';
@@ -24,13 +25,11 @@ class AllProjectsPage extends HookConsumerWidget {
     final myUID = projectsViewModel.currentUserId ?? '';
 
     Future<void> getAllAnnouncements() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         allProjects.value = await projectsViewModel.getAllProjects();
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting all announcements: $error')));
+        showToast('Error getting all announcements: $error');
       }
     }
 
@@ -42,7 +41,6 @@ class AllProjectsPage extends HookConsumerWidget {
     }, const []);
 
     Future<void> toggleJoinState(String projectID, bool isJoining) async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         if (isJoining) {
@@ -52,12 +50,10 @@ class AllProjectsPage extends HookConsumerWidget {
         }
 
         getAllAnnouncements();
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text(
-                'Successfully ${isJoining ? 'joined' : 'left'} this project')));
+        showToast(
+            'Successfully ${isJoining ? 'joined' : 'left'} this project');
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error joining project: $error')));
+        showToast('Error joining project: $error');
       }
     }
 

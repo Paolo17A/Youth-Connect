@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/url_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 
@@ -30,7 +31,7 @@ class GenderDevelopmentPage extends HookConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     child:
-                        Image.asset('assets/images/icons/Gender Bread.png'),
+                        Image.asset(AppImages.genderBread),
                   ),
                   genderDevelopmentButton('START', () {
                     context.go(AppRoutes.editGender);

@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
-import 'package:ywda/core/utils/offline_toast_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/organizations/domain/entities/organization.dart';
 import 'package:ywda/features/organizations/presentation/viewmodels/all_organizations_state.dart';
 import 'package:ywda/features/organizations/presentation/viewmodels/all_organizations_viewmodel.dart';

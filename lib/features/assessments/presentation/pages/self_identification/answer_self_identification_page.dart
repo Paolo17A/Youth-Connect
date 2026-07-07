@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/models/self_identification_model.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_textfield_widget.dart';
@@ -26,11 +28,9 @@ class AnswerSelfIdentificationPage extends HookConsumerWidget {
 
     Future<void> submitAnswer() async {
       FocusScope.of(context).unfocus();
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       if (answerController.text.isEmpty || answerController.text.length < 20) {
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content: Text(
-                'Please input an entry that is at least 20 characters long.')));
+        showToast(
+            'Please input an entry that is at least 20 characters long.');
         return;
       }
 
@@ -58,16 +58,14 @@ class AnswerSelfIdentificationPage extends HookConsumerWidget {
             selfIdentificationData);
 
         isLoading.value = false;
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content: Text('Successfully added self identification entry.')));
+        showToast('Successfully added self identification entry.');
         context.go(
           category == allSelfIdentification[0].category
               ? AppRoutes.selfIdentification
               : AppRoutes.selfIdentificationCategory,
         );
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error submitting your answer: $error')));
+        showToast('Error submitting your answer: $error');
       }
     }
 
@@ -85,14 +83,14 @@ class AnswerSelfIdentificationPage extends HookConsumerWidget {
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
                     image: const DecorationImage(
-                        image: AssetImage('assets/images/icons/si_bg.jpg'),
+                        image: AssetImage(AppImages.siBg),
                         fit: BoxFit.cover)),
               ),
             ),
             Positioned(
               bottom: -135,
               left: -150,
-              child: Image.asset('assets/images/icons/self.png', scale: 0.9),
+              child: Image.asset(AppImages.self, scale: 0.9),
             ),
             Padding(
               padding: const EdgeInsets.all(22),
@@ -104,12 +102,12 @@ class AnswerSelfIdentificationPage extends HookConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Image.asset(
-                            'assets/images/icons/icon-edit.png',
+                            AppImages.iconEdit,
                             scale: 2,
                           ),
                           TextButton(
                               onPressed: () {
-                                Navigator.of(context).pop();
+                                context.pop();
                               },
                               child: Text(
                                 'X',

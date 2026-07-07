@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_textfield_widget.dart';
 
@@ -19,8 +22,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
       if (emailAddressController.text.isEmpty ||
           !emailAddressController.text.contains('@') ||
           !emailAddressController.text.contains('.com')) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Please provide a valid email address.')));
+        showToast('Please provide a valid email address.');
         return;
       }
       try {
@@ -29,12 +31,10 @@ class ForgotPasswordPage extends HookConsumerWidget {
           emailAddressController.text,
         );
         if (!context.mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Sucessfully sent reset password email.')));
+        showToast('Sucessfully sent reset password email.');
         context.pop();
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error sending reset email: $error')));
+        showToast('Error sending reset email: $error');
         emailAddressController.clear();
       } finally {
         isLoading.value = false;
@@ -50,8 +50,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                 Positioned(
                   top: -15,
                   right: -15,
-                  child: Image.asset('assets/images/icons/Design.png',
-                      scale: 2.75),
+                  child: Image.asset(AppImages.design, scale: 2.75),
                 ),
                 Padding(
                     padding: const EdgeInsets.all(10),
@@ -59,7 +58,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                       height: MediaQuery.of(context).size.height * 0.9,
                       child: Column(
                         children: [
-                          const SizedBox(height: 100),
+                          const Gap(100),
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 40),
                             child: Text('Reset your Password',
@@ -76,7 +75,7 @@ class ForgotPasswordPage extends HookConsumerWidget {
                                 emailAddressController,
                                 TextInputType.emailAddress),
                           ),
-                          const SizedBox(height: 10),
+                          const Gap(10),
                           SizedBox(
                             height: 50,
                             width: 230,

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
-import 'package:ywda/features/skills/presentation/pages/selected_skill_page.dart';
 import 'package:ywda/core/utils/badge_couter_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 
 class SkillsDevelopmentPage extends HookConsumerWidget {
   const SkillsDevelopmentPage({super.key});
@@ -24,9 +26,8 @@ class SkillsDevelopmentPage extends HookConsumerWidget {
         badgeCount.value = countAllBadges(developedSkills.value);
         isLoading.value = false;
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error getting developed skills: $error')));
-        Navigator.pop(context);
+        showToast('Error getting developed skills: $error');
+        context.pop();
       }
     }
 
@@ -67,9 +68,11 @@ class SkillsDevelopmentPage extends HookConsumerWidget {
           child: ElevatedButton(
               onPressed: badgeCount >= allSkillDevelopment[index].badgeQuota
                   ? () {
-                      Navigator.of(context).push(MaterialPageRoute(
-                          builder: (context) => SelectedSkillPage(
-                              selectedSkill: allSkillDevelopment[index])));
+                      context.push(
+                        AppRoutes.skillDetail(
+                            allSkillDevelopment[index].skillName),
+                        extra: allSkillDevelopment[index],
+                      );
                     }
                   : null,
               style: ElevatedButton.styleFrom(

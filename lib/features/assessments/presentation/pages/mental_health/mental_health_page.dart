@@ -3,6 +3,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
@@ -30,7 +32,6 @@ class MentalHealthPage extends HookConsumerWidget {
     }
 
     Future<void> getEmotionalHistory() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final emotionTracker = await assessmentViewModel.getEmotionTracker();
         var hasEntryToday = false;
@@ -45,8 +46,7 @@ class MentalHealthPage extends HookConsumerWidget {
         hasEmotionEntryToday.value = hasEntryToday;
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting Emotional History: $error')));
+        showToast('Error getting Emotional History: $error');
         isLoading.value = false;
       }
     }
@@ -82,7 +82,7 @@ class MentalHealthPage extends HookConsumerWidget {
               }
             }, size: 18),
             selfAssessmentButton(
-                'assets/images/icons/lusog-isip.png',
+                AppImages.lusogIsip,
                 'Lusog Isip',
                 () => context.go(AppRoutes.lusogIsip)),
           ],

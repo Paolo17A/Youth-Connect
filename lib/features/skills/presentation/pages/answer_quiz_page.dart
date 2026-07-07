@@ -1,12 +1,15 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:flutter/services.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
-import 'package:ywda/features/skills/presentation/pages/submitted_quiz_result_page.dart';
 
 import 'package:ywda/features/shared/presentation/widgets/answer_button.dart';
 
@@ -36,9 +39,8 @@ class AnswerQuizPage extends HookConsumerWidget {
         selectedAnswers.value = List.generate(content.length, (index) => null);
         isLoading.value = false;
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('This subskill has no assigned quiz yet.')));
-        Navigator.of(context).pop();
+        showToast('This subskill has no assigned quiz yet.');
+        context.pop();
       }
     }
 
@@ -114,15 +116,13 @@ class AnswerQuizPage extends HookConsumerWidget {
 
         await skillsViewModel.saveProgress(skillsDeveloped);
 
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Successfully processed quiz results!')));
-        Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => SubmittedQuizResultPage(
-                selectedSkill: selectedSkill,
-                selectedSubskill: selectedSubskill)));
+        showToast('Successfully processed quiz results!');
+        context.push(AppRoutes.quizResult, extra: {
+          'skill': selectedSkill,
+          'subskill': selectedSubskill,
+        });
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error processing quiz results: $error')));
+        showToast('Error processing quiz results: $error');
         isLoading.value = false;
       }
     }
@@ -134,9 +134,7 @@ class AnswerQuizPage extends HookConsumerWidget {
             currentQuestionIndex.value = i;
             currentChoices.value = Map<String, dynamic>.from(
                 quizContent.value[currentQuestionIndex.value]['options']);
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content:
-                    Text('You have not yet answered question # ${i + 1}')));
+            showToast('You have not yet answered question # ${i + 1}');
             return;
           }
         }
@@ -164,7 +162,7 @@ class AnswerQuizPage extends HookConsumerWidget {
                   _questionContainer(
                       context,
                       '${currentQuestionIndex.value + 1}. ${quizContent.value[currentQuestionIndex.value]['question']}'),
-                  const SizedBox(height: 30),
+                  const Gap(30),
                   ...currentChoices.value.entries.map((option) {
                     return AnswerButton(
                       letter: option.key,
@@ -173,7 +171,7 @@ class AnswerQuizPage extends HookConsumerWidget {
                       isSelected: checkIfSelected(option.key),
                     );
                   }),
-                  const SizedBox(height: 60),
+                  const Gap(60),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [

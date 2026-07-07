@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -41,7 +44,6 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
     }
 
     Future<void> getSlaveOfSocialsScore() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final psych = await assessmentViewModel.getPsychometric();
         final slaveOfSocials = psych['slaveOfSocials'] as Map<String, dynamic>;
@@ -51,13 +53,11 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
         }
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text('Error getting slave of socials score: $error')));
+        showToast('Error getting slave of socials score: $error');
       }
     }
 
     Future<void> saveSlaveOfSSocialsTest() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         final psych = await assessmentViewModel.getPsychometric();
@@ -117,8 +117,7 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
                   ),
                 )));
       } catch (error) {
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text('Error saving slave of socials test: $error')));
+        showToast('Error saving slave of socials test: $error');
         isLoading.value = false;
       }
     }
@@ -187,7 +186,7 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(25),
               image: const DecorationImage(
-                  image: AssetImage('assets/images/icons/si_bg.jpg'),
+                  image: AssetImage(AppImages.siBg),
                   fit: BoxFit.cover)),
           child: SingleChildScrollView(
             child: Column(
@@ -196,7 +195,7 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
+                        onPressed: () => context.pop(),
                         icon: const Icon(Icons.arrow_back)),
                     Text('Are you a slave \n of Social Approval?',
                         textAlign: TextAlign.center,
@@ -274,9 +273,8 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
                     label: 'RESULT',
                     onPress: () {
                       if (slaves.value.contains(null)) {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                            content: Text(
-                                'Please answer all slave of social approval tests.')));
+                        showToast(
+                            'Please answer all slave of social approval tests.');
                         return;
                       }
                       saveSlaveOfSSocialsTest();

@@ -3,6 +3,8 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/badge_couter_util.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 
@@ -21,7 +23,6 @@ class OverallLeaderboardPage extends HookConsumerWidget {
         if (isInitialized.value) {
           return;
         }
-        final scaffoldMessenger = ScaffoldMessenger.of(context);
         try {
           final users = await skillsViewModel.getClientUsersWithSkills();
           eligibleUsers.value = users.where((userData) {
@@ -33,8 +34,7 @@ class OverallLeaderboardPage extends HookConsumerWidget {
           isLoading.value = false;
           isInitialized.value = true;
         } catch (error) {
-          scaffoldMessenger.showSnackBar(
-              SnackBar(content: Text('Error getting eligible users: $error')));
+          showToast('Error getting eligible users: $error');
         }
       }
 
@@ -52,7 +52,7 @@ class OverallLeaderboardPage extends HookConsumerWidget {
                   padding: const EdgeInsets.all(10),
                   child: Column(
                     children: [
-                      Image.asset('assets/images/icons/icons-ranking.png'),
+                      Image.asset(AppImages.iconsRanking),
                       Container(
                         height: 75,
                         decoration: decorationWithShadow(),

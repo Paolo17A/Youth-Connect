@@ -8,6 +8,7 @@ import 'package:ywda/features/shared/presentation/widgets/app_drawer.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
 import 'package:ywda/core/utils/quit_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 
 DateTime _projectToDateTime(dynamic value) {
   if (value is DateTime) return value;
@@ -28,7 +29,6 @@ class HomePage extends HookConsumerWidget {
     final myUID = projectsViewModel.currentUserId ?? '';
 
     Future<void> getAllProjects() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final projectsList = await projectsViewModel.getAllProjects();
         final organizers = <String, String>{};
@@ -51,8 +51,7 @@ class HomePage extends HookConsumerWidget {
         projectOrganizers.value = organizers;
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting all announcements: $error')));
+        showToast('Error getting all announcements: $error');
       }
     }
 
@@ -64,7 +63,6 @@ class HomePage extends HookConsumerWidget {
     }, const []);
 
     Future<void> toggleJoinState(String projectID, bool isJoining) async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         if (isJoining) {
@@ -74,12 +72,10 @@ class HomePage extends HookConsumerWidget {
         }
 
         getAllProjects();
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text(
-                'Successfully ${isJoining ? 'joined' : 'left'} this project')));
+        showToast(
+            'Successfully ${isJoining ? 'joined' : 'left'} this project');
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error joining project: $error')));
+        showToast('Error joining project: $error');
       }
     }
 

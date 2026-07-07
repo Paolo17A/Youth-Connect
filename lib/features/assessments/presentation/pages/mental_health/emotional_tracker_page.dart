@@ -2,11 +2,14 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
-import 'package:ywda/features/assessments/presentation/pages/mental_health/monthly_emotional_tracker_report_page.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
 
@@ -24,30 +27,10 @@ class EmotionalTrackerPage extends HookConsumerWidget {
       return (value as dynamic).toDate() as DateTime;
     }
 
-    String getEmotionCloudPath(String emotion) {
-      if (emotion == 'HAPPY') {
-        return 'assets/images/emotions/happiness.png';
-      }
-      if (emotion == 'ANGRY') {
-        return 'assets/images/emotions/anger.png';
-      }
-      if (emotion == 'BORED') {
-        return 'assets/images/emotions/bored.png';
-      }
-      if (emotion == 'IDK') {
-        return 'assets/images/emotions/Idk what to feel.png';
-      }
-      if (emotion == 'SAD') {
-        return 'assets/images/emotions/sadness.png';
-      }
-      if (emotion == 'STRESS') {
-        return 'assets/images/emotions/stress.png';
-      }
-      return 'assets/images/emotions/null.png';
-    }
+    String getEmotionCloudPath(String emotion) =>
+        AppImages.emotionForCode(emotion);
 
     Future<void> getEmotionalTrackerEntries() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final emotionTracker = await assessmentViewModel.getEmotionTracker();
 
@@ -84,8 +67,7 @@ class EmotionalTrackerPage extends HookConsumerWidget {
         groupedEmotionEntries.value = grouped;
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text('Error getting emotional tracker entries: $error')));
+        showToast('Error getting emotional tracker entries: $error');
         isLoading.value = false;
       }
     }
@@ -115,7 +97,7 @@ class EmotionalTrackerPage extends HookConsumerWidget {
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
                     image: const DecorationImage(
-                        image: AssetImage('assets/images/icons/si_bg.jpg'),
+                        image: AssetImage(AppImages.siBg),
                         fit: BoxFit.cover)),
                 child: const SingleChildScrollView(
                   child: Column(
@@ -126,7 +108,7 @@ class EmotionalTrackerPage extends HookConsumerWidget {
               Positioned(
                 bottom: 0,
                 right: 0,
-                child: Image.asset('assets/images/icons/mh.png', scale: 1),
+                child: Image.asset(AppImages.mentalHealth, scale: 1),
               ),
               SizedBox(
                 width: MediaQuery.of(context).size.width,
@@ -172,13 +154,12 @@ class EmotionalTrackerPage extends HookConsumerWidget {
                                                 .toList()),
                                       ),
                                       ElevatedButton(
-                                          onPressed: () => Navigator.of(context)
-                                              .push(MaterialPageRoute(
-                                                  builder: (context) => MonthlyEmotionalTrackerReportPage(
-                                                      monthYear: entries.keys
-                                                          .toList()[index],
-                                                      monthlyEntry:
-                                                          monthEntries))),
+                                          onPressed: () => context.push(
+                                              AppRoutes.emotionalReport(
+                                                  entries.keys.toList()[index]),
+                                              extra: {
+                                                'entries': monthEntries,
+                                              }),
                                           style: ElevatedButton.styleFrom(
                                               backgroundColor:
                                                   const Color.fromARGB(

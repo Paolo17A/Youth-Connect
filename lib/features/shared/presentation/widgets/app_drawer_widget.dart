@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ywda/core/routing/app_routes.dart';
@@ -14,7 +15,7 @@ Drawer appDrawer(BuildContext context, WidgetRef ref) {
           child: ListView(
             padding: EdgeInsets.zero,
             children: [
-              const SizedBox(height: 20),
+              const Gap(20),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: ListTile(
@@ -23,8 +24,10 @@ Drawer appDrawer(BuildContext context, WidgetRef ref) {
                     color: Color.fromARGB(255, 21, 57, 119),
                   ),
                   title: Text('Home', style: _textStyle()),
-                  onTap: () => Navigator.pushReplacementNamed(
-                      context, AppRoutes.home),
+                  onTap: () {
+                    Navigator.pop(context);
+                    context.go(AppRoutes.home);
+                  },
                 ),
               ),
               Padding(
@@ -38,7 +41,7 @@ Drawer appDrawer(BuildContext context, WidgetRef ref) {
                   ),
                   onTap: () {
                     Navigator.pop(context);
-                    Navigator.pushReplacementNamed(context, AppRoutes.faqs);
+                    context.go(AppRoutes.faqs);
                   },
                 ),
               ),

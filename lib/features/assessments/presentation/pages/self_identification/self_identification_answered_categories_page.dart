@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
-import 'package:ywda/features/assessments/presentation/pages/self_identification/self_identification_answered_questions_page.dart';
 
 class SelfIdentificationAnsweredCategoriesPage extends HookConsumerWidget {
   final Map<dynamic, dynamic> userAnswers;
@@ -47,15 +48,15 @@ class SelfIdentificationAnsweredCategoriesPage extends HookConsumerWidget {
                                 width: MediaQuery.of(context).size.width * 0.9,
                                 child: ElevatedButton(
                                     onPressed: () {
-                                      Navigator.of(context).push(MaterialPageRoute(
-                                          builder: (context) =>
-                                              SelfIdentificationAnsweredQuestionsPage(
-                                                  answeredCategory:
-                                                      answeredCategories[index],
-                                                  userAnsweredQuestions:
-                                                      userAnswers[
-                                                          answeredCategories[
-                                                              index]])));
+                                      context.push(
+                                        AppRoutes
+                                            .selfIdentificationAnsweredQuestions(
+                                                answeredCategories[index]),
+                                        extra: {
+                                          'answers': userAnswers[
+                                              answeredCategories[index]],
+                                        },
+                                      );
                                     },
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.white),

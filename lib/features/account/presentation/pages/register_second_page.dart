@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/admin_organizations/presentation/viewmodels/admin_organization_viewmodel.dart';
 import 'package:ywda/features/auth/presentation/viewmodels/auth_viewmodel.dart';
@@ -58,7 +60,6 @@ class RegisterSecondPagePage extends HookConsumerWidget {
 
     useEffect(() {
       Future<void> getAllOrgs() async {
-        final scaffoldMessenger = ScaffoldMessenger.of(context);
         try {
           final orgs =
               await adminOrganizationViewModel.getAllNetworkOrganizations();
@@ -77,8 +78,7 @@ class RegisterSecondPagePage extends HookConsumerWidget {
           orgsMap.value = map;
           isLoading.value = false;
         } catch (error) {
-          scaffoldMessenger.showSnackBar(
-              SnackBar(content: Text('Error getting all orgs: $error')));
+          showToast('Error getting all orgs: $error');
         }
       }
 
@@ -101,14 +101,12 @@ class RegisterSecondPagePage extends HookConsumerWidget {
     }
 
     Future<void> submitRegistrationData() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       if (selectedCategory.value == null ||
           schoolController.text.isEmpty ||
           selectedOrgID.value == null ||
           selectedNature.value == null ||
           positionController.text.isEmpty) {
-        scaffoldMessenger.showSnackBar(
-            const SnackBar(content: Text('Please fill up all fields')));
+        showToast('Please fill up all fields');
         return;
       }
       String chosenStatus = '';
@@ -124,8 +122,7 @@ class RegisterSecondPagePage extends HookConsumerWidget {
           break;
       }
       if (chosenStatus.isEmpty) {
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content: Text('Please select your youth category.')));
+        showToast('Please select your youth category.');
         return;
       }
       try {
@@ -157,8 +154,7 @@ class RegisterSecondPagePage extends HookConsumerWidget {
         }
       } catch (error) {
         isLoading.value = false;
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error registering user: $error')));
+        showToast('Error registering user: $error');
       }
     }
 
@@ -182,7 +178,7 @@ class RegisterSecondPagePage extends HookConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const SizedBox(height: 30),
+                      const Gap(30),
                       _youthCategoryWidget(
                         selectedCategory,
                         selectedInSchoolStatus,
@@ -199,7 +195,7 @@ class RegisterSecondPagePage extends HookConsumerWidget {
                         getNatureForOrg,
                       ),
                       _orgPositionWidget(positionController),
-                      const SizedBox(height: 50),
+                      const Gap(50),
                       authenticationSubmitButton(
                           'FINISH', submitRegistrationData, true)
                     ],

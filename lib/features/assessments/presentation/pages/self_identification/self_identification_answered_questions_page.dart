@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
-import 'package:ywda/features/assessments/presentation/pages/self_identification/view_self_identification_answers_page.dart';
 
 class SelfIdentificationAnsweredQuestionsPage extends HookConsumerWidget {
   final String answeredCategory;
@@ -35,7 +36,7 @@ class SelfIdentificationAnsweredQuestionsPage extends HookConsumerWidget {
                             children: [
                               TextButton(
                                   onPressed: () {
-                                    Navigator.of(context).pop();
+                                    context.pop();
                                   },
                                   child: Text(
                                     'X',
@@ -68,22 +69,20 @@ class SelfIdentificationAnsweredQuestionsPage extends HookConsumerWidget {
                                 width: MediaQuery.of(context).size.width * 0.9,
                                 child: ElevatedButton(
                                     onPressed: () {
-                                      Navigator.of(context).push(MaterialPageRoute(
-                                          builder: (context) =>
-                                              ViewSelfIdentificationAnswersPage(
-                                                  category: answeredCategory,
-                                                  question:
-                                                      answeredQuestions[index],
-                                                  answer: userAnsweredQuestions[
-                                                          answeredQuestions[
-                                                              index]]
-                                                      ['answer'],
-                                                  dateAnswered:
-                                                      userAnsweredQuestions[
-                                                              answeredQuestions[
-                                                                  index]]
-                                                              ['dateAdded']
-                                                          .toDate())));
+                                      context.push(
+                                        AppRoutes.selfIdentificationViewAnswer,
+                                        extra: {
+                                          'category': answeredCategory,
+                                          'question': answeredQuestions[index],
+                                          'answer': userAnsweredQuestions[
+                                                  answeredQuestions[index]]
+                                              ['answer'],
+                                          'dateAnswered': userAnsweredQuestions[
+                                                  answeredQuestions[index]]
+                                              ['dateAdded']
+                                              .toDate(),
+                                        },
+                                      );
                                     },
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor: Colors.white),

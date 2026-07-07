@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -49,7 +52,6 @@ class ToleranceTestPage extends HookConsumerWidget {
     }
 
     Future<void> getToleranceScore() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         final psych = await assessmentViewModel.getPsychometric();
         final toleranceTest = psych['toleranceTest'] as Map<String, dynamic>;
@@ -59,13 +61,11 @@ class ToleranceTestPage extends HookConsumerWidget {
         }
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting tolerance score: $error')));
+        showToast('Error getting tolerance score: $error');
       }
     }
 
     Future<void> saveToleranceTest() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         isLoading.value = true;
         final psych = await assessmentViewModel.getPsychometric();
@@ -121,8 +121,7 @@ class ToleranceTestPage extends HookConsumerWidget {
                   ),
                 )));
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error saving tolerance test: $error')));
+        showToast('Error saving tolerance test: $error');
         isLoading.value = false;
       }
     }
@@ -191,7 +190,7 @@ class ToleranceTestPage extends HookConsumerWidget {
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(25),
               image: const DecorationImage(
-                  image: AssetImage('assets/images/icons/si_bg.jpg'),
+                  image: AssetImage(AppImages.siBg),
                   fit: BoxFit.cover)),
           child: SingleChildScrollView(
             child: Column(
@@ -200,7 +199,7 @@ class ToleranceTestPage extends HookConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
+                        onPressed: () => context.pop(),
                         icon: const Icon(Icons.arrow_back)),
                     Text('Tolerance Test',
                         style: AppTextStyles.satisfy(
@@ -283,10 +282,7 @@ class ToleranceTestPage extends HookConsumerWidget {
                         child: ElevatedButton(
                             onPressed: () {
                               if (tolerances.value.contains('')) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text(
-                                            'Please answer all tolerance tests.')));
+                                showToast('Please answer all tolerance tests.');
                                 return;
                               }
                               saveToleranceTest();

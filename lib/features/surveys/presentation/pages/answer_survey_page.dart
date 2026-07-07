@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/account/presentation/viewmodels/account_viewmodel.dart';
 import 'package:ywda/features/surveys/presentation/viewmodels/survey_viewmodel.dart';
@@ -71,8 +72,7 @@ class AnswerSurveyPage extends HookConsumerWidget {
           surveyControllers.value = controllers;
           isLoading.value = false;
         } catch (error) {
-          ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Error getting current survey: $error')));
+          showToast('Error getting current survey: $error');
           isLoading.value = false;
         }
       }
@@ -86,8 +86,7 @@ class AnswerSurveyPage extends HookConsumerWidget {
     Future<void> submitSurvey() async {
       for (int i = 0; i < surveyControllers.value.length; i++) {
         if (surveyControllers.value[i].text.isEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text('Please answer all survey questions.')));
+          showToast('Please answer all survey questions.');
           return;
         }
       }
@@ -103,12 +102,10 @@ class AnswerSurveyPage extends HookConsumerWidget {
           answersToSubmit,
         );
 
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Successfully submitted self-identification survey!')));
+        showToast('Successfully submitted self-identification survey!');
         context.go(AppRoutes.assessment);
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error submitting survey: $error')));
+        showToast('Error submitting survey: $error');
         isLoading.value = false;
       }
     }

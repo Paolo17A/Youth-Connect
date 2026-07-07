@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -21,40 +23,16 @@ class AddEmotionEntryPage extends HookConsumerWidget {
     final descriptionController = useTextEditingController();
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
-    String getEmotionCloudPath() {
-      if (selectedEmotion.value == 'HAPPY') {
-        return 'assets/images/emotions/happiness.png';
-      }
-      if (selectedEmotion.value == 'ANGRY') {
-        return 'assets/images/emotions/anger.png';
-      }
-      if (selectedEmotion.value == 'BORED') {
-        return 'assets/images/emotions/bored.png';
-      }
-      if (selectedEmotion.value == 'IDK') {
-        return 'assets/images/emotions/Idk what to feel.png';
-      }
-      if (selectedEmotion.value == 'SAD') {
-        return 'assets/images/emotions/sadness.png';
-      }
-      if (selectedEmotion.value == 'STRESS') {
-        return 'assets/images/emotions/stress.png';
-      }
-      return 'assets/images/emotions/null.png';
-    }
+    String getEmotionCloudPath() =>
+        AppImages.emotionForCode(selectedEmotion.value);
 
     Future<void> addEmotionalEntry() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
-      final navigator = Navigator.of(context);
       if (selectedEmotion.value.isEmpty) {
-        scaffoldMessenger.showSnackBar(
-            const SnackBar(content: Text('Please select an emotion')));
+        showToast('Please select an emotion');
         return;
       }
       if (descriptionController.text.isEmpty) {
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content:
-                Text('Please input a descripion for your current emotion.')));
+        showToast('Please input a descripion for your current emotion.');
         return;
       }
       try {
@@ -68,13 +46,10 @@ class AddEmotionEntryPage extends HookConsumerWidget {
           'dateTime': DateTime.now(),
         };
         await assessmentViewModel.setEmotionTracker(emotionTracker);
-        scaffoldMessenger.showSnackBar(const SnackBar(
-            content: Text('Successfully added new emotional tracker entry.')));
-        navigator.pop();
-        navigator.popAndPushNamed('/mentalHealth');
+        showToast('Successfully added new emotional tracker entry.');
+        context.go(AppRoutes.emotionTracker);
       } catch (error) {
-        scaffoldMessenger.showSnackBar(SnackBar(
-            content: Text('Error Adding Emotional Tracker Entry: $error')));
+        showToast('Error Adding Emotional Tracker Entry: $error');
         isLoading.value = false;
       }
     }
@@ -99,8 +74,7 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset('assets/images/emotions/anger.png',
-                                  scale: 10),
+                              Image.asset(AppImages.emotionAnger, scale: 10),
                               SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.45,
@@ -117,8 +91,7 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset('assets/images/emotions/bored.png',
-                                  scale: 10),
+                              Image.asset(AppImages.emotionBored, scale: 10),
                               SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.45,
@@ -135,9 +108,7 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset(
-                                  'assets/images/emotions/happiness.png',
-                                  scale: 10),
+                              Image.asset(AppImages.emotionHappiness, scale: 10),
                               SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.45,
@@ -154,9 +125,7 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset(
-                                  'assets/images/emotions/Idk what to feel.png',
-                                  scale: 10),
+                              Image.asset(AppImages.emotionIdk, scale: 10),
                               SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.45,
@@ -174,9 +143,7 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset(
-                                  'assets/images/emotions/sadness.png',
-                                  scale: 10),
+                              Image.asset(AppImages.emotionSadness, scale: 10),
                               SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.45,
@@ -196,8 +163,7 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                           title: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset('assets/images/emotions/stress.png',
-                                  scale: 10),
+                              Image.asset(AppImages.emotionStress, scale: 10),
                               SizedBox(
                                   width:
                                       MediaQuery.of(context).size.width * 0.45,
@@ -228,14 +194,13 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(25),
                         image: const DecorationImage(
-                            image:
-                                AssetImage('assets/images/icons/si_bg.jpg'),
+                            image: AssetImage(AppImages.siBg),
                             fit: BoxFit.cover)),
                   ),
                   Positioned(
                     bottom: 0,
                     right: 0,
-                    child: Image.asset('assets/images/icons/mh.png', scale: 1),
+                    child: Image.asset(AppImages.mentalHealth, scale: 1),
                   ),
                   SizedBox(
                       width: MediaQuery.of(context).size.width,
@@ -247,15 +212,14 @@ class AddEmotionEntryPage extends HookConsumerWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               IconButton(
-                                  onPressed: () => Navigator.of(context).pop(),
+                                  onPressed: () => context.pop(),
                                   icon: const Icon(Icons.arrow_back)),
                               Row(
                                 children: [
                                   IconButton(
                                       onPressed: () => context.go(
                                           AppRoutes.emotionTracker),
-                                      icon: Image.asset(
-                                          'assets/images/icons/brain.png')),
+                                      icon: Image.asset(AppImages.brain)),
                                   IconButton(
                                       onPressed: () {
                                         selfAssessmentInstructionDialogue(

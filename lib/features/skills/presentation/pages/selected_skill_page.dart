@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
-import 'package:ywda/features/skills/presentation/pages/answer_quiz_page.dart';
-import 'package:ywda/features/skills/presentation/pages/selected_subskill_page.dart';
-import 'package:ywda/features/skills/presentation/pages/skill_leaderboard_page.dart';
-import 'package:ywda/features/skills/presentation/pages/submitted_quiz_result_page.dart';
-import 'package:ywda/features/skills/presentation/pages/submitted_subskill_result_page.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
 
 class SelectedSkillPage extends HookConsumerWidget {
@@ -27,9 +27,8 @@ class SelectedSkillPage extends HookConsumerWidget {
             await skillsViewModel.getProgress() ?? {};
         isLoading.value = false;
       } catch (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error getting developed skills: $error')));
-        Navigator.pop(context);
+        showToast('Error getting developed skills: $error');
+        context.pop();
       }
     }
 
@@ -63,12 +62,13 @@ class SelectedSkillPage extends HookConsumerWidget {
               ),
               IconButton(
                   onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => SkillLeaderboardPage(
-                            selectedSkill: selectedSkill)));
+                    context.push(
+                      AppRoutes.skillLeaderboard(selectedSkill.skillName),
+                      extra: selectedSkill,
+                    );
                   },
                   icon:
-                      Image.asset('assets/images/icons/icons-ranking.png'))
+                      Image.asset(AppImages.iconsRanking))
             ],
           )),
           automaticallyImplyLeading: false),
@@ -92,7 +92,7 @@ class SelectedSkillPage extends HookConsumerWidget {
                                 padding: const EdgeInsets.all(16),
                                 child: Column(
                                   children: [
-                                    const SizedBox(height: 20),
+                                    const Gap(20),
                                     Row(
                                       children: [
                                         SizedBox(
@@ -136,32 +136,35 @@ class SelectedSkillPage extends HookConsumerWidget {
       width: MediaQuery.of(context).size.width * 0.2,
       child: ElevatedButton(
           onPressed: () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-              if (hasSubskillEntry) {
-                if (subskill.requiredTaskType == TaskType.QUIZ) {
-                  return SubmittedQuizResultPage(
-                      selectedSkill: selectedSkill,
-                      selectedSubskill: subskill);
-                } else {
-                  return SubmittedSubskillResultPage(
-                      thisSkill: selectedSkill,
-                      thisSubskill: subskill,
-                      submittedSubskill:
-                          developedSkills[selectedSkill.skillName]
-                              [subskill.subSkillName],
-                      remarks: developedSkills[selectedSkill.skillName]
-                          [subskill.subSkillName]['remarks']);
-                }
+            if (hasSubskillEntry) {
+              if (subskill.requiredTaskType == TaskType.QUIZ) {
+                context.push(AppRoutes.quizResult, extra: {
+                  'skill': selectedSkill,
+                  'subskill': subskill,
+                });
               } else {
-                return subskill.requiredTaskType == TaskType.QUIZ
-                    ? AnswerQuizPage(
-                        selectedSkill: selectedSkill,
-                        selectedSubskill: subskill)
-                    : SelectedSubskillPage(
-                        selectedSkill: selectedSkill,
-                        selectedSubskill: subskill);
+                context.push(AppRoutes.subskillResult, extra: {
+                  'skill': selectedSkill,
+                  'subskill': subskill,
+                  'submitted': developedSkills[selectedSkill.skillName]
+                      [subskill.subSkillName],
+                  'remarks': developedSkills[selectedSkill.skillName]
+                      [subskill.subSkillName]['remarks'],
+                });
               }
-            }));
+            } else if (subskill.requiredTaskType == TaskType.QUIZ) {
+              context.push(
+                AppRoutes.subskillQuiz(
+                    selectedSkill.skillName, subskill.subSkillName),
+                extra: {'skill': selectedSkill, 'subskill': subskill},
+              );
+            } else {
+              context.push(
+                AppRoutes.subskillDetail(
+                    selectedSkill.skillName, subskill.subSkillName),
+                extra: {'skill': selectedSkill, 'subskill': subskill},
+              );
+            }
           },
           style: ElevatedButton.styleFrom(
               shape: RoundedRectangleBorder(

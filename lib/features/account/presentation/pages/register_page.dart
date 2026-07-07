@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
-import 'package:ywda/features/account/presentation/pages/register_second_page.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/bordered_text_container_widgert.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_miscellaneous_widgets.dart';
@@ -63,29 +65,27 @@ class RegisterPage extends HookConsumerWidget {
           lastNameController.text.isEmpty ||
           selectedDate.value == null ||
           residingCity.value.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please fill up all the fields.')));
+        showToast('Please fill up all the fields.');
         return;
       }
 
       if (age.value! < 15 || age.value! > 30) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('You must be 15-30 years old to join.')));
+        showToast('You must be 15-30 years old to join.');
         return;
       }
 
-      Navigator.of(context).push(MaterialPageRoute(
-          builder: (context) => RegisterSecondPagePage(
-              username: username,
-              email: email,
-              password: password,
-              firstName: firstNameController.text,
-              middleName: middleNameController.text,
-              lastName: lastNameController.text,
-              gender: gender.value,
-              civilStatus: civilStatus.value,
-              birthday: selectedDate.value!,
-              city: residingCity.value)));
+      context.push(AppRoutes.registerStep2, extra: {
+        'username': username,
+        'email': email,
+        'password': password,
+        'firstName': firstNameController.text,
+        'middleName': middleNameController.text,
+        'lastName': lastNameController.text,
+        'gender': gender.value,
+        'civilStatus': civilStatus.value,
+        'birthday': selectedDate.value!,
+        'city': residingCity.value,
+      });
     }
 
     return Scaffold(

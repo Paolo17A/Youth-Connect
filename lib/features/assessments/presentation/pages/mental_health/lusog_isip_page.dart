@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/core/utils/image_util.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class LusogIsipPage extends HookConsumerWidget {
@@ -19,24 +22,22 @@ class LusogIsipPage extends HookConsumerWidget {
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(25),
                   image: const DecorationImage(
-                      image: AssetImage('assets/images/icons/si_bg.jpg'),
+                      image: AssetImage(AppImages.siBg),
                       fit: BoxFit.cover)),
             ),
             Positioned(
               bottom: 0,
               right: 0,
-              child: Image.asset('assets/images/icons/mh.png', scale: 1),
+              child: Image.asset(AppImages.mentalHealth, scale: 1),
             ),
             Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
                     Row(children: [
-                      Image.asset('assets/images/icons/DOH-logo.png',
-                          scale: 3.5),
-                      const SizedBox(width: 30),
-                      Image.asset('assets/images/icons/lusog-isip.png',
-                          scale: 1.5)
+                      Image.asset(AppImages.dohLogo, scale: 3.5),
+                      const Gap(30),
+                      Image.asset(AppImages.lusogIsip, scale: 1.5)
                     ]),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 50),
@@ -67,10 +68,7 @@ class LusogIsipPage extends HookConsumerWidget {
                                       if (await canLaunchUrl(url)) {
                                         await launchUrl(url);
                                       } else {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(const SnackBar(
-                                                content: Text(
-                                                    'Unable to open Play Store.')));
+                                        showToast('Unable to open Play Store.');
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(
@@ -82,8 +80,7 @@ class LusogIsipPage extends HookConsumerWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
                                       children: [
-                                        Image.asset(
-                                            'assets/images/icons/android.png'),
+                                        Image.asset(AppImages.android),
                                         Text('Download\nAPK',
                                             style: AppTextStyles.roboto(
                                                 textStyle: const TextStyle(
@@ -93,7 +90,7 @@ class LusogIsipPage extends HookConsumerWidget {
                                       ],
                                     )),
                               ),
-                              const SizedBox(height: 15),
+                              const Gap(15),
                               SizedBox(
                                 width: 250,
                                 height: 50,
@@ -104,10 +101,7 @@ class LusogIsipPage extends HookConsumerWidget {
                                       if (await canLaunchUrl(url)) {
                                         await launchUrl(url);
                                       } else {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(const SnackBar(
-                                                content: Text(
-                                                    'Unable to open Link.')));
+                                        showToast('Unable to open Link.');
                                       }
                                     },
                                     style: ElevatedButton.styleFrom(

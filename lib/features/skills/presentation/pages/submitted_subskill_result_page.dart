@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
 
 class SubmittedSubskillResultPage extends HookConsumerWidget {
@@ -72,25 +74,25 @@ class SubmittedSubskillResultPage extends HookConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Image.asset(
-                        'assets/images/icons/icons-beginner.png',
+                        AppImages.iconsBeginner,
                         scale: 10),
                   ),
                 if (submittedSubskill['grade'] == 2)
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Image.asset(
-                        'assets/images/icons/icons-novice.png',
+                        AppImages.iconsNovice,
                         scale: 10),
                   ),
                 if (submittedSubskill['grade'] == 3)
                   Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: Image.asset('assets/images/icons/icons-pro.png',
+                    child: Image.asset(AppImages.iconsPro,
                         scale: 10),
                   )
               ],
             ),
-          const SizedBox(height: 30),
+          const Gap(30),
           Text(
               thisSubskill.requiredTaskType == TaskType.VIDEO
                   ? submittedSubskill['videoTitle']
@@ -125,7 +127,7 @@ class SubmittedSubskillResultPage extends HookConsumerWidget {
   Widget _remarksWidget(BuildContext context) {
     return Column(
       children: [
-        const SizedBox(height: 90),
+        const Gap(90),
         Text('Remarks',
             style: AppTextStyles.poppins(
                 textStyle: const TextStyle(color: Colors.black, fontSize: 28))),

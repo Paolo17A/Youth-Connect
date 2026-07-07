@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/faqs/presentation/viewmodels/faq_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/app_drawer.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -16,13 +17,11 @@ class AllFaqsPage extends HookConsumerWidget {
     final faqViewModel = ref.read(faqViewModelProvider);
 
     Future<void> getAllFAQs() async {
-      final scaffoldMessenger = ScaffoldMessenger.of(context);
       try {
         allFAQs.value = await faqViewModel.getAllFaqs();
         isLoading.value = false;
       } catch (error) {
-        scaffoldMessenger.showSnackBar(
-            SnackBar(content: Text('Error getting all FAQs: $error')));
+        showToast('Error getting all FAQs: $error');
         isLoading.value = false;
       }
     }
