@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/routing/route_guards.dart';
 import 'package:ywda/features/account/presentation/pages/edit_profile_page.dart';
@@ -323,7 +324,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'answered-categories',
             builder: (context, state) {
-              final extra = state.extra as Map<dynamic, dynamic>;
+              final extra = state.extra
+                  as Map<String, Map<String, SelfIdentificationAnswer>>;
               return SelfIdentificationAnsweredCategoriesPage(
                 userAnswers: extra,
               );
@@ -335,8 +337,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               final extra = state.extra as Map<String, dynamic>;
               return SelfIdentificationAnsweredQuestionsPage(
                 answeredCategory: state.pathParameters['category']!,
-                userAnsweredQuestions:
-                    extra['answers'] as Map<dynamic, dynamic>,
+                userAnsweredQuestions: extra['answers']
+                    as Map<String, SelfIdentificationAnswer>,
               );
             },
           ),

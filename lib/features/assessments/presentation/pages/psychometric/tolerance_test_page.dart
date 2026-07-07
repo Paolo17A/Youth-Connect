@@ -7,6 +7,8 @@ import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -54,10 +56,9 @@ class ToleranceTestPage extends HookConsumerWidget {
     Future<void> getToleranceScore() async {
       try {
         final psych = await assessmentViewModel.getPsychometric();
-        final toleranceTest = psych['toleranceTest'] as Map<String, dynamic>;
-        final toleranceTestList = toleranceTest['entries'] as List<dynamic>;
-        if (toleranceTestList.isNotEmpty) {
-          tolerances.value = List.from(toleranceTestList);
+        final toleranceTest = psych.toleranceTest;
+        if (toleranceTest.entries.isNotEmpty) {
+          tolerances.value = List<String>.from(toleranceTest.entries);
         }
         isLoading.value = false;
       } catch (error) {
@@ -69,14 +70,14 @@ class ToleranceTestPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
         final psych = await assessmentViewModel.getPsychometric();
-        final toleranceTest =
-            Map<String, dynamic>.from(psych['toleranceTest'] as Map);
-        final rating = toleranceTest['rating'] as String? ?? '';
-        toleranceTest['entries'] = tolerances.value;
-        toleranceTest['rating'] = rating;
-        await assessmentViewModel.updatePsychometricFields({
-          'toleranceTest': toleranceTest,
-        });
+        await assessmentViewModel.updatePsychometricFields(
+          PsychometricAssessmentPatch(
+            toleranceTest: PsychometricTestResult(
+              entries: tolerances.value,
+              rating: psych.toleranceTest.rating,
+            ),
+          ),
+        );
         isLoading.value = false;
 
         int toleranceScore = getToleranceLevel();

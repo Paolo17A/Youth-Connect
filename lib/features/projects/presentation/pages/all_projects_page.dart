@@ -6,13 +6,9 @@ import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:intl/intl.dart';
+import 'package:ywda/features/projects/domain/entities/project.dart';
 import 'package:ywda/features/projects/presentation/viewmodels/projects_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
-
-DateTime _projectToDateTime(dynamic value) {
-  if (value is DateTime) return value;
-  return (value as dynamic).toDate() as DateTime;
-}
 
 class AllProjectsPage extends HookConsumerWidget {
   const AllProjectsPage({super.key});
@@ -20,7 +16,7 @@ class AllProjectsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
-    final allProjects = useState<List<Map<String, dynamic>>>([]);
+    final allProjects = useState<List<Project>>([]);
     final projectsViewModel = ref.read(projectsViewModelProvider);
     final myUID = projectsViewModel.currentUserId ?? '';
 
@@ -75,21 +71,20 @@ class AllProjectsPage extends HookConsumerWidget {
                               itemCount: allProjects.value.length,
                               itemBuilder: (context, index) {
                                 final project = allProjects.value[index];
-                                String title = project['title'];
-                                String content = project['content'];
-                                DateTime dateAnnounced =
-                                    _projectToDateTime(project['projectDate']);
-                                String formattedDateAnnounced =
-                                    DateFormat('dd MMM yyyy')
-                                        .format(dateAnnounced);
-                                List<dynamic> imageURLs = project['imageURLs'];
-                                List<dynamic> participants =
-                                    project['participants'];
+                                final title = project.title;
+                                final content = project.content;
+                                final formattedDateAnnounced =
+                                    project.projectDate != null
+                                        ? DateFormat('dd MMM yyyy')
+                                            .format(project.projectDate!)
+                                        : '';
+                                final imageURLs = project.imageURLs;
+                                final participants = project.participants;
                                 return GestureDetector(
                                     onTap: () {},
                                     child: announcementEntryContainer(
                                         context,
-                                        project['id'] as String,
+                                        project.id,
                                         imageURLs,
                                         formattedDateAnnounced,
                                         title,
@@ -107,11 +102,11 @@ class AllProjectsPage extends HookConsumerWidget {
   Widget announcementEntryContainer(
       BuildContext context,
       String projectID,
-      List<dynamic> imageURLs,
+      List<String> imageURLs,
       String formattedDateAnnounced,
       String title,
       String content,
-      List<dynamic> participants,
+      List<String> participants,
       Future<void> Function(String, bool) toggleJoinState,
       String myUID) {
     return Padding(
@@ -193,7 +188,7 @@ class AllProjectsPage extends HookConsumerWidget {
 
   Widget _projectJoinButtonWidget(
       String projectID,
-      List<dynamic> participants,
+      List<String> participants,
       Future<void> Function(String, bool) toggleJoinState,
       String myUID) {
     bool isParticipating = participants.contains(myUID);

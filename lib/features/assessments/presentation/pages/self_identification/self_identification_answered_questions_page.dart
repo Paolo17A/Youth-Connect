@@ -4,10 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 
 class SelfIdentificationAnsweredQuestionsPage extends HookConsumerWidget {
   final String answeredCategory;
-  final Map<dynamic, dynamic> userAnsweredQuestions;
+  final Map<String, SelfIdentificationAnswer> userAnsweredQuestions;
   const SelfIdentificationAnsweredQuestionsPage(
       {super.key,
       required this.answeredCategory,
@@ -75,12 +76,11 @@ class SelfIdentificationAnsweredQuestionsPage extends HookConsumerWidget {
                                           'category': answeredCategory,
                                           'question': answeredQuestions[index],
                                           'answer': userAnsweredQuestions[
-                                                  answeredQuestions[index]]
-                                              ['answer'],
+                                                  answeredQuestions[index]]!
+                                              .answer,
                                           'dateAnswered': userAnsweredQuestions[
-                                                  answeredQuestions[index]]
-                                              ['dateAdded']
-                                              .toDate(),
+                                                  answeredQuestions[index]]!
+                                              .dateAdded,
                                         },
                                       );
                                     },

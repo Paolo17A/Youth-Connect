@@ -3,17 +3,13 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:intl/intl.dart';
+import 'package:ywda/features/projects/domain/entities/project.dart';
 import 'package:ywda/features/projects/presentation/viewmodels/projects_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/app_drawer.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
 import 'package:ywda/core/utils/quit_dialogue_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
-
-DateTime _projectToDateTime(dynamic value) {
-  if (value is DateTime) return value;
-  return (value as dynamic).toDate() as DateTime;
-}
 
 class HomePage extends HookConsumerWidget {
   const HomePage({super.key});
@@ -22,8 +18,8 @@ class HomePage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
     final viewingAllProjects = useState(true);
-    final allProjects = useState<List<Map<String, dynamic>>>([]);
-    final filteredProjects = useState<List<Map<String, dynamic>>>([]);
+    final allProjects = useState<List<Project>>([]);
+    final filteredProjects = useState<List<Project>>([]);
     final projectOrganizers = useState<Map<String, String>>({});
     final projectsViewModel = ref.read(projectsViewModelProvider);
     final myUID = projectsViewModel.currentUserId ?? '';
@@ -32,20 +28,19 @@ class HomePage extends HookConsumerWidget {
       try {
         final projectsList = await projectsViewModel.getAllProjects();
         final organizers = <String, String>{};
-        for (var project in projectsList) {
-          final organizerUid = project['organizer'] as String;
-          organizers[project['id'] as String] =
-              await projectsViewModel.getOrganizerDisplayName(organizerUid);
+        for (final project in projectsList) {
+          organizers[project.id] =
+              await projectsViewModel.getOrganizerDisplayName(project.organizer);
         }
         final activeProjects = projectsList.reversed.where((project) {
-          final projectDateEnd = _projectToDateTime(project['projectDateEnd']);
-          return projectDateEnd.isAfter(DateTime.now());
+          final projectDateEnd = project.projectDateEnd;
+          return projectDateEnd != null &&
+              projectDateEnd.isAfter(DateTime.now());
         }).toList();
         final uid = projectsViewModel.currentUserId!;
-        final joined = activeProjects.where((project) {
-          List<dynamic> participants = project['participants'];
-          return participants.contains(uid);
-        }).toList();
+        final joined = activeProjects
+            .where((project) => project.participants.contains(uid))
+            .toList();
         allProjects.value = activeProjects;
         filteredProjects.value = joined;
         projectOrganizers.value = organizers;
@@ -132,7 +127,7 @@ class HomePage extends HookConsumerWidget {
 
   Widget allProjectsContainer(
     BuildContext context,
-    List<Map<String, dynamic>> allProjects,
+    List<Project> allProjects,
     Map<String, String> projectOrganizers,
     Future<void> Function(String, bool) toggleJoinState,
     String myUID,
@@ -143,22 +138,25 @@ class HomePage extends HookConsumerWidget {
             itemCount: allProjects.length,
             itemBuilder: (context, index) {
               final project = allProjects[index];
-              String title = project['title'];
-              String content = project['content'];
-              String formattedDateAnnounced = DateFormat('dd MMM yyyy')
-                  .format(_projectToDateTime(project['dateAdded']));
-              String formattedDateStart = DateFormat('dd MMM yyyy')
-                  .format(_projectToDateTime(project['projectDate']));
-              String formattedDateEnd = DateFormat('dd MMM yyyy')
-                  .format(_projectToDateTime(project['projectDateEnd']));
-              List<dynamic> imageURLs = project['imageURLs'];
-              List<dynamic> participants = project['participants'];
-              String organizer = projectOrganizers[project['id']]!;
+              final title = project.title;
+              final content = project.content;
+              final formattedDateAnnounced = project.dateAdded != null
+                  ? DateFormat('dd MMM yyyy').format(project.dateAdded!)
+                  : '';
+              final formattedDateStart = project.projectDate != null
+                  ? DateFormat('dd MMM yyyy').format(project.projectDate!)
+                  : '';
+              final formattedDateEnd = project.projectDateEnd != null
+                  ? DateFormat('dd MMM yyyy').format(project.projectDateEnd!)
+                  : '';
+              final imageURLs = project.imageURLs;
+              final participants = project.participants;
+              final organizer = projectOrganizers[project.id]!;
               return GestureDetector(
                   onTap: () {},
                   child: projectEntryContainer(
                       context,
-                      project['id'] as String,
+                      project.id,
                       imageURLs,
                       formattedDateAnnounced,
                       formattedDateStart,
@@ -177,7 +175,7 @@ class HomePage extends HookConsumerWidget {
 
   Widget joinedProjectsContainer(
     BuildContext context,
-    List<Map<String, dynamic>> filteredProjects,
+    List<Project> filteredProjects,
     Map<String, String> projectOrganizers,
     Future<void> Function(String, bool) toggleJoinState,
     String myUID,
@@ -188,22 +186,25 @@ class HomePage extends HookConsumerWidget {
             itemCount: filteredProjects.length,
             itemBuilder: (context, index) {
               final project = filteredProjects[index];
-              String title = project['title'];
-              String content = project['content'];
-              String formattedDateAnnounced = DateFormat('dd MMM yyyy')
-                  .format(_projectToDateTime(project['dateAdded']));
-              String formattedDateStart = DateFormat('dd MMM yyyy')
-                  .format(_projectToDateTime(project['projectDate']));
-              String formattedDateEnd = DateFormat('dd MMM yyyy')
-                  .format(_projectToDateTime(project['projectDateEnd']));
-              List<dynamic> imageURLs = project['imageURLs'];
-              List<dynamic> participants = project['participants'];
-              String organizer = projectOrganizers[project['id']]!;
+              final title = project.title;
+              final content = project.content;
+              final formattedDateAnnounced = project.dateAdded != null
+                  ? DateFormat('dd MMM yyyy').format(project.dateAdded!)
+                  : '';
+              final formattedDateStart = project.projectDate != null
+                  ? DateFormat('dd MMM yyyy').format(project.projectDate!)
+                  : '';
+              final formattedDateEnd = project.projectDateEnd != null
+                  ? DateFormat('dd MMM yyyy').format(project.projectDateEnd!)
+                  : '';
+              final imageURLs = project.imageURLs;
+              final participants = project.participants;
+              final organizer = projectOrganizers[project.id]!;
               return GestureDetector(
                   onTap: () {},
                   child: projectEntryContainer(
                       context,
-                      project['id'] as String,
+                      project.id,
                       imageURLs,
                       formattedDateAnnounced,
                       formattedDateStart,
@@ -223,13 +224,13 @@ class HomePage extends HookConsumerWidget {
   Widget projectEntryContainer(
       BuildContext context,
       String projectID,
-      List<dynamic> imageURLs,
+      List<String> imageURLs,
       String formattedDateAnnounced,
       String formattedDateStart,
       String formattedDateEnd,
       String title,
       String content,
-      List<dynamic> participants,
+      List<String> participants,
       String projectOrganizer,
       Future<void> Function(String, bool) toggleJoinState,
       String myUID) {
@@ -302,7 +303,7 @@ class HomePage extends HookConsumerWidget {
   }
 
   Widget _projectImagesContainerWidget(
-      BuildContext context, List<dynamic> imageURLs) {
+      BuildContext context, List<String> imageURLs) {
     return Padding(
       padding: const EdgeInsets.all(13),
       child: SizedBox(
@@ -327,7 +328,7 @@ class HomePage extends HookConsumerWidget {
 
   Widget _projectJoinButtonWidget(
       String projectID,
-      List<dynamic> participants,
+      List<String> participants,
       String formattedDateStart,
       String formattedDateEnd,
       Future<void> Function(String, bool) toggleJoinState,

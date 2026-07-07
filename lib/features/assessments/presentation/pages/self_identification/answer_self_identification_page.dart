@@ -7,6 +7,7 @@ import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_textfield_widget.dart';
 
@@ -37,25 +38,30 @@ class AnswerSelfIdentificationPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
 
-        final selfIdentificationData = Map<String, dynamic>.from(
-            await assessmentViewModel.getSelfIdentification());
+        final current = await assessmentViewModel.getSelfIdentification();
+        final categories =
+            Map<String, Map<String, SelfIdentificationAnswer>>.from(
+          current.categories.map(
+            (category, questions) => MapEntry(
+              category,
+              Map<String, SelfIdentificationAnswer>.from(questions),
+            ),
+          ),
+        );
+        final answer = SelfIdentificationAnswer(
+          answer: answerController.text.trim(),
+          dateAdded: DateTime.now(),
+        );
 
-        if (selfIdentificationData.containsKey(category)) {
-          selfIdentificationData[category][question] = {
-            'answer': answerController.text.trim(),
-            'dateAdded': DateTime.now()
-          };
+        if (categories.containsKey(category)) {
+          categories[category]![question] = answer;
         } else {
-          selfIdentificationData[category] = {
-            question: {
-              'answer': answerController.text.trim(),
-              'dateAdded': DateTime.now()
-            }
-          };
+          categories[category] = {question: answer};
         }
 
         await assessmentViewModel.setSelfIdentification(
-            selfIdentificationData);
+          SelfIdentificationData(categories: categories),
+        );
 
         isLoading.value = false;
         showToast('Successfully added self identification entry.');

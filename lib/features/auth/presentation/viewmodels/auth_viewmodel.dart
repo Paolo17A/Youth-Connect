@@ -1,5 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:ywda/core/data/firestore_schema.dart';
 import 'package:ywda/core/di/injection.dart';
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/account/domain/usecases/user_profile_usecase.dart';
 import 'package:ywda/features/admin_organizations/domain/usecases/admin_organization_usecase.dart';
 import 'package:ywda/features/auth/domain/usecases/auth_usecase.dart';
@@ -41,22 +43,18 @@ class AuthViewModel {
 
       final uid = _authUseCase.currentUserId!;
       final profile = await _profileUseCase.getProfile();
-      final userData = profile ?? {};
 
-      if (!userData.containsKey('userType')) {
-        await _profileUseCase.ensureUserType('CLIENT');
-      } else if (userData['userType'] == 'ADMIN') {
+      if (profile?.userType == null) {
+        await _profileUseCase.ensureUserType(UserTypes.client);
+      } else if (profile?.userType == UserTypes.admin) {
         await _authUseCase.signOut();
         return const LoginResult.adminRejected();
       }
 
       if (!_authUseCase.isEmailVerified) {
-        if (userData.containsKey('dateEmailVerificationSent')) {
-          final sentAt = userData['dateEmailVerificationSent'];
-          final sentDate = sentAt is DateTime
-              ? sentAt
-              : (sentAt as dynamic).toDate() as DateTime;
-          if (DateTime.now().difference(sentDate).inMinutes < 50) {
+        final sentAt = profile?.dateEmailVerificationSent;
+        if (sentAt != null) {
+          if (DateTime.now().difference(sentAt).inMinutes < 50) {
             await _authUseCase.signOut();
             return const LoginResult.emailVerificationPending(
               message:
@@ -82,10 +80,8 @@ class AuthViewModel {
 
       return LoginResult.success(
         uid: uid,
-        email: _authUseCase.currentUser?.email ??
-            userData['email'] as String? ??
-            '',
-        accountInitialized: userData['accountInitialized'] == true,
+        email: _authUseCase.currentUser?.email ?? profile?.email ?? '',
+        accountInitialized: profile?.accountInitialized == true,
       );
     } catch (e) {
       return LoginResult.failure(e.toString());
@@ -109,7 +105,7 @@ class AuthViewModel {
     required String email,
     required String password,
     required String username,
-    required Map<String, dynamic> profileData,
+    required UserProfile profileData,
     required String orgId,
   }) async {
     await _authUseCase.createUserWithEmailAndPassword(
@@ -117,15 +113,16 @@ class AuthViewModel {
       password: password,
     );
 
-    await _profileUseCase.createProfile({
-      ...profileData,
-      'accountInitialized': true,
-      'userType': 'CLIENT',
-      'username': username,
-      'email': email,
-      'dateEmailVerificationSent': DateTime.now(),
-      'profileImageURL': '',
-    });
+    await _profileUseCase.createProfile(
+      profileData.copyWith(
+        accountInitialized: true,
+        userType: UserTypes.client,
+        username: username,
+        email: email,
+        dateEmailVerificationSent: DateTime.now(),
+        profileImageURL: '',
+      ),
+    );
 
     await _authUseCase.sendEmailVerification();
     await _adminOrgUseCase.addMember(orgId: orgId);

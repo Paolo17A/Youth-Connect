@@ -7,6 +7,7 @@ import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
@@ -18,13 +19,13 @@ class SelectedSkillPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
-    final developedSkills = useState<Map<dynamic, dynamic>>({});
+    final developedSkills = useState<SkillsProgress>(const SkillsProgress());
     final skillsViewModel = ref.read(skillsViewModelProvider);
 
     Future<void> getUserData() async {
       try {
         developedSkills.value =
-            await skillsViewModel.getProgress() ?? {};
+            await skillsViewModel.getProgress() ?? const SkillsProgress();
         isLoading.value = false;
       } catch (error) {
         showToast('Error getting developed skills: $error');
@@ -125,12 +126,10 @@ class SelectedSkillPage extends HookConsumerWidget {
   }
 
   Widget _subskillActionButton(BuildContext context, SubSkillModel subskill,
-      Map<dynamic, dynamic> developedSkills) {
-    bool hasSubskillEntry =
-        developedSkills.containsKey(selectedSkill.skillName) &&
-            (developedSkills[selectedSkill.skillName]
-                    as Map<dynamic, dynamic>)
-                .containsKey(subskill.subSkillName);
+      SkillsProgress developedSkills) {
+    final skillProgress = developedSkills.skills[selectedSkill.skillName];
+    final subskillProgress = skillProgress?[subskill.subSkillName];
+    final hasSubskillEntry = subskillProgress != null;
 
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.2,
@@ -146,10 +145,8 @@ class SelectedSkillPage extends HookConsumerWidget {
                 context.push(AppRoutes.subskillResult, extra: {
                   'skill': selectedSkill,
                   'subskill': subskill,
-                  'submitted': developedSkills[selectedSkill.skillName]
-                      [subskill.subSkillName],
-                  'remarks': developedSkills[selectedSkill.skillName]
-                      [subskill.subSkillName]['remarks'],
+                  'submitted': subskillProgress,
+                  'remarks': subskillProgress.remarks ?? '',
                 });
               }
             } else if (subskill.requiredTaskType == TaskType.QUIZ) {

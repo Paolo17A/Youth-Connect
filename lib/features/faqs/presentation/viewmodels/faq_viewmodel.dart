@@ -1,5 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/di/injection.dart';
+import 'package:ywda/features/faqs/domain/entities/faq.dart';
 import 'package:ywda/features/faqs/domain/usecases/faq_usecase.dart';
 
 class FaqViewModel {
@@ -7,7 +8,7 @@ class FaqViewModel {
 
   final FaqUseCase _faqUseCase;
 
-  Future<List<Map<String, dynamic>>> getAllFaqs() => _faqUseCase.getAllFaqs();
+  Future<List<Faq>> getAllFaqs() => _faqUseCase.getAllFaqs();
 }
 
 final faqViewModelProvider = Provider<FaqViewModel>(

@@ -7,6 +7,7 @@ import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/features/admin_organizations/presentation/viewmodels/admin_organization_viewmodel.dart';
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/bordered_text_container_widgert.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
@@ -133,20 +134,20 @@ class RegisterSecondPagePage extends HookConsumerWidget {
           password: password,
           username: username,
           orgId: selectedOrgID.value!,
-          profileData: {
-            'firstName': firstName,
-            'middleName': middleName,
-            'lastName': lastName,
-            'gender': gender,
-            'civilStatus': civilStatus,
-            'birthday': birthday,
-            'city': city,
-            'categoryGeneral': selectedCategory.value,
-            'categorySpecific': chosenStatus,
-            'organization': selectedOrgID.value,
-            'orgPosition': positionController.text,
-            'school': schoolController.text,
-          },
+          profileData: UserProfile(
+            firstName: firstName,
+            middleName: middleName,
+            lastName: lastName,
+            gender: gender,
+            civilStatus: civilStatus,
+            birthday: birthday,
+            city: city,
+            categoryGeneral: selectedCategory.value,
+            categorySpecific: chosenStatus,
+            organization: selectedOrgID.value,
+            orgPosition: positionController.text,
+            school: schoolController.text,
+          ),
         );
 
         if (context.mounted) {

@@ -1,21 +1,17 @@
-class Organization {
-  const Organization({
-    required this.id,
-    required this.name,
-    required this.nature,
-    required this.contactDetails,
-    required this.intro,
-    required this.socMed,
-    this.logoURL = '',
-    this.coverURL = '',
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String id;
-  final String name;
-  final String nature;
-  final String contactDetails;
-  final String intro;
-  final String socMed;
-  final String logoURL;
-  final String coverURL;
+part 'organization.freezed.dart';
+
+@freezed
+class Organization with _$Organization {
+  const factory Organization({
+    required String id,
+    required String name,
+    required String nature,
+    required String contactDetails,
+    required String intro,
+    required String socMed,
+    @Default('') String logoURL,
+    @Default('') String coverURL,
+  }) = _Organization;
 }

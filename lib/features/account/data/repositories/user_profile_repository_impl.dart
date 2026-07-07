@@ -1,7 +1,9 @@
 import 'package:ywda/core/data/firestore_schema.dart';
 import 'package:ywda/core/data/cloud_storage_service.dart';
 import 'package:ywda/core/session/current_session.dart';
+import 'package:ywda/features/account/data/models/user_profile_model.dart';
 import 'package:ywda/features/account/data/services/user_service.dart';
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/account/domain/repositories/user_profile_repository.dart';
 
 class UserProfileRepositoryImpl implements UserProfileRepository {
@@ -18,19 +20,26 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   String get _uid => _session.requireUserId();
 
   @override
-  Future<Map<String, dynamic>?> getProfile() async {
+  Future<UserProfile?> getProfile() async {
     final profile = await _userService.getProfile(_uid);
-    return profile.isEmpty ? null : profile;
+    if (profile.isEmpty) return null;
+    return UserProfileModel.fromJson(profile).toEntity();
   }
 
   @override
-  Future<void> createProfile(Map<String, dynamic> data) async {
-    await _userService.createProfile(_uid, data);
+  Future<void> createProfile(UserProfile profile) async {
+    await _userService.createProfile(
+      _uid,
+      UserProfileModel.fromEntity(profile).toJson(),
+    );
   }
 
   @override
-  Future<void> updateProfile(Map<String, dynamic> data) async {
-    await _userService.updateProfile(_uid, data);
+  Future<void> updateProfile(UserProfile profile) async {
+    await _userService.updateProfile(
+      _uid,
+      UserProfileModel.fromEntity(profile).toJson(),
+    );
   }
 
   @override
@@ -64,6 +73,10 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   Future<void> deleteProfileImage() => _storageService.deleteProfileImage(_uid);
 
   @override
-  Future<List<Map<String, dynamic>>> getClientUsersWithSkills() =>
-      _userService.getClientUsersWithSkills();
+  Future<List<UserProfile>> getClientUsersWithSkills() async {
+    final users = await _userService.getClientUsersWithSkills();
+    return users
+        .map((user) => UserProfileModel.fromJson(user).toEntity())
+        .toList();
+  }
 }

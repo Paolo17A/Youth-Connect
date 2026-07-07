@@ -1,15 +1,19 @@
+import 'package:ywda/features/assessments/domain/entities/emotion_tracker.dart';
+import 'package:ywda/features/assessments/domain/entities/gender_development.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
+
 abstract class UserAssessmentRepository {
-  Future<Map<String, dynamic>?> getAssessmentDoc(String docName);
-  Future<void> saveAssessmentDoc(String docName, Map<String, dynamic> data);
-  Future<Map<String, dynamic>> getGenderDevelopment();
-  Future<void> setGenderDevelopment(Map<String, dynamic> data);
-  Future<Map<String, dynamic>> getEmotionTracker();
-  Future<void> setEmotionTracker(Map<String, dynamic> data);
-  Future<Map<String, dynamic>> getPsychometric();
-  Future<void> setPsychometric(Map<String, dynamic> data);
-  Future<void> updatePsychometricFields(Map<String, dynamic> fields);
-  Future<Map<String, dynamic>> getSelfIdentification();
-  Future<void> setSelfIdentification(Map<String, dynamic> data);
+  Future<GenderDevelopment> getGenderDevelopment();
+  Future<void> setGenderDevelopment(GenderDevelopment data);
+  Future<EmotionTracker> getEmotionTracker();
+  Future<void> setEmotionTracker(EmotionTracker data);
+  Future<PsychometricAssessment> getPsychometric();
+  Future<void> setPsychometric(PsychometricAssessment data);
+  Future<void> updatePsychometricFields(PsychometricAssessmentPatch patch);
+  Future<SelfIdentificationData> getSelfIdentification();
+  Future<void> setSelfIdentification(SelfIdentificationData data);
   Future<String> uploadPersonalShieldImage({
     required String parameter,
     required String filePath,

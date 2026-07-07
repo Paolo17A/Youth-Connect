@@ -1,3 +1,4 @@
+import 'package:ywda/features/faqs/domain/entities/faq.dart';
 import 'package:ywda/features/faqs/domain/repositories/faq_repository.dart';
 
 class FaqUseCase {
@@ -5,5 +6,5 @@ class FaqUseCase {
 
   final FaqRepository _repository;
 
-  Future<List<Map<String, dynamic>>> getAllFaqs() => _repository.getAllFaqs();
+  Future<List<Faq>> getAllFaqs() => _repository.getAllFaqs();
 }

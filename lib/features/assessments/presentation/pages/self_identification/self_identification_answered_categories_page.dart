@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 
 class SelfIdentificationAnsweredCategoriesPage extends HookConsumerWidget {
-  final Map<dynamic, dynamic> userAnswers;
+  final Map<String, Map<String, SelfIdentificationAnswer>> userAnswers;
   const SelfIdentificationAnsweredCategoriesPage(
       {super.key, required this.userAnswers});
 

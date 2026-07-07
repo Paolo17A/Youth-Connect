@@ -5,7 +5,7 @@ part 'organization_model.freezed.dart';
 part 'organization_model.g.dart';
 
 @freezed
-class OrganizationModel with _$OrganizationModel implements Organization {
+class OrganizationModel with _$OrganizationModel {
   const OrganizationModel._();
 
   const factory OrganizationModel({
@@ -32,5 +32,16 @@ class OrganizationModel with _$OrganizationModel implements Organization {
         socMed: entity.socMed,
         logoURL: entity.logoURL,
         coverURL: entity.coverURL,
+      );
+
+  Organization toEntity() => Organization(
+        id: id,
+        name: name,
+        nature: nature,
+        contactDetails: contactDetails,
+        intro: intro,
+        socMed: socMed,
+        logoURL: logoURL,
+        coverURL: coverURL,
       );
 }

@@ -10,7 +10,9 @@ class OrganizationRepositoryImpl implements OrganizationRepository {
 
   @override
   Future<List<Organization>> getAllOrganizations() async {
-    _cache ??= (await _localService.loadOrganizations());
+    _cache ??= (await _localService.loadOrganizations())
+        .map((model) => model.toEntity())
+        .toList();
     return List.unmodifiable(_cache!);
   }
 

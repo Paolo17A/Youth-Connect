@@ -1,3 +1,4 @@
+import 'package:ywda/features/projects/domain/entities/project.dart';
 import 'package:ywda/features/projects/domain/repositories/project_repository.dart';
 
 class ProjectUseCase {
@@ -5,10 +6,9 @@ class ProjectUseCase {
 
   final ProjectRepository _repository;
 
-  Future<List<Map<String, dynamic>>> getAllProjects() =>
-      _repository.getAllProjects();
+  Future<List<Project>> getAllProjects() => _repository.getAllProjects();
 
-  Future<Map<String, dynamic>?> getProjectById(String id) =>
+  Future<Project?> getProjectById(String id) =>
       _repository.getProjectById(id);
 
   Future<void> joinProject(String projectId) =>

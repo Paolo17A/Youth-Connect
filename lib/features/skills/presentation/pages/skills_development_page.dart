@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
+import 'package:ywda/features/skills/presentation/skills_progress_helpers.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
 import 'package:ywda/core/utils/badge_couter_util.dart';
@@ -15,15 +17,16 @@ class SkillsDevelopmentPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
-    final developedSkills = useState<Map<dynamic, dynamic>>({});
+    final developedSkills = useState<SkillsProgress>(const SkillsProgress());
     final badgeCount = useState(0);
     final skillsViewModel = ref.read(skillsViewModelProvider);
 
     Future<void> getUserData() async {
       try {
         final skills = await skillsViewModel.getProgress();
-        developedSkills.value = Map<dynamic, dynamic>.from(skills ?? {});
-        badgeCount.value = countAllBadges(developedSkills.value);
+        developedSkills.value = skills ?? const SkillsProgress();
+        badgeCount.value =
+            countAllBadges(skillsProgressToBadgeMap(developedSkills.value));
         isLoading.value = false;
       } catch (error) {
         showToast('Error getting developed skills: $error');

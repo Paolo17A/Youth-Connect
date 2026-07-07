@@ -1,3 +1,4 @@
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/account/domain/repositories/user_profile_repository.dart';
 
 class UserProfileUseCase {
@@ -5,13 +6,13 @@ class UserProfileUseCase {
 
   final UserProfileRepository _repository;
 
-  Future<Map<String, dynamic>?> getProfile() => _repository.getProfile();
+  Future<UserProfile?> getProfile() => _repository.getProfile();
 
-  Future<void> createProfile(Map<String, dynamic> data) =>
-      _repository.createProfile(data);
+  Future<void> createProfile(UserProfile profile) =>
+      _repository.createProfile(profile);
 
-  Future<void> updateProfile(Map<String, dynamic> data) =>
-      _repository.updateProfile(data);
+  Future<void> updateProfile(UserProfile profile) =>
+      _repository.updateProfile(profile);
 
   Future<void> initializeSubcollections() =>
       _repository.initializeSubcollections();
@@ -32,6 +33,6 @@ class UserProfileUseCase {
 
   Future<void> deleteProfileImage() => _repository.deleteProfileImage();
 
-  Future<List<Map<String, dynamic>>> getClientUsersWithSkills() =>
+  Future<List<UserProfile>> getClientUsersWithSkills() =>
       _repository.getClientUsersWithSkills();
 }

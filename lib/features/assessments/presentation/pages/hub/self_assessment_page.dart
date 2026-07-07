@@ -25,10 +25,8 @@ class SelfAssessmentPage extends HookConsumerWidget {
     Future<void> getBadges() async {
       try {
         final psych = await assessmentViewModel.getPsychometric();
-        hasPersonalShieldBadge.value =
-            psych['hasPersonalShieldBadge'] as bool? ?? false;
-        hasTwentyStatementsBadge.value =
-            psych['hasTwentyStatementsBadge'] as bool? ?? false;
+        hasPersonalShieldBadge.value = psych.hasPersonalShieldBadge;
+        hasTwentyStatementsBadge.value = psych.hasTwentyStatementsBadge;
         isLoading.value = false;
       } catch (error) {
         showToast('Error getting badges: $error');

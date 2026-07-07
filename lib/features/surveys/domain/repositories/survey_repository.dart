@@ -1,5 +1,7 @@
+import 'package:ywda/features/surveys/domain/entities/survey.dart';
+
 abstract class SurveyRepository {
-  Future<List<Map<String, dynamic>>> getAllSurveys();
-  Future<Map<String, dynamic>?> getSurveyById(String id);
-  Future<void> saveAnswers(String surveyId, Map<String, dynamic> answers);
+  Future<List<Survey>> getAllSurveys();
+  Future<Survey?> getSurveyById(String id);
+  Future<void> saveAnswers(SurveyAnswers answers);
 }

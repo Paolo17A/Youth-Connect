@@ -1,5 +1,7 @@
 import 'package:ywda/core/session/current_session.dart';
 import 'package:ywda/features/account/data/services/user_service.dart';
+import 'package:ywda/features/skills/data/models/skills_progress_model.dart';
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
 import 'package:ywda/features/skills/domain/repositories/user_skills_repository.dart';
 
 class UserSkillsRepositoryImpl implements UserSkillsRepository {
@@ -11,14 +13,19 @@ class UserSkillsRepositoryImpl implements UserSkillsRepository {
   String get _uid => _session.requireUserId();
 
   @override
-  Future<Map<String, dynamic>?> getProgress() async {
+  Future<SkillsProgress?> getProgress() async {
     final progress = await _userService.getSkillsProgress(_uid);
-    return progress.isEmpty ? null : progress;
+    if (progress.isEmpty) return null;
+    return SkillsProgressModel.fromFirestoreJson(progress).toEntity();
   }
 
   @override
-  Future<void> saveProgress(Map<String, dynamic> data) =>
-      _userService.setSkillsProgress(_uid, data);
+  Future<void> saveProgress(SkillsProgress data) async {
+    await _userService.setSkillsProgress(
+      _uid,
+      SkillsProgressModel.fromEntity(data).toFirestoreJson(),
+    );
+  }
 
   @override
   Future<void> initializeEmpty() =>

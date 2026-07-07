@@ -7,6 +7,7 @@ import 'package:ywda/core/utils/badge_couter_util.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 
 class SkillLeaderboardPage extends HookConsumerWidget {
@@ -17,7 +18,7 @@ class SkillLeaderboardPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
     final isInitialized = useRef(false);
-    final eligibleUsers = useState<List<Map<String, dynamic>>>([]);
+    final eligibleUsers = useState<List<UserProfile>>([]);
     final skillsViewModel = ref.read(skillsViewModelProvider);
 
     useEffect(() {
@@ -27,14 +28,13 @@ class SkillLeaderboardPage extends HookConsumerWidget {
         }
         try {
           final users = await skillsViewModel.getClientUsersWithSkills();
-          eligibleUsers.value = users.where((userData) {
-            return userData.containsKey('skillsDeveloped') &&
-                (userData['skillsDeveloped'] as Map<dynamic, dynamic>)
-                    .isNotEmpty &&
-                (userData['skillsDeveloped'] as Map<dynamic, dynamic>)
-                    .containsKey(selectedSkill.skillName) &&
+          eligibleUsers.value = users.where((user) {
+            final skills = user.skillsDeveloped;
+            return skills != null &&
+                skills.isNotEmpty &&
+                skills.containsKey(selectedSkill.skillName) &&
                 countSkillBadges(
-                        userData['skillsDeveloped'][selectedSkill.skillName]) !=
+                        skills[selectedSkill.skillName] as Map<dynamic, dynamic>) !=
                     0;
           }).toList();
           isLoading.value = false;
@@ -126,6 +126,9 @@ class SkillLeaderboardPage extends HookConsumerWidget {
                                         itemBuilder: (context, index) {
                                           final userData =
                                               eligibleUsers.value[index];
+                                          final fullName =
+                                              '${userData.firstName ?? ''} ${userData.lastName ?? ''}'
+                                                  .trim();
                                           return Container(
                                             width: MediaQuery.of(context)
                                                     .size
@@ -172,8 +175,7 @@ class SkillLeaderboardPage extends HookConsumerWidget {
                                                                 Icons.person),
                                                           ),
                                                           Text(
-                                                            userData[
-                                                                'fullName'],
+                                                            fullName,
                                                             style: AppTextStyles.notoSans(
                                                                 textStyle: const TextStyle(
                                                                     color: Colors
@@ -189,10 +191,12 @@ class SkillLeaderboardPage extends HookConsumerWidget {
                                                           .width *
                                                       0.25,
                                                   child: Text(
-                                                      countSkillBadges(userData[
-                                                                  'skillsDeveloped']
-                                                              [selectedSkill
-                                                                  .skillName])
+                                                      countSkillBadges(userData
+                                                                  .skillsDeveloped![
+                                                              selectedSkill
+                                                                  .skillName] as Map<
+                                                              dynamic,
+                                                              dynamic>)
                                                           .toString(),
                                                       textAlign:
                                                           TextAlign.center,

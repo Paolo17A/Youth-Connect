@@ -1,5 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/di/injection.dart';
+import 'package:ywda/features/surveys/domain/entities/survey.dart';
 import 'package:ywda/features/surveys/domain/usecases/survey_usecase.dart';
 
 class SurveyViewModel {
@@ -7,11 +8,13 @@ class SurveyViewModel {
 
   final SurveyUseCase _surveyUseCase;
 
-  Future<List<Map<String, dynamic>>> getAllSurveys() =>
-      _surveyUseCase.getAllSurveys();
+  Future<List<Survey>> getAllSurveys() => _surveyUseCase.getAllSurveys();
 
-  Future<void> saveAnswers(String surveyId, Map<String, dynamic> answers) =>
-      _surveyUseCase.saveAnswers(surveyId, answers);
+  Future<void> saveAnswers({
+    required String surveyId,
+    required Map<String, String> answers,
+  }) =>
+      _surveyUseCase.saveAnswers(surveyId: surveyId, answers: answers);
 }
 
 final surveyViewModelProvider = Provider<SurveyViewModel>(

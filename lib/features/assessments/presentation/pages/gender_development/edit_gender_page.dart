@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/assessments/domain/entities/gender_development.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -190,16 +191,16 @@ class EditGenderPage extends HookConsumerWidget {
       try {
         final genderDevelopment =
             await assessmentViewModel.getGenderDevelopment();
-        genderIdentityF.value = genderDevelopment['genderIdentity']['F'];
-        genderIdentityM.value = genderDevelopment['genderIdentity']['M'];
-        genderExpressionF.value = genderDevelopment['genderExpression']['F'];
-        genderExpressionM.value = genderDevelopment['genderExpression']['M'];
-        biologicalSexF.value = genderDevelopment['biologicalSex']['F'];
-        biologicalSexM.value = genderDevelopment['biologicalSex']['M'];
-        sexAttractF.value = genderDevelopment['sexAttract']['F'];
-        sexAttractM.value = genderDevelopment['sexAttract']['M'];
-        romanceAttractF.value = genderDevelopment['romanceAttract']['F'];
-        romanceAttractM.value = genderDevelopment['romanceAttract']['M'];
+        genderIdentityF.value = genderDevelopment.genderIdentity.female;
+        genderIdentityM.value = genderDevelopment.genderIdentity.male;
+        genderExpressionF.value = genderDevelopment.genderExpression.female;
+        genderExpressionM.value = genderDevelopment.genderExpression.male;
+        biologicalSexF.value = genderDevelopment.biologicalSex.female;
+        biologicalSexM.value = genderDevelopment.biologicalSex.male;
+        sexAttractF.value = genderDevelopment.sexAttract.female;
+        sexAttractM.value = genderDevelopment.sexAttract.male;
+        romanceAttractF.value = genderDevelopment.romanceAttract.female;
+        romanceAttractM.value = genderDevelopment.romanceAttract.male;
         isLoading.value = false;
         isInitialized.value = true;
       } catch (error) {
@@ -211,25 +212,28 @@ class EditGenderPage extends HookConsumerWidget {
     Future<void> saveGenderDevelopment() async {
       try {
         isLoading.value = true;
-        await assessmentViewModel.setGenderDevelopment({
-          'genderIdentity': {
-            'M': genderIdentityM.value,
-            'F': genderIdentityF.value
-          },
-          'genderExpression': {
-            'M': genderExpressionM.value,
-            'F': genderExpressionF.value
-          },
-          'biologicalSex': {
-            'M': biologicalSexM.value,
-            'F': biologicalSexF.value
-          },
-          'sexAttract': {'M': sexAttractM.value, 'F': sexAttractF.value},
-          'romanceAttract': {
-            'M': romanceAttractM.value,
-            'F': romanceAttractF.value
-          },
-        });
+        await assessmentViewModel.setGenderDevelopment(GenderDevelopment(
+          genderIdentity: GenderAxisValues(
+            male: genderIdentityM.value,
+            female: genderIdentityF.value,
+          ),
+          genderExpression: GenderAxisValues(
+            male: genderExpressionM.value,
+            female: genderExpressionF.value,
+          ),
+          biologicalSex: GenderAxisValues(
+            male: biologicalSexM.value,
+            female: biologicalSexF.value,
+          ),
+          sexAttract: GenderAxisValues(
+            male: sexAttractM.value,
+            female: sexAttractF.value,
+          ),
+          romanceAttract: GenderAxisValues(
+            male: romanceAttractM.value,
+            female: romanceAttractF.value,
+          ),
+        ));
 
         showToast('Successfully updated gender development');
         context.pop();

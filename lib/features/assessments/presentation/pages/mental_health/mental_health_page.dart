@@ -20,11 +20,6 @@ class MentalHealthPage extends HookConsumerWidget {
     final hasEmotionEntryToday = useState(false);
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
-    DateTime toDateTime(dynamic value) {
-      if (value is DateTime) return value;
-      return (value as dynamic).toDate() as DateTime;
-    }
-
     bool isDateEqual(DateTime selectedDate, DateTime workoutDate) {
       return selectedDate.year == workoutDate.year &&
           selectedDate.month == workoutDate.month &&
@@ -35,9 +30,8 @@ class MentalHealthPage extends HookConsumerWidget {
       try {
         final emotionTracker = await assessmentViewModel.getEmotionTracker();
         var hasEntryToday = false;
-        for (var emotion in emotionTracker.entries) {
-          final emotionMap = emotion.value as Map<String, dynamic>;
-          final emotionDate = toDateTime(emotionMap['dateTime']);
+        for (final entry in emotionTracker.entries.values) {
+          final emotionDate = entry.dateTime;
           if (isDateEqual(DateTime.now(), emotionDate)) {
             hasEntryToday = true;
             break;

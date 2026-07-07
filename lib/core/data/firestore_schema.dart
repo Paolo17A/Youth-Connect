@@ -42,6 +42,9 @@ abstract final class UserFields {
   static const city = 'city';
   static const school = 'school';
   static const organization = 'organization';
+  static const categoryGeneral = 'categoryGeneral';
+  static const categorySpecific = 'categorySpecific';
+  static const orgPosition = 'orgPosition';
   static const profileImageURL = 'profileImageURL';
   static const dateEmailVerificationSent = 'dateEmailVerificationSent';
 

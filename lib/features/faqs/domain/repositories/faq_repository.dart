@@ -1,3 +1,5 @@
+import 'package:ywda/features/faqs/domain/entities/faq.dart';
+
 abstract class FaqRepository {
-  Future<List<Map<String, dynamic>>> getAllFaqs();
+  Future<List<Faq>> getAllFaqs();
 }

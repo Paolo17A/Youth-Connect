@@ -1,6 +1,8 @@
 import 'package:ywda/core/data/firestore_schema.dart';
 import 'package:ywda/core/session/current_session.dart';
+import 'package:ywda/features/projects/data/models/project_model.dart';
 import 'package:ywda/features/projects/data/services/project_service.dart';
+import 'package:ywda/features/projects/domain/entities/project.dart';
 import 'package:ywda/features/projects/domain/repositories/project_repository.dart';
 
 class ProjectRepositoryImpl implements ProjectRepository {
@@ -12,12 +14,17 @@ class ProjectRepositoryImpl implements ProjectRepository {
   String get _uid => _session.requireUserId();
 
   @override
-  Future<List<Map<String, dynamic>>> getAllProjects() =>
-      _projectService.getAllProjects();
+  Future<List<Project>> getAllProjects() async {
+    final projects = await _projectService.getAllProjects();
+    return projects.map((p) => ProjectModel.fromJson(p).toEntity()).toList();
+  }
 
   @override
-  Future<Map<String, dynamic>?> getProjectById(String id) =>
-      _projectService.getProjectById(id);
+  Future<Project?> getProjectById(String id) async {
+    final project = await _projectService.getProjectById(id);
+    if (project == null) return null;
+    return ProjectModel.fromJson(project).toEntity();
+  }
 
   @override
   Future<void> joinProject(String projectId) async {

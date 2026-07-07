@@ -1,7 +1,9 @@
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
+
 abstract class UserProfileRepository {
-  Future<Map<String, dynamic>?> getProfile();
-  Future<void> createProfile(Map<String, dynamic> data);
-  Future<void> updateProfile(Map<String, dynamic> data);
+  Future<UserProfile?> getProfile();
+  Future<void> createProfile(UserProfile profile);
+  Future<void> updateProfile(UserProfile profile);
   Future<void> initializeSubcollections();
   Future<bool> usernameExists(String username);
   Future<bool> emailExists(String email);
@@ -9,5 +11,5 @@ abstract class UserProfileRepository {
   Future<void> updateDateEmailVerificationSent();
   Future<String> uploadProfileImage({required String filePath});
   Future<void> deleteProfileImage();
-  Future<List<Map<String, dynamic>>> getClientUsersWithSkills();
+  Future<List<UserProfile>> getClientUsersWithSkills();
 }

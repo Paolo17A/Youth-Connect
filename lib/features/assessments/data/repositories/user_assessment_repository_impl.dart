@@ -1,7 +1,16 @@
-import 'package:ywda/core/data/firestore_schema.dart';
 import 'package:ywda/core/data/cloud_storage_service.dart';
 import 'package:ywda/core/session/current_session.dart';
 import 'package:ywda/features/account/data/services/user_service.dart';
+import 'package:ywda/features/assessments/data/models/emotion_tracker_model.dart';
+import 'package:ywda/features/assessments/data/models/gender_development_model.dart';
+import 'package:ywda/features/assessments/data/models/psychometric_assessment_model.dart';
+import 'package:ywda/features/assessments/data/models/self_identification_data_model.dart';
+import 'package:ywda/features/assessments/domain/entities/emotion_tracker.dart';
+import 'package:ywda/features/assessments/domain/entities/gender_development.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/data/models/psychometric_assessment_patch_model.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 import 'package:ywda/features/assessments/domain/repositories/user_assessment_repository.dart';
 
 class UserAssessmentRepositoryImpl implements UserAssessmentRepository {
@@ -18,73 +27,68 @@ class UserAssessmentRepositoryImpl implements UserAssessmentRepository {
   String get _uid => _session.requireUserId();
 
   @override
-  Future<Map<String, dynamic>?> getAssessmentDoc(String docName) async {
-    switch (docName) {
-      case UserAssessmentDocs.genderDevelopment:
-        return getGenderDevelopment();
-      case UserAssessmentDocs.emotionTracker:
-        return getEmotionTracker();
-      case UserAssessmentDocs.psychometric:
-        return getPsychometric();
-      case UserAssessmentDocs.selfIdentification:
-        return getSelfIdentification();
-      default:
-        return null;
-    }
+  Future<GenderDevelopment> getGenderDevelopment() async {
+    final data = await _userService.getGenderDevelopment(_uid);
+    return GenderDevelopmentModel.fromJson(data).toEntity();
   }
 
   @override
-  Future<void> saveAssessmentDoc(
-    String docName,
-    Map<String, dynamic> data,
-  ) async {
-    switch (docName) {
-      case UserAssessmentDocs.genderDevelopment:
-        await setGenderDevelopment(data);
-      case UserAssessmentDocs.emotionTracker:
-        await setEmotionTracker(data);
-      case UserAssessmentDocs.psychometric:
-        await setPsychometric(data);
-      case UserAssessmentDocs.selfIdentification:
-        await setSelfIdentification(data);
-    }
+  Future<void> setGenderDevelopment(GenderDevelopment data) async {
+    await _userService.setGenderDevelopment(
+      _uid,
+      GenderDevelopmentModel.fromEntity(data).toJson(),
+    );
   }
 
   @override
-  Future<Map<String, dynamic>> getGenderDevelopment() =>
-      _userService.getGenderDevelopment(_uid);
+  Future<EmotionTracker> getEmotionTracker() async {
+    final data = await _userService.getEmotionTracker(_uid);
+    return EmotionTrackerModel.fromFirestoreJson(data).toEntity();
+  }
 
   @override
-  Future<void> setGenderDevelopment(Map<String, dynamic> data) =>
-      _userService.setGenderDevelopment(_uid, data);
+  Future<void> setEmotionTracker(EmotionTracker data) async {
+    await _userService.setEmotionTracker(
+      _uid,
+      EmotionTrackerModel.fromEntity(data).toFirestoreJson(),
+    );
+  }
 
   @override
-  Future<Map<String, dynamic>> getEmotionTracker() =>
-      _userService.getEmotionTracker(_uid);
+  Future<PsychometricAssessment> getPsychometric() async {
+    final data = await _userService.getPsychometric(_uid);
+    return PsychometricAssessmentModel.fromJson(data).toEntity();
+  }
 
   @override
-  Future<void> setEmotionTracker(Map<String, dynamic> data) =>
-      _userService.setEmotionTracker(_uid, data);
+  Future<void> setPsychometric(PsychometricAssessment data) async {
+    await _userService.setPsychometric(
+      _uid,
+      PsychometricAssessmentModel.fromEntity(data).toJson(),
+    );
+  }
 
   @override
-  Future<Map<String, dynamic>> getPsychometric() =>
-      _userService.getPsychometric(_uid);
+  Future<void> updatePsychometricFields(PsychometricAssessmentPatch patch) async {
+    final currentJson = await _userService.getPsychometric(_uid);
+    final patchJson =
+        PsychometricAssessmentPatchModel.fromEntity(patch).toPatchJson();
+    await _userService.setPsychometric(_uid, {...currentJson, ...patchJson});
+  }
 
   @override
-  Future<void> setPsychometric(Map<String, dynamic> data) =>
-      _userService.setPsychometric(_uid, data);
+  Future<SelfIdentificationData> getSelfIdentification() async {
+    final data = await _userService.getSelfIdentification(_uid);
+    return SelfIdentificationDataModel.fromFirestoreJson(data).toEntity();
+  }
 
   @override
-  Future<void> updatePsychometricFields(Map<String, dynamic> fields) =>
-      _userService.updatePsychometricFields(_uid, fields);
-
-  @override
-  Future<Map<String, dynamic>> getSelfIdentification() =>
-      _userService.getSelfIdentification(_uid);
-
-  @override
-  Future<void> setSelfIdentification(Map<String, dynamic> data) =>
-      _userService.setSelfIdentification(_uid, data);
+  Future<void> setSelfIdentification(SelfIdentificationData data) async {
+    await _userService.setSelfIdentification(
+      _uid,
+      SelfIdentificationDataModel.fromEntity(data).toFirestoreJson(),
+    );
+  }
 
   @override
   Future<String> uploadPersonalShieldImage({

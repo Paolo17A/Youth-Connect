@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
+import 'package:ywda/features/skills/presentation/skills_progress_helpers.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_textfield_widget.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
@@ -41,30 +43,22 @@ class SelectedSubskillPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
 
-        final skillsDeveloped = Map<String, dynamic>.from(
-            await skillsViewModel.getProgress() ?? {});
-        if (skillsDeveloped.containsKey(selectedSkill.skillName)) {
-          skillsDeveloped[selectedSkill.skillName]
-              [selectedSubskill.subSkillName] = {
-            'status': 'PENDING',
-            'grade': 0,
-            'videoTitle': titleController.text.trim(),
-            'videoURL': urlController.text.trim(),
-            'remarks': ''
-          };
-        } else {
-          skillsDeveloped[selectedSkill.skillName] = {
-            selectedSubskill.subSkillName: {
-              'status': 'PENDING',
-              'grade': 0,
-              'videoTitle': titleController.text.trim(),
-              'videoURL': urlController.text.trim(),
-              'remarks': ''
-            }
-          };
-        }
+        final currentProgress =
+            await skillsViewModel.getProgress() ?? const SkillsProgress();
+        final updatedProgress = mergeSubskillProgress(
+          current: currentProgress,
+          skillName: selectedSkill.skillName,
+          subskillName: selectedSubskill.subSkillName,
+          progress: SubskillProgress(
+            status: 'PENDING',
+            grade: '0',
+            videoTitle: titleController.text.trim(),
+            videoURL: urlController.text.trim(),
+            remarks: '',
+          ),
+        );
 
-        await skillsViewModel.saveProgress(skillsDeveloped);
+        await skillsViewModel.saveProgress(updatedProgress);
 
         showToast('Successfully sent entry!');
         context.go(
@@ -93,31 +87,22 @@ class SelectedSubskillPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
 
-        final skillsDeveloped = Map<String, dynamic>.from(
-            await skillsViewModel.getProgress() ?? {});
+        final currentProgress =
+            await skillsViewModel.getProgress() ?? const SkillsProgress();
+        final updatedProgress = mergeSubskillProgress(
+          current: currentProgress,
+          skillName: selectedSkill.skillName,
+          subskillName: selectedSubskill.subSkillName,
+          progress: SubskillProgress(
+            status: 'PENDING',
+            grade: '0',
+            essayTitle: titleController.text.trim(),
+            essayContent: urlController.text.trim(),
+            remarks: '',
+          ),
+        );
 
-        if (skillsDeveloped.containsKey(selectedSkill.skillName)) {
-          skillsDeveloped[selectedSkill.skillName]
-              [selectedSubskill.subSkillName] = {
-            'status': 'PENDING',
-            'grade': 0.0,
-            'essayTitle': titleController.text.trim(),
-            'essayContent': urlController.text.trim(),
-            'remarks': ''
-          };
-        } else {
-          skillsDeveloped[selectedSkill.skillName] = {
-            selectedSubskill.subSkillName: {
-              'status': 'PENDING',
-              'grade': 0.0,
-              'essayTitle': titleController.text.trim(),
-              'essayContent': urlController.text.trim(),
-              'remarks': ''
-            }
-          };
-        }
-
-        await skillsViewModel.saveProgress(skillsDeveloped);
+        await skillsViewModel.saveProgress(updatedProgress);
 
         showToast('Successfully sent entry!');
         context.go(

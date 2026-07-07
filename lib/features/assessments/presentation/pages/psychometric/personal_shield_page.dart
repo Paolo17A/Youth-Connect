@@ -10,6 +10,8 @@ import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
@@ -20,7 +22,8 @@ class PersonalShieldPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(false);
-    final personalShieldEntries = useState<Map<dynamic, dynamic>>({});
+    final personalShieldEntries =
+        useState<Map<String, PersonalShieldEntry>>({});
     final imageFile = useState<File?>(null);
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
@@ -28,7 +31,7 @@ class PersonalShieldPage extends HookConsumerWidget {
       try {
         final psych = await assessmentViewModel.getPsychometric();
         personalShieldEntries.value =
-            Map<dynamic, dynamic>.from(psych['personalShield'] as Map? ?? {});
+            Map<String, PersonalShieldEntry>.from(psych.personalShield);
         isLoading.value = false;
       } catch (error) {
         showToast('Error getting personal shield: $error');
@@ -53,12 +56,13 @@ class PersonalShieldPage extends HookConsumerWidget {
         );
 
         final updatedEntries =
-            Map<dynamic, dynamic>.from(personalShieldEntries.value);
-        updatedEntries[personalShieldParameter] = {'imageURL': downloadURL};
+            Map<String, PersonalShieldEntry>.from(personalShieldEntries.value);
+        updatedEntries[personalShieldParameter] =
+            PersonalShieldEntry(imageURL: downloadURL);
         personalShieldEntries.value = updatedEntries;
-        await assessmentViewModel.updatePsychometricFields({
-          'personalShield': updatedEntries,
-        });
+        await assessmentViewModel.updatePsychometricFields(
+          PsychometricAssessmentPatch(personalShield: updatedEntries),
+        );
         await getPersonalShield();
       } catch (error) {
         showToast('Error uploading personal shield entry: $error');
@@ -75,7 +79,7 @@ class PersonalShieldPage extends HookConsumerWidget {
                     width: MediaQuery.of(context).size.width * 0.5,
                     height: MediaQuery.of(context).size.height * 0.5,
                     child: Image.network(personalShieldEntries
-                        .value[shieldParameter]['imageURL'])),
+                        .value[shieldParameter]!.imageURL)),
               ));
     }
 

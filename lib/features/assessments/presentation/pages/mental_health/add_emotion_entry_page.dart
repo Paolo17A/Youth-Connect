@@ -8,6 +8,7 @@ import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/assessments/domain/entities/emotion_tracker.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -37,15 +38,19 @@ class AddEmotionEntryPage extends HookConsumerWidget {
       }
       try {
         isLoading.value = true;
-        final emotionTracker = Map<String, dynamic>.from(
-            await assessmentViewModel.getEmotionTracker());
+        final currentTracker = await assessmentViewModel.getEmotionTracker();
         final emotionEntryID = DateTime.now().millisecondsSinceEpoch.toString();
-        emotionTracker[emotionEntryID] = {
-          'emotion': selectedEmotion.value,
-          'description': descriptionController.text.trim(),
-          'dateTime': DateTime.now(),
-        };
-        await assessmentViewModel.setEmotionTracker(emotionTracker);
+        final updatedEntries = Map<String, EmotionEntry>.from(
+          currentTracker.entries,
+        );
+        updatedEntries[emotionEntryID] = EmotionEntry(
+          emotion: selectedEmotion.value,
+          description: descriptionController.text.trim(),
+          dateTime: DateTime.now(),
+        );
+        await assessmentViewModel.setEmotionTracker(
+          EmotionTracker(entries: updatedEntries),
+        );
         showToast('Successfully added new emotional tracker entry.');
         context.go(AppRoutes.emotionTracker);
       } catch (error) {

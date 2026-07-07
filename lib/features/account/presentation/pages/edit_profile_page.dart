@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/account/presentation/viewmodels/account_viewmodel.dart';
 import 'package:ywda/core/session/session_state.dart';
 import 'package:ywda/core/session/session_viewmodel.dart';
@@ -77,42 +78,24 @@ class EditProfilePage extends HookConsumerWidget {
             return;
           }
 
-          firstNameController.text =
-              currentUserData.containsKey('firstName')
-                  ? currentUserData['firstName']
-                  : '';
+          firstNameController.text = currentUserData.firstName ?? '';
+          middlenameController.text = currentUserData.middleName ?? '';
+          lastNameController.text = currentUserData.lastName ?? '';
+          residingCity.value = currentUserData.city ?? '';
+          profileImageURL.value = currentUserData.profileImageURL ?? '';
 
-          middlenameController.text =
-              currentUserData.containsKey('middleName')
-                  ? currentUserData['middleName']
-                  : '';
-
-          lastNameController.text =
-              currentUserData.containsKey('lastName')
-                  ? currentUserData['lastName']
-                  : '';
-
-          residingCity.value = currentUserData.containsKey('city')
-              ? currentUserData['city']
-              : '';
-
-          profileImageURL.value =
-              currentUserData.containsKey('profileImageURL')
-                  ? currentUserData['profileImageURL']
-                  : '';
-
-          final birthDate = toDateTime(currentUserData['birthday']);
+          final birthDate = toDateTime(currentUserData.birthday);
           birthday.value = birthDate;
           age.value = calculateAge(birthDate);
 
-          gender.value = currentUserData['gender'];
+          gender.value = currentUserData.gender ?? '';
           if (!_fixedGenders.contains(gender.value)) {
             gender.value = 'LET ME TYPE...';
-            specialGenderController.text = currentUserData['gender'];
+            specialGenderController.text = currentUserData.gender ?? '';
           }
 
-          civilStatus.value = currentUserData['civilStatus'];
-          schoolController.text = currentUserData['school'];
+          civilStatus.value = currentUserData.civilStatus ?? '';
+          schoolController.text = currentUserData.school ?? '';
           isLoading.value = false;
         } catch (error) {
           showToast('Error getting user data: $error');
@@ -139,26 +122,26 @@ class EditProfilePage extends HookConsumerWidget {
       try {
         isLoading.value = true;
         isEditing.value = false;
-        await accountViewModel.updateProfile({
-          'firstName': firstNameController.text,
-          'middleName': middlenameController.text,
-          'lastName': lastNameController.text,
-          'city': residingCity.value,
-          'birthday': birthday.value,
-          'gender': gender.value == 'LET ME TYPE...'
+        await accountViewModel.updateProfile(UserProfile(
+          firstName: firstNameController.text,
+          middleName: middlenameController.text,
+          lastName: lastNameController.text,
+          city: residingCity.value,
+          birthday: birthday.value,
+          gender: gender.value == 'LET ME TYPE...'
               ? specialGenderController.text.trim()
               : gender.value,
-          'civilStatus': civilStatus.value,
-          'school': schoolController.text.trim()
-        });
+          civilStatus: civilStatus.value,
+          school: schoolController.text.trim(),
+        ));
 
         if (imageFile.value != null) {
           final downloadURL = await accountViewModel.uploadProfileImage(
             filePath: imageFile.value!.path,
           );
-          await accountViewModel.updateProfile({
-            'profileImageURL': downloadURL,
-          });
+          await accountViewModel.updateProfile(
+            UserProfile(profileImageURL: downloadURL),
+          );
         }
         isLoading.value = false;
         showToast('Successfully edited profile!');

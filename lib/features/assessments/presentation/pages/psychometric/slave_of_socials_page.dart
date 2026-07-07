@@ -7,6 +7,8 @@ import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_buttons_widgets.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -46,10 +48,11 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
     Future<void> getSlaveOfSocialsScore() async {
       try {
         final psych = await assessmentViewModel.getPsychometric();
-        final slaveOfSocials = psych['slaveOfSocials'] as Map<String, dynamic>;
-        final slaveOfSocialsList = slaveOfSocials['entries'] as List<dynamic>;
-        if (slaveOfSocialsList.isNotEmpty) {
-          slaves.value = List.from(slaveOfSocialsList);
+        final slaveOfSocials = psych.slaveOfSocials;
+        if (slaveOfSocials.entries.isNotEmpty) {
+          slaves.value = slaveOfSocials.entries
+              .map((entry) => int.tryParse(entry))
+              .toList();
         }
         isLoading.value = false;
       } catch (error) {
@@ -61,14 +64,14 @@ class SlaveOfSocialsPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
         final psych = await assessmentViewModel.getPsychometric();
-        final slaveOfSocials =
-            Map<String, dynamic>.from(psych['slaveOfSocials'] as Map);
-        final rating = slaveOfSocials['rating'] as String? ?? '';
-        slaveOfSocials['entries'] = slaves.value;
-        slaveOfSocials['rating'] = rating;
-        await assessmentViewModel.updatePsychometricFields({
-          'slaveOfSocials': slaveOfSocials,
-        });
+        await assessmentViewModel.updatePsychometricFields(
+          PsychometricAssessmentPatch(
+            slaveOfSocials: PsychometricTestResult(
+              entries: slaves.value.map((value) => value.toString()).toList(),
+              rating: psych.slaveOfSocials.rating,
+            ),
+          ),
+        );
         isLoading.value = false;
 
         int soSScore = getSlaveOfSocialsLevel();

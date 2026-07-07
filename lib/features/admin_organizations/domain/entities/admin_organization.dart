@@ -1,25 +1,20 @@
 // TODO: Admin-managed organizations (Firestore orgs) — implement next session.
 
-class AdminOrganization {
-  const AdminOrganization({
-    required this.docId,
-    required this.name,
-    required this.nature,
-    required this.contactDetails,
-    required this.intro,
-    required this.socMed,
-    this.logoURL = '',
-    this.coverURL = '',
-    this.members = const [],
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String docId;
-  final String name;
-  final String nature;
-  final String contactDetails;
-  final String intro;
-  final String socMed;
-  final String logoURL;
-  final String coverURL;
-  final List<String> members;
+part 'admin_organization.freezed.dart';
+
+@freezed
+class AdminOrganization with _$AdminOrganization {
+  const factory AdminOrganization({
+    required String docId,
+    required String name,
+    required String nature,
+    required String contactDetails,
+    required String intro,
+    required String socMed,
+    @Default('') String logoURL,
+    @Default('') String coverURL,
+    @Default([]) List<String> members,
+  }) = _AdminOrganization;
 }

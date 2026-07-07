@@ -7,6 +7,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
+import 'package:ywda/features/skills/presentation/skills_progress_helpers.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:flutter/services.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
@@ -80,8 +82,8 @@ class AnswerQuizPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
 
-        final skillsDeveloped = Map<String, dynamic>.from(
-            await skillsViewModel.getProgress() ?? {});
+        final currentProgress =
+            await skillsViewModel.getProgress() ?? const SkillsProgress();
         int badgeLevel = 0;
         final correctCount = countCorrectAnswers(
             quizContent.value, selectedAnswers.value);
@@ -93,28 +95,20 @@ class AnswerQuizPage extends HookConsumerWidget {
           badgeLevel = 3;
         }
 
-        if (skillsDeveloped.containsKey(selectedSkill.skillName)) {
-          skillsDeveloped[selectedSkill.skillName]
-              [selectedSubskill.subSkillName] = {
-            'status': 'GRADED',
-            'grade': badgeLevel,
-            'score': correctCount,
-            'answers': selectedAnswers.value,
-            'remarks': ''
-          };
-        } else {
-          skillsDeveloped[selectedSkill.skillName] = {
-            selectedSubskill.subSkillName: {
-              'status': 'GRADED',
-              'grade': badgeLevel,
-              'score': correctCount,
-              'answers': selectedAnswers.value,
-              'remarks': ''
-            }
-          };
-        }
+        final updatedProgress = mergeSubskillProgress(
+          current: currentProgress,
+          skillName: selectedSkill.skillName,
+          subskillName: selectedSubskill.subSkillName,
+          progress: SubskillProgress(
+            status: 'GRADED',
+            grade: badgeLevel.toString(),
+            score: correctCount,
+            answers: indexedAnswersFromList(selectedAnswers.value),
+            remarks: '',
+          ),
+        );
 
-        await skillsViewModel.saveProgress(skillsDeveloped);
+        await skillsViewModel.saveProgress(updatedProgress);
 
         showToast('Successfully processed quiz results!');
         context.push(AppRoutes.quizResult, extra: {

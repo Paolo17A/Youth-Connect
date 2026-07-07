@@ -1,3 +1,8 @@
+import 'package:ywda/features/assessments/domain/entities/emotion_tracker.dart';
+import 'package:ywda/features/assessments/domain/entities/gender_development.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 import 'package:ywda/features/assessments/domain/repositories/user_assessment_repository.dart';
 
 class UserAssessmentUseCase {
@@ -5,37 +10,30 @@ class UserAssessmentUseCase {
 
   final UserAssessmentRepository _repository;
 
-  Future<Map<String, dynamic>?> getAssessmentDoc(String docName) =>
-      _repository.getAssessmentDoc(docName);
-
-  Future<void> saveAssessmentDoc(String docName, Map<String, dynamic> data) =>
-      _repository.saveAssessmentDoc(docName, data);
-
-  Future<Map<String, dynamic>> getGenderDevelopment() =>
+  Future<GenderDevelopment> getGenderDevelopment() =>
       _repository.getGenderDevelopment();
 
-  Future<void> setGenderDevelopment(Map<String, dynamic> data) =>
+  Future<void> setGenderDevelopment(GenderDevelopment data) =>
       _repository.setGenderDevelopment(data);
 
-  Future<Map<String, dynamic>> getEmotionTracker() =>
-      _repository.getEmotionTracker();
+  Future<EmotionTracker> getEmotionTracker() => _repository.getEmotionTracker();
 
-  Future<void> setEmotionTracker(Map<String, dynamic> data) =>
+  Future<void> setEmotionTracker(EmotionTracker data) =>
       _repository.setEmotionTracker(data);
 
-  Future<Map<String, dynamic>> getPsychometric() =>
+  Future<PsychometricAssessment> getPsychometric() =>
       _repository.getPsychometric();
 
-  Future<void> setPsychometric(Map<String, dynamic> data) =>
+  Future<void> setPsychometric(PsychometricAssessment data) =>
       _repository.setPsychometric(data);
 
-  Future<void> updatePsychometricFields(Map<String, dynamic> fields) =>
-      _repository.updatePsychometricFields(fields);
+  Future<void> updatePsychometricFields(PsychometricAssessmentPatch patch) =>
+      _repository.updatePsychometricFields(patch);
 
-  Future<Map<String, dynamic>> getSelfIdentification() =>
+  Future<SelfIdentificationData> getSelfIdentification() =>
       _repository.getSelfIdentification();
 
-  Future<void> setSelfIdentification(Map<String, dynamic> data) =>
+  Future<void> setSelfIdentification(SelfIdentificationData data) =>
       _repository.setSelfIdentification(data);
 
   Future<String> uploadPersonalShieldImage({

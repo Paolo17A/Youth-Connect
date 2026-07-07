@@ -7,6 +7,8 @@ import 'package:ywda/core/theme/styles.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/instruction_dialogue_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment.dart';
+import 'package:ywda/features/assessments/domain/entities/psychometric_assessment_patch.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
@@ -26,11 +28,9 @@ class TwentyStatementsPage extends HookConsumerWidget {
     Future<void> getTwentyStatements() async {
       try {
         final psych = await assessmentViewModel.getPsychometric();
-        final twentyStatements =
-            psych['twentyStatements'] as Map<String, dynamic>;
-        final toleranceTestList = twentyStatements['entries'] as List<dynamic>;
-        if (toleranceTestList.isNotEmpty) {
-          statements.value = List.from(toleranceTestList);
+        final twentyStatements = psych.twentyStatements;
+        if (twentyStatements.entries.isNotEmpty) {
+          statements.value = List<String>.from(twentyStatements.entries);
         }
         isLoading.value = false;
       } catch (error) {
@@ -42,14 +42,14 @@ class TwentyStatementsPage extends HookConsumerWidget {
       try {
         isLoading.value = true;
         final psych = await assessmentViewModel.getPsychometric();
-        final twentyStatements =
-            Map<String, dynamic>.from(psych['twentyStatements'] as Map);
-        final rating = twentyStatements['rating'] as String? ?? '';
-        twentyStatements['entries'] = statements.value;
-        twentyStatements['rating'] = rating;
-        await assessmentViewModel.updatePsychometricFields({
-          'twentyStatements': twentyStatements,
-        });
+        await assessmentViewModel.updatePsychometricFields(
+          PsychometricAssessmentPatch(
+            twentyStatements: PsychometricTestResult(
+              entries: statements.value,
+              rating: psych.twentyStatements.rating,
+            ),
+          ),
+        );
         await getTwentyStatements();
       } catch (error) {
         showToast('Error saving twenty statements: $error');

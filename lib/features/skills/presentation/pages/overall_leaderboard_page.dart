@@ -6,6 +6,7 @@ import 'package:ywda/core/utils/badge_couter_util.dart';
 import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_styling_widgets.dart';
+import 'package:ywda/features/account/domain/entities/user_profile.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 
 class OverallLeaderboardPage extends HookConsumerWidget {
@@ -15,7 +16,7 @@ class OverallLeaderboardPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
     final isInitialized = useRef(false);
-    final eligibleUsers = useState<List<Map<String, dynamic>>>([]);
+    final eligibleUsers = useState<List<UserProfile>>([]);
     final skillsViewModel = ref.read(skillsViewModelProvider);
 
     useEffect(() {
@@ -25,11 +26,11 @@ class OverallLeaderboardPage extends HookConsumerWidget {
         }
         try {
           final users = await skillsViewModel.getClientUsersWithSkills();
-          eligibleUsers.value = users.where((userData) {
-            return userData.containsKey('skillsDeveloped') &&
-                (userData['skillsDeveloped'] as Map<dynamic, dynamic>)
-                    .isNotEmpty &&
-                countAllBadges(userData['skillsDeveloped']) != 0;
+          eligibleUsers.value = users.where((user) {
+            final skills = user.skillsDeveloped;
+            return skills != null &&
+                skills.isNotEmpty &&
+                countAllBadges(skills) != 0;
           }).toList();
           isLoading.value = false;
           isInitialized.value = true;
@@ -120,6 +121,9 @@ class OverallLeaderboardPage extends HookConsumerWidget {
                                         itemBuilder: (context, index) {
                                           final userData =
                                               eligibleUsers.value[index];
+                                          final fullName =
+                                              '${userData.firstName ?? ''} ${userData.lastName ?? ''}'
+                                                  .trim();
                                           return Padding(
                                             padding: const EdgeInsets.symmetric(
                                                 vertical: 5),
@@ -170,8 +174,7 @@ class OverallLeaderboardPage extends HookConsumerWidget {
                                                                   Icons.person),
                                                             ),
                                                             Text(
-                                                              userData[
-                                                                  'fullName'],
+                                                              fullName,
                                                               style: AppTextStyles.notoSans(
                                                                   textStyle: const TextStyle(
                                                                       color: Colors
@@ -188,8 +191,10 @@ class OverallLeaderboardPage extends HookConsumerWidget {
                                                                 .width *
                                                             0.25,
                                                     child: Text(
-                                                        countAllBadges(userData[
-                                                                'skillsDeveloped'])
+                                                        countAllBadges(
+                                                                userData
+                                                                    .skillsDeveloped ??
+                                                                    {})
                                                             .toString(),
                                                         textAlign:
                                                             TextAlign.center,

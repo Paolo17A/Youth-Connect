@@ -7,6 +7,7 @@ import 'package:ywda/core/utils/image_util.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/models/self_identification_model.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/assessments/domain/entities/self_identification_data.dart';
 import 'package:ywda/features/assessments/presentation/viewmodels/assessment_viewmodel.dart';
 
 class SelfIdentificationPage extends HookConsumerWidget {
@@ -17,7 +18,9 @@ class SelfIdentificationPage extends HookConsumerWidget {
     final isLoading = useState(true);
     final preRequisitesDone = useState(true);
     final allQuestionsAnswered = useState(false);
-    final selfIdentity = useState<Map<dynamic, dynamic>>({});
+    final selfIdentity = useState<SelfIdentificationData>(
+      const SelfIdentificationData(),
+    );
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
     DateTime toDateTime(dynamic value) {
@@ -26,18 +29,9 @@ class SelfIdentificationPage extends HookConsumerWidget {
     }
 
     bool containsThisPrerequisite(String prereq) {
-      if (selfIdentity.value.isEmpty ||
-          !selfIdentity.value.containsKey(allSelfIdentification[0].category)) {
-        return false;
-      }
-
-      if ((selfIdentity.value[allSelfIdentification[0].category]
-              as Map<dynamic, dynamic>)
-          .containsKey(prereq)) {
-        return true;
-      } else {
-        return false;
-      }
+      final category = allSelfIdentification[0].category;
+      return selfIdentity.value.categories[category]?.containsKey(prereq) ??
+          false;
     }
 
     Future<void> getSelfIdentificationData() async {
@@ -45,22 +39,21 @@ class SelfIdentificationPage extends HookConsumerWidget {
         final identity = await assessmentViewModel.getSelfIdentification();
         selfIdentity.value = identity;
 
-        if (identity.containsKey(allSelfIdentification[0].category) &&
-            (identity[allSelfIdentification[0].category]
-                        as Map<dynamic, dynamic>)
-                    .length ==
+        final prereqCategory = allSelfIdentification[0].category;
+        final prereqAnswers = identity.categories[prereqCategory];
+        if (prereqAnswers != null &&
+            prereqAnswers.length ==
                 allSelfIdentification[0].questions.length) {
           preRequisitesDone.value = true;
         } else {
           preRequisitesDone.value = false;
         }
 
-        if (identity.containsKey(
-                allSelfIdentification[allSelfIdentification.length - 1]
-                    .category) &&
-            (identity[allSelfIdentification[allSelfIdentification.length - 1]
-                        .category] as Map<dynamic, dynamic>)
-                    .length ==
+        final lastCategory =
+            allSelfIdentification[allSelfIdentification.length - 1].category;
+        final lastAnswers = identity.categories[lastCategory];
+        if (lastAnswers != null &&
+            lastAnswers.length ==
                 allSelfIdentification[allSelfIdentification.length - 1]
                     .questions
                     .length) {
@@ -139,16 +132,12 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                                   allSelfIdentification[0]
                                                       .questions[index];
 
-                                              String thisAnswer = (selfIdentity
-                                                              .value[
-                                                          selectedCategory]
-                                                      [selectedQuestion]
-                                                  as Map<dynamic, dynamic>)['answer'];
-                                              final dateAdded = (selfIdentity
-                                                              .value[
-                                                          selectedCategory]
-                                                      [selectedQuestion]
-                                                  as Map<dynamic, dynamic>)['dateAdded'];
+                                              final answerEntry = selfIdentity
+                                                  .value
+                                                  .categories[selectedCategory]![
+                                                      selectedQuestion]!;
+                                              final thisAnswer = answerEntry.answer;
+                                              final dateAdded = answerEntry.dateAdded;
                                               context.push(
                                                   AppRoutes
                                                       .selfIdentificationViewAnswer,
@@ -266,8 +255,8 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                                 fontSize: 30))),
                                   ))),
                         if (preRequisitesDone.value &&
-                            selfIdentity.value
-                                .containsKey(allSelfIdentification[1].category))
+                            selfIdentity.value.categories.containsKey(
+                                allSelfIdentification[1].category))
                           SizedBox(
                             width: 230,
                             child: ElevatedButton(
@@ -275,7 +264,7 @@ class SelfIdentificationPage extends HookConsumerWidget {
                                   context.push(
                                     AppRoutes
                                         .selfIdentificationAnsweredCategories,
-                                    extra: selfIdentity.value,
+                                    extra: selfIdentity.value.categories,
                                   );
                                 },
                                 style: ElevatedButton.styleFrom(

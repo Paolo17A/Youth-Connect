@@ -1,5 +1,7 @@
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
+
 abstract class UserSkillsRepository {
-  Future<Map<String, dynamic>?> getProgress();
-  Future<void> saveProgress(Map<String, dynamic> data);
+  Future<SkillsProgress?> getProgress();
+  Future<void> saveProgress(SkillsProgress data);
   Future<void> initializeEmpty();
 }

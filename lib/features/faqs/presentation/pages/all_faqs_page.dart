@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/utils/toast_util.dart';
+import 'package:ywda/features/faqs/domain/entities/faq.dart';
 import 'package:ywda/features/faqs/presentation/viewmodels/faq_viewmodel.dart';
 import 'package:ywda/features/shared/presentation/widgets/app_drawer.dart';
 import 'package:ywda/features/shared/presentation/widgets/custom_containers_widget.dart';
@@ -13,7 +14,7 @@ class AllFaqsPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
-    final allFAQs = useState<List<Map<String, dynamic>>>([]);
+    final allFAQs = useState<List<Faq>>([]);
     final faqViewModel = ref.read(faqViewModelProvider);
 
     Future<void> getAllFAQs() async {
@@ -49,8 +50,8 @@ class AllFaqsPage extends HookConsumerWidget {
                       itemCount: allFAQs.value.length,
                       itemBuilder: (context, index) {
                         final faqData = allFAQs.value[index];
-                        final question = faqData['question'] as String;
-                        final answer = faqData['answer'] as String;
+                        final question = faqData.question;
+                        final answer = faqData.answer;
                         return _FAQEntry(question, answer);
                       })
                   : const Text('NO FAQS FOUND'))),

@@ -22,11 +22,6 @@ class EmotionalTrackerPage extends HookConsumerWidget {
     final groupedEmotionEntries = useState<Map<String, dynamic>>({});
     final assessmentViewModel = ref.read(assessmentViewModelProvider);
 
-    DateTime toDateTime(dynamic value) {
-      if (value is DateTime) return value;
-      return (value as dynamic).toDate() as DateTime;
-    }
-
     String getEmotionCloudPath(String emotion) =>
         AppImages.emotionForCode(emotion);
 
@@ -35,32 +30,31 @@ class EmotionalTrackerPage extends HookConsumerWidget {
         final emotionTracker = await assessmentViewModel.getEmotionTracker();
 
         final grouped = <String, dynamic>{};
-        for (var emotionEntry in emotionTracker.entries) {
-          Map<dynamic, dynamic> emotionData = emotionEntry.value;
-          DateTime emotionDateTime = toDateTime(emotionData['dateTime']);
-          String month = DateFormat('MMMM').format(emotionDateTime);
-          int year = emotionDateTime.year;
-          String formattedCategory = '$month ${year.toString()}';
+        for (final entry in emotionTracker.entries.entries) {
+          final emotionData = entry.value;
+          final emotionDateTime = emotionData.dateTime;
+          final month = DateFormat('MMMM').format(emotionDateTime);
+          final year = emotionDateTime.year;
+          final formattedCategory = '$month ${year.toString()}';
 
           if (!grouped.keys.contains(formattedCategory)) {
             grouped[formattedCategory] = {
               'entries': [
                 {
                   'dateTime': emotionDateTime,
-                  'emotion': emotionData['emotion'],
-                  'description': emotionData['description']
+                  'emotion': emotionData.emotion,
+                  'description': emotionData.description,
                 }
               ]
             };
           } else {
-            List<dynamic> currentEntries =
-                grouped[formattedCategory]['entries'];
-            Map<dynamic, dynamic> newEntry = {
+            final currentEntries =
+                grouped[formattedCategory]['entries'] as List<dynamic>;
+            currentEntries.add({
               'dateTime': emotionDateTime,
-              'emotion': emotionData['emotion'],
-              'description': emotionData['description']
-            };
-            currentEntries.add(newEntry);
+              'emotion': emotionData.emotion,
+              'description': emotionData.description,
+            });
             grouped[formattedCategory]['entries'] = currentEntries;
           }
         }

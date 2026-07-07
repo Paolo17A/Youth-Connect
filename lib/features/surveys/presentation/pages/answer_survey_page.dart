@@ -5,7 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
-import 'package:ywda/features/account/presentation/viewmodels/account_viewmodel.dart';
+import 'package:ywda/features/surveys/domain/entities/survey.dart';
 import 'package:ywda/features/surveys/presentation/viewmodels/survey_viewmodel.dart';
 
 class AnswerSurveyPage extends HookConsumerWidget {
@@ -14,27 +14,10 @@ class AnswerSurveyPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = useState(true);
-    final surveyQuestions = useState<List<dynamic>>([]);
+    final surveyQuestions = useState<List<SurveyQuestion>>([]);
     final surveyId = useState('');
     final surveyControllers = useState<List<TextEditingController>>([]);
     final surveyViewModel = ref.read(surveyViewModelProvider);
-    final accountViewModel = ref.read(accountViewModelProvider);
-
-    DateTime toDateTime(dynamic value) {
-      if (value is DateTime) return value;
-      return (value as dynamic).toDate() as DateTime;
-    }
-
-    List<dynamic> readStoredAnswers(dynamic stored) {
-      if (stored is List) return stored;
-      if (stored is Map) {
-        return List.generate(
-          stored.length,
-          (index) => stored['$index'],
-        );
-      }
-      return [];
-    }
 
     useEffect(() {
       return () {
@@ -49,26 +32,20 @@ class AnswerSurveyPage extends HookConsumerWidget {
         try {
           isLoading.value = true;
           final surveys = await surveyViewModel.getAllSurveys();
-          surveys.sort((a, b) => toDateTime(b['dateAdded'])
-              .compareTo(toDateTime(a['dateAdded'])));
+          surveys.sort(
+            (a, b) => (b.dateAdded ?? DateTime.fromMillisecondsSinceEpoch(0))
+                .compareTo(
+                    a.dateAdded ?? DateTime.fromMillisecondsSinceEpoch(0)),
+          );
 
           final latest = surveys.first;
-          surveyId.value = latest['id'] as String;
-          surveyQuestions.value = latest['questions'] as List<dynamic>;
+          surveyId.value = latest.id;
+          surveyQuestions.value = latest.questions;
           final controllers = List.generate(
             surveyQuestions.value.length,
             (_) => TextEditingController(),
           );
 
-          final profile = await accountViewModel.getProfile();
-          final surveyAnswers =
-              profile?['surveyAnswers'] as Map<String, dynamic>? ?? {};
-          if (surveyAnswers.containsKey(surveyId.value)) {
-            final answers = readStoredAnswers(surveyAnswers[surveyId.value]);
-            for (int i = 0; i < answers.length; i++) {
-              controllers[i].text = answers[i] as String;
-            }
-          }
           surveyControllers.value = controllers;
           isLoading.value = false;
         } catch (error) {
@@ -92,14 +69,14 @@ class AnswerSurveyPage extends HookConsumerWidget {
       }
       try {
         isLoading.value = true;
-        final answersToSubmit = <String, dynamic>{};
+        final answersToSubmit = <String, String>{};
         for (int i = 0; i < surveyControllers.value.length; i++) {
           answersToSubmit['$i'] = surveyControllers.value[i].text.trim();
         }
 
         await surveyViewModel.saveAnswers(
-          surveyId.value,
-          answersToSubmit,
+          surveyId: surveyId.value,
+          answers: answersToSubmit,
         );
 
         showToast('Successfully submitted self-identification survey!');
@@ -133,19 +110,19 @@ class AnswerSurveyPage extends HookConsumerWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(surveyQuestions.value[index]['question'],
+                                  Text(surveyQuestions.value[index].question,
                                       style: AppTextStyles.poppins(
                                           textStyle: const TextStyle(
                                               fontWeight: FontWeight.bold))),
                                   TextField(
                                       controller: surveyControllers.value[index],
                                       keyboardType: surveyQuestions.value[index]
-                                                  ['questionType'] ==
+                                                  .questionType ==
                                               'ESSAY'
                                           ? TextInputType.multiline
                                           : TextInputType.number,
                                       maxLines:
-                                          surveyQuestions.value[index]['questionType'] == 'ESSAY'
+                                          surveyQuestions.value[index].questionType == 'ESSAY'
                                               ? 5
                                               : 1,
                                       decoration: InputDecoration(

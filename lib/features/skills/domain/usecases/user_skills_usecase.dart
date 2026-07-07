@@ -1,3 +1,4 @@
+import 'package:ywda/features/skills/domain/entities/skills_progress.dart';
 import 'package:ywda/features/skills/domain/repositories/user_skills_repository.dart';
 
 class UserSkillsUseCase {
@@ -5,9 +6,9 @@ class UserSkillsUseCase {
 
   final UserSkillsRepository _repository;
 
-  Future<Map<String, dynamic>?> getProgress() => _repository.getProgress();
+  Future<SkillsProgress?> getProgress() => _repository.getProgress();
 
-  Future<void> saveProgress(Map<String, dynamic> data) =>
+  Future<void> saveProgress(SkillsProgress data) =>
       _repository.saveProgress(data);
 
   Future<void> initializeEmpty() => _repository.initializeEmpty();

@@ -7,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:ywda/core/routing/app_routes.dart';
 import 'package:ywda/core/utils/toast_util.dart';
 import 'package:ywda/core/theme/styles.dart';
+import 'package:ywda/features/skills/presentation/skills_progress_helpers.dart';
 import 'package:ywda/features/skills/presentation/viewmodels/skills_viewmodel.dart';
 import 'package:flutter/services.dart';
 import 'package:ywda/core/models/skill_development_model.dart';
@@ -34,10 +35,11 @@ class SubmittedQuizResultPage extends HookConsumerWidget {
           quizContent.value = allQuestions[selectedSubskill.subSkillName];
 
           final skillsDeveloped = await skillsViewModel.getProgress();
-          answers.value = skillsDeveloped![selectedSkill.skillName]
-              [selectedSubskill.subSkillName]['answers'];
-          score.value = skillsDeveloped[selectedSkill.skillName]
-              [selectedSubskill.subSkillName]['score'];
+          final subskillProgress = skillsDeveloped
+              ?.skills[selectedSkill.skillName]?[selectedSubskill.subSkillName];
+          answers.value =
+              readIndexedAnswers(subskillProgress?.answers);
+          score.value = (subskillProgress?.score ?? 0).toInt();
           isLoading.value = false;
         } catch (error) {
           showToast('Error getting quiz results: $error');
